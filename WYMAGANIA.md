@@ -31,17 +31,18 @@ Planowane przykłady są w `site/rozdzialy/spis.js`. Większość tych z częśc
 | E-04 | Kolano | E-01 | ✅ |
 | E-05 | Suma neuronów | E-04 | ✅ |
 | E-06 | Łańcuch | E-03, E-05 | ✅ |
-| E-07 | Dwie cechy | E-01, E-04 | 🔜 |
-| E-08 | Tak czy nie, w procentach | E-02, E-07 | 🔜 |
-| E-09 | Warstwy | E-05, E-06, E-07, E-08 | 🔜 |
+| E-07 | Dwie cechy | E-01, E-04 | ✅ |
+| E-08 | Tak czy nie, w procentach | E-02, E-07 | ✅ |
+| E-09 | Warstwy | E-05, E-06, E-07, E-08 | ✅ |
 | E-10 | Nowe dane | E-09 | 🔜 |
-| E-11 | Wiele odpowiedzi | E-08, E-09 | 🔜 |
+| E-11 | Wiele odpowiedzi | E-08, E-09 | ✅ |
 | E-12 | Tokeny i wektory | E-03, E-07 | 🔜 |
 | E-13 | Podobieństwo | E-07, E-12 | 🔜 |
 | E-14 | Uwaga | E-11, E-13 | 🔜 |
 | E-15 | Blok | E-09, E-14 | 🔜 |
 | E-16 | Następne słowo | E-11, E-15 | 🔜 |
 | E-17 | Mini-LLM | E-10, E-16 | 🔜 |
+| E-18 | Grupowanie bez podpowiedzi (w spisie po E-11) | E-07 | ✅ |
 
 ## Uwagi czytelnika
 
@@ -50,3 +51,4 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 | Nr | Uwaga | Gdzie | Stan |
 |---|---|---|---|
 | U-01 | Czy kolano robi jeden neuron max(0; x), czy dwie proste a₁x + b₁ i a₂x + b₂? Rozwinąć w interaktywny samouczek | przykłady 4.2, 4.3 i 5.3 | ✅ |
+| U-02 | Więcej realnych przykładów z różnymi cechami, grafiki, grupowania i klasyfikowania, więcej rysunków neuronu i sieci | rozdziały 7, 8, 9, 11 i 12, schematy w 4.1 i 5.x | ✅ |

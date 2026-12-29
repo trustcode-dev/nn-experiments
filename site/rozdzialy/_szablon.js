@@ -14,6 +14,9 @@ Ksiazka.rozdzial('id-ze-spisu', {
       suwaki: [['x', 'x: opis', 0, 10, 1]],  // [nazwa w stanie, opis, od, do, krok]
       przyciski: [{ napis: 'Jeden krok', klik: c => { c.s.x += 1; } }], // można pominąć; c.biegnij(fn, ms) = Run
       rysuj: ({ s, svg }) => N.wykres(svg, { x: [0, 10, 2], y: [0, 20, 5], xl: 'x', yl: 'y', rysuj: q => q.krzywa(x => 2 * x, 'var(--hot)', 4) + N.kropka(q.X(s.x), q.Y(2 * s.x), 8, 'var(--ink)') }),
+      // obrazy: [['siec', 'Tytuł', 'opis dla czytnika', 'caly']] = dodatkowe karty z rysunkami, w rysuj dostępne jako c.o.siec
+      // dotyk: ({ s }, x, y) => { … } = reakcja na dotknięcie mapy N.mapa
+      // klocki: N.wykres, N.mapa, N.siec (schemat), N.szala (za i przeciw), N.historia (błąd), N.ikona
       rachunek: ({ s }) => `<p class="f">2 · ${N.f(s.x)} = ${N.f(2 * s.x)}</p>`,
       zadania: [{ tresc: 'Ustaw wynik 10.', podpowiedz: 'Ile to 10 : 2?', wniosek: 'Co z tego wynika.', gotowe: ({ s }) => s.x === 5 }],
     } },

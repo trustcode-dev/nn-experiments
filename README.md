@@ -11,7 +11,7 @@ site/
     01-prosta.js …    treść rozdziałów, każdy w osobnym pliku
     _szablon.js       wzór nowego rozdziału i przykładu
   js/ksiazka.js       silnik: nawigacja, przykłady, zadania, postęp
-  js/narzedzia.js     liczby po polsku i wykresy
+  js/narzedzia.js     liczby po polsku, wykresy, mapy, schematy sieci, ikony
   css/ksiazka.css
 WYMAGANIA.md          zasady, rozdziały, uwagi
 tests/                testy w przeglądarce

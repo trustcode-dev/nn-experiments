@@ -18,10 +18,10 @@ const N = (() => {
   const rozmiar = (svg, H) => { const W = svg.clientWidth || 320; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px'; return W; };
   // Wykres z osiami. o: {x:[od,do,co], y:[od,do,co], xl, yl, h, rysuj({X,Y,krzywa})}
   const wykres = (svg, o) => {
-    const H = o.h || 300, W = rozmiar(svg, H), L = 42, R = W - 10, U = 22, B = H - 38, id = 'przytnij-' + svg.id;
+    const H = o.h || 300, W = rozmiar(svg, H), L = 42, R = W - 10, U = 27, B = H - 38, id = 'przytnij-' + svg.id;
     const X = v => L + (v - o.x[0]) / (o.x[1] - o.x[0]) * (R - L);
     const Y = v => B - (Math.max(o.y[0] - 999, Math.min(o.y[1] + 999, v)) - o.y[0]) / (o.y[1] - o.y[0]) * (B - U);
-    let s = `<defs><clipPath id="${id}"><rect x="${L - 8}" y="${U - 4}" width="${R - L + 16}" height="${B - U + 8}"/></clipPath></defs>`;
+    let s = `<defs><clipPath id="${id}"><rect x="${L - 8}" y="${U - 8}" width="${R - L + 16}" height="${B - U + 16}"/></clipPath></defs>`;
     for (let v = o.y[0]; v <= o.y[1] + 1e-9; v += o.y[2]) s += linia(L, Y(v), R, Y(v), v ? 'var(--line)' : 'var(--soft)', 1) + napis(L - 6, Y(v) + 4, f(v), 'end');
     for (let v = o.x[0]; v <= o.x[1] + 1e-9; v += o.x[2]) s += napis(X(v), B + 17, f(v), 'middle');
     s += napis(R, H - 4, o.xl, 'end', 'fill:var(--soft)') + napis(4, 13, o.yl, 'start', 'fill:var(--soft)');
@@ -32,5 +32,100 @@ const N = (() => {
     };
     svg.innerHTML = s + `<g clip-path="url(#${id})">` + o.rysuj({ X, Y, krzywa }) + '</g>';
   };
-  return { mx, f, p, pm, linia, napis, kropka, kreski, rozmiar, wykres };
+
+  // --- mapy dwóch cech ---
+  const RGB = [[47, 123, 220], [214, 96, 40], [122, 98, 232], [216, 17, 95], [40, 140, 130]];
+  const KOL = ['var(--yes)', 'var(--neg)', 'var(--knee)', 'var(--hot)', 'light-dark(#1f7f76,#5fd0c4)'];
+  // znacznik grupy: koło, kwadrat, trójkąt, romb, krzyżyk, żeby nie polegać na samym kolorze
+  const znak = (k, x, y, r, kolor = KOL[k], reszta = 'stroke="var(--card)" stroke-width="1"') => {
+    if (k === 0) return kropka(x, y, r, kolor, reszta);
+    const pkt = [null, [[-.88, -.88], [.88, -.88], [.88, .88], [-.88, .88]], [[0, -1.2], [1.1, .8], [-1.1, .8]], [[0, -1.25], [1.25, 0], [0, 1.25], [-1.25, 0]], [[-1, -.4], [-.4, -1], [0, -.6], [.4, -1], [1, -.4], [.6, 0], [1, .4], [.4, 1], [0, .6], [-.4, 1], [-1, .4], [-.6, 0]]][k];
+    return `<polygon points="${pkt.map(p => (x + p[0] * r).toFixed(1) + ',' + (y + p[1] * r).toFixed(1)).join(' ')}" fill="${kolor}" ${reszta}/>`;
+  };
+  // o: {x:[od,do,co], y:[od,do,co], xl, yl, h, tlo:(x,y)=>[nr koloru, krycie 0..1], rysuj({X,Y,prosta,kontur})}
+  const mapa = (svg, o) => {
+    const H = o.h || 330, W = rozmiar(svg, H), L = 42, R = W - 8, U = 24, B = H - 38, id = 'mapa-' + svg.id, nx = 60, ny = 48;
+    const X = v => L + (v - o.x[0]) / (o.x[1] - o.x[0]) * (R - L), Y = v => B - (v - o.y[0]) / (o.y[1] - o.y[0]) * (B - U);
+    let s = `<defs><clipPath id="${id}"><rect x="${L}" y="${U}" width="${R - L}" height="${B - U}"/></clipPath></defs>`;
+    if (o.tlo) {
+      const c = document.createElement('canvas'); c.width = nx; c.height = ny; const t = c.getContext('2d'), im = t.createImageData(nx, ny);
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+        const [k, a] = o.tlo(o.x[0] + (o.x[1] - o.x[0]) * (i + .5) / nx, o.y[1] - (o.y[1] - o.y[0]) * (j + .5) / ny), n = (j * nx + i) * 4;
+        im.data.set([...RGB[k], Math.round(255 * Math.max(0, Math.min(1, a)))], n);
+      }
+      t.putImageData(im, 0, 0); s += `<image href="${c.toDataURL()}" x="${L}" y="${U}" width="${R - L}" height="${B - U}" preserveAspectRatio="none"/>`;
+    }
+    // kreska a·x + b·y + c = 0
+    const prosta = (a, b, c, kolor, grub, reszta = '') => {
+      if (!a && !b) return '';
+      const p = Math.abs(b) * (o.y[1] - o.y[0]) > Math.abs(a) * (o.x[1] - o.x[0]) ? [o.x[0], o.x[1]].map(x => [x, -(a * x + c) / b]) : [o.y[0], o.y[1]].map(y => [-(b * y + c) / a, y]);
+      return linia(X(p[0][0]), Y(p[0][1]), X(p[1][0]), Y(p[1][1]), kolor, grub, reszta);
+    };
+    // granica fn(x, y) = 0
+    const kontur = (fn, kolor, grub) => {
+      const V = []; for (let j = 0; j <= ny; j++) { V.push([]); for (let i = 0; i <= nx; i++) V[j].push(fn(o.x[0] + (o.x[1] - o.x[0]) * i / nx, o.y[0] + (o.y[1] - o.y[0]) * j / ny)); }
+      let d = ''; const pt = ([i, j]) => X(o.x[0] + (o.x[1] - o.x[0]) * i / nx).toFixed(1) + ' ' + Y(o.y[0] + (o.y[1] - o.y[0]) * j / ny).toFixed(1);
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) for (const t of [[[i, j], [i + 1, j], [i + 1, j + 1]], [[i, j], [i + 1, j + 1], [i, j + 1]]]) {
+        const p = []; for (let k = 0; k < 3; k++) { const a = t[k], b = t[(k + 1) % 3], u = V[a[1]][a[0]], w = V[b[1]][b[0]]; if ((u > 0) !== (w > 0)) { const q = u / (u - w); p.push([a[0] + q * (b[0] - a[0]), a[1] + q * (b[1] - a[1])]); } }
+        if (p.length === 2) d += 'M' + pt(p[0]) + 'L' + pt(p[1]);
+      }
+      return `<path d="${d}" fill="none" stroke="${kolor}" stroke-width="${grub}" stroke-linecap="round"/>`;
+    };
+    s += `<g clip-path="url(#${id})">${o.rysuj({ X, Y, prosta, kontur })}</g><rect x="${L}" y="${U}" width="${R - L}" height="${B - U}" fill="none" stroke="var(--line)"/>`;
+    for (let v = o.x[0]; v <= o.x[1] + 1e-9; v += o.x[2]) s += napis(X(v), B + 17, o.xn ? o.xn(v) : f(v), 'middle');
+    if (o.yt) o.yt.forEach((t, i) => { if (t) s += napis(L - 6, Y(i) + 4, t, 'end'); }); else for (let v = o.y[0]; v <= o.y[1] + 1e-9; v += o.y[2]) s += napis(L - 6, Y(v) + 4, f(v), 'end');
+    svg.innerHTML = s + napis(R, H - 4, o.xl + ' →', 'end', 'fill:var(--soft)') + napis(4, 13, '↑ ' + o.yl, 'start', 'fill:var(--soft)');
+    svg._odwroc = ev => { const r = svg.getBoundingClientRect(), u = (ev.clientX - r.left) * W / r.width, v = (ev.clientY - r.top) * H / r.height; return u < L || u > R || v < U || v > B ? null : [o.x[0] + (u - L) / (R - L) * (o.x[1] - o.x[0]), o.y[0] + (B - v) / (B - U) * (o.y[1] - o.y[0])]; };
+  };
+
+  // --- schemat sieci ---
+  // o.kolumny: [[{n:nazwa, v:liczba, ikona, cicho, typ:'wej'|'neuron'|'wynik', kolor}]]
+  // o.wagi[k][j][i]: waga od węzła i w kolumnie k do węzła j w kolumnie k + 1 (0 = brak połączenia)
+  const siec = (svg, o) => {
+    const ile = Math.max(...o.kolumny.map(k => k.length)), H = o.h || Math.max(170, ile * (o.odstep || 62) + 14), W = rozmiar(svg, H), n = o.kolumny.length, bw = Math.min(118, W * (n > 3 ? .25 : .29));
+    const X = k => k === 0 ? bw / 2 + 2 : k === n - 1 ? W - (o.szerWynik || bw * .8) / 2 - 2 : bw + (W - bw - (o.szerWynik || bw * .8)) * (k - .5) / (n - 2);
+    const Y = (k, i) => H / 2 + (i - (o.kolumny[k].length - 1) / 2) * Math.min((H - 14) / o.kolumny[k].length, 84);
+    const mxw = o.max || Math.max(.001, ...o.wagi.flat(2).map(Math.abs)); let s = '', t = '';
+    o.wagi.forEach((M, k) => M.forEach((w, j) => w.forEach((v, i) => {
+      if (!v) return; const cicho = o.kolumny[k][i].cicho, x1 = X(k), y1 = Y(k, i), x2 = X(k + 1), y2 = Y(k + 1, j);
+      s += linia(x1, y1, x2, y2, v < 0 ? 'var(--neg)' : 'var(--knee)', (.8 + 6 * Math.min(1, Math.abs(v) / mxw)).toFixed(1), `stroke-opacity="${cicho ? .14 : .8}"`);
+      if (o.podpisy) { const xa = x1 + (k ? 21 : bw / 2), xb = x2 - (k + 2 === n ? (o.szerWynik || bw * .8) / 2 : 21), a = (xa + (xb - xa) * (M.length > 1 && w.length > 1 ? (i % 2 ? .32 : .7) : .5) - x1) / (x2 - x1); t += napis(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a + 4, f(v), 'middle', `font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:5px;fill:${v < 0 ? 'var(--neg)' : 'var(--knee)'}`); }
+    })));
+    o.kolumny.forEach((kol, k) => kol.forEach((e, i) => {
+      const x = X(k), y = Y(k, i), v = e.v === undefined ? null : typeof e.v === 'number' ? f(e.v) : e.v;
+      if (k === 0) t += `<rect x="${(x - bw / 2).toFixed(1)}" y="${(y - 22).toFixed(1)}" width="${bw.toFixed(1)}" height="44" rx="9" fill="var(--pole)" stroke="var(--line)"/>` + (e.ikona ? ikona(e.ikona, x - bw / 2 + 5, y - 11, 22) : '') + napis(x + (e.ikona ? 12 : 0), y + (v === null ? 5 : -3), e.n, 'middle', 'font-size:12.5px') + (v === null ? '' : napis(x + (e.ikona ? 12 : 0), y + 15, v, 'middle', 'font-weight:600;font-size:14px'));
+      else if (k === n - 1 && o.szerWynik !== 0) { const w = o.szerWynik || bw * .8; t += `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - 24).toFixed(1)}" width="${w.toFixed(1)}" height="48" rx="24" fill="${e.wygrywa ? e.kolor || 'var(--hot)' : 'var(--card)'}" stroke="${e.kolor || 'var(--hot)'}" stroke-width="2.5"/>` + napis(x, y + (v === null ? 5 : -3), e.n, 'middle', 'font-size:12.5px;' + (e.wygrywa ? 'fill:var(--inv)' : '')) + (v === null ? '' : napis(x, y + 14, v, 'middle', 'font-weight:600;font-size:14px;' + (e.wygrywa ? 'fill:var(--inv)' : ''))); }
+      else t += kropka(x, y - (e.n ? 6 : 0), e.n ? 18 : 21, e.cicho ? 'var(--card)' : 'var(--knee)', `stroke="var(--knee)" stroke-width="2" ${e.cicho ? 'stroke-opacity=".5"' : ''}`) + (v === null ? '' : napis(x, y - (e.n ? 1.5 : -4.5), v, 'middle', `font-weight:600;fill:${e.cicho ? 'var(--soft)' : 'light-dark(#fff,#06222e)'}`)) + (e.n ? napis(x, y + 25, e.n, 'middle', 'font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:4px') : '');
+    }));
+    svg.innerHTML = s + t;
+  };
+
+  // --- ikony cech, kreska 24 × 24 ---
+  const IKONY = {
+    chmura: 'M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.5 4.3 4.3 0 0 0 7 18z', kropla: 'M12 3.5c3.4 4.3 5.4 7.1 5.4 9.8a5.4 5.4 0 0 1-10.8 0c0-2.7 2-5.5 5.4-9.8z',
+    slonce: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7', termometr: 'M10 13.5V5a2 2 0 0 1 4 0v8.5a4 4 0 1 1-4 0zM12 9v8',
+    wiatr: 'M3 9h11a2.7 2.7 0 1 0-2.6-3.4M3 13h15.5a2.6 2.6 0 1 1-2.5 3.3M3 17h8', rower: 'M6 13a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM18 13a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM6 17l4-8h6l2 8M10 9l3.5 8H6M8.5 6h3M16 9l-1-3h2.5',
+    parasol: 'M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 0 4 0M12 3V2', kurtka: 'M8 3 4 6 3 14h3v7h12v-7h3l-1-8-4-3-4 3zM12 6v15', okulary: 'M2 10h20M3 10v2a4 4 0 0 0 8 0v-2M13 10v2a4 4 0 0 0 8 0v-2',
+    zarowka: 'M9 18h6M10 21h4M8.5 15.5A6.5 6.5 0 1 1 15.5 15.5V18h-7z', list: 'M3 6h18v12H3zM3 7l9 6 9-6', zegar: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2', kalendarz: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+    ksiazka: 'M4 5c3-1 5.5-1 8 1 2.5-2 5-2 8-1v14c-3-1-5.5-1-8 1-2.5-2-5-2-8-1zM12 6v14', linijka: 'M3 15 15 3l6 6L9 21zM7 11l2 2M10 8l2 2M13 5l2 2', waga: 'M5 21h14L17 9H7zM12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', link: 'M10 14l4-4M9 9 6.5 11.5a3.5 3.5 0 0 0 5 5L14 14M15 15l2.5-2.5a3.5 3.5 0 0 0-5-5L10 10', wykrzyknik: 'M12 4v10M12 18v1.5', puchar: 'M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8', osoba: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0', przelacznik: 'M7 3h10v18H7zM10 8h4v8h-4zM10 12h4',
+  };
+  const ikona = (nazwa, x, y, r = 24, kolor = 'var(--ink)') => `<path d="${IKONY[nazwa]}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${r / 24})" fill="none" stroke="${kolor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  // słupki „za” i „przeciw”: skladniki [[nazwa, wartość, ikona]], na dole suma
+  const szala = (svg, skl, opis = '') => {
+    const H = skl.length * 38 + 56, W = rozmiar(svg, H), L = Math.min(130, W * .36), S = L + (W - L - 8) / 2, m = Math.max(1, ...skl.map(q => Math.abs(q[1]))), suma = skl.reduce((a, q) => a + q[1], 0);
+    let s = napis(S - 8, 13, '← przeciw', 'end', 'fill:var(--neg);font-weight:600') + napis(S + 8, 13, 'za →', 'start', 'fill:var(--knee);font-weight:600');
+    skl.forEach((q, i) => { const y = 24 + i * 38, d = Math.abs(q[1]) / m * ((W - L - 8) / 2 - 38); s += (q[2] ? ikona(q[2], 0, y + 1, 22) : '') + napis(q[2] ? 28 : 0, y + 17, q[0]) + `<rect x="${(q[1] < 0 ? S - d : S).toFixed(1)}" y="${y}" width="${d.toFixed(1)}" height="25" rx="4" fill="${q[1] < 0 ? 'var(--neg)' : 'var(--knee)'}"/>` + napis(q[1] < 0 ? S - d - 5 : S + d + 5, y + 17, f(q[1]), q[1] < 0 ? 'end' : 'start', 'font-weight:600'); });
+    svg.innerHTML = s + linia(S, 20, S, H - 26, 'var(--ink)', 1.5) + napis(0, H - 6, `Suma: ${f(suma)}${opis}`, 'start', 'font-weight:600;font-size:15px');
+  };
+  // błąd w czasie nauki; hist [[krok, błąd]]
+  const historia = (svg, hist) => {
+    const n = Math.max(10, hist.length ? hist[hist.length - 1][0] : 0), g = Math.max(.1, ...hist.map(q => q[1]));
+    const co = Math.pow(10, Math.floor(Math.log10(g))), gora = Math.ceil(g / co) * co, kn = Math.pow(10, Math.floor(Math.log10(n))), kr = n / kn > 5 ? kn * 2 : n / kn > 2 ? kn : kn / 2;
+    wykres(svg, { h: 190, x: [0, n, kr], y: [0, gora, gora / 2], xl: 'kroki', yl: 'błąd', rysuj: q => `<path d="${hist.map((p, i) => (i ? 'L' : 'M') + q.X(p[0]).toFixed(1) + ' ' + q.Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>` + (hist.length ? kropka(q.X(hist[hist.length - 1][0]), q.Y(hist[hist.length - 1][1]), 5, 'var(--hot)') : '') });
+  };
+  // powtarzalne losowanie
+  const los = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const procent = p => p < .005 ? '0%' : p > .995 ? '100%' : Math.round(p * 100) + '%', esy = z => 1 / (1 + Math.exp(-z));
+  return { mx, f, p, pm, linia, napis, kropka, kreski, rozmiar, wykres, mapa, siec, ikona, znak, szala, historia, los, procent, esy, RGB, KOL };
 })();

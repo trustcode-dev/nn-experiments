@@ -67,6 +67,8 @@ table{width:100%;border-collapse:collapse;font:15px/1.4 var(--ui);font-variant-n
 .rzad{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.rzad button{flex:1 1 auto}
 .rach p{margin-top:10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.rach .f{font-size:19px;font-weight:600;line-height:1.45}.rach table{margin-top:10px}
 .zad{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;margin-top:12px}.zad i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font:700 15px/22px var(--ui);text-align:center}.zad.ok i{background:var(--hot);border-color:var(--hot);color:var(--inv)}
+.obraz h3{margin-bottom:10px}.siatka .po{order:1}@media(min-width:820px){.siatka .po{order:0}.siatka .obraz{order:1;grid-column:1/-1}.siatka .obraz:not(.caly){grid-column:auto}}
+.rach .duzy{font:700 24px/1.2 var(--tyt)}.zrodlo{font:15px/1.5 var(--ui);color:var(--soft)}
 summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--hot);width:fit-content}details p{color:var(--ink)}.zad summary{font-size:15px;padding:4px 0}
 
 /* dalsze przykłady, podsumowanie, stopka */
