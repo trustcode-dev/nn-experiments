@@ -1,0 +1,84 @@
+const fs = require('fs'), path = require('path');
+const { test, expect, url, fits } = require('./helpers');
+const set = (p, id, o) => p.evaluate(([id, o]) => { for (const k in o) { const e = document.getElementById(`s-${id}-${k}`); e.value = o[k]; e.dispatchEvent(new Event('input')); } }, [id, o]);
+const klik = async (p, id, napis, n = 1) => { for (let k = 0; k < n; k++) await p.locator('#ex-' + id).getByRole('button', { name: napis }).click(); };
+// K-03: rozwiązanie każdego zadania. Nowy przykład musi tu mieć swój wpis (pilnuje tego test poniżej).
+const ROZWIAZANIA = {
+  taksowka: async (p, i) => { await set(p, i, { a: 3, b: 8 }); await set(p, i, { a: 0, b: 10 }); },
+  korki: async (p, i) => { await set(p, i, { a: 0, b: 23 }); await set(p, i, { a: 2.8, b: 9 }); },
+  kulka: async (p, i) => { await set(p, i, { tempo: .1 }); await klik(p, i, 'Jeden krok', 4); await klik(p, i, 'Od nowa'); await set(p, i, { tempo: .25 }); await klik(p, i, 'Jeden krok', 9); },
+  gratis: async (p, i) => { await klik(p, i, /Zagięcie/); await set(p, i, { a: 4, b: -12 }); await set(p, i, { a: -2, b: 10 }); },
+  limit: async (p, i) => { await set(p, i, { b1: -2, v1: 5, b2: -6, v2: -5 }); },
+  daszek: async (p, i) => { await set(p, i, { b1: -2, v1: 5, b2: -6, v2: -10 }); },
+  ogniwa: async (p, i) => { await klik(p, i, 'Jeden krok nauki', 12); await klik(p, i, 'Od nowa'); await set(p, i, { x: 1 }); },
+};
+const lista = p => p.evaluate(() => Ksiazka.lista.map(r => ({ id: r.id, nr: r.nr, nazwa: r.nazwa, gotowy: r.gotowy, wymaga: r.wymaga, plan: r.planowane.length, przyklady: r.gotowe.map(e => ({ id: e.id, nr: e.nr, nazwa: e.nazwa, zadania: e.zadania.length })) })));
+
+for (const [id, rozwiaz] of Object.entries(ROZWIAZANIA)) test(`przykład ${id}: zadania da się rozwiązać`, async ({ page }) => {
+  await page.goto(url('index.html') + '#przyklad-' + id);
+  const box = page.locator('#ex-' + id), ile = (await lista(page)).flatMap(r => r.przyklady).find(e => e.id === id).zadania;
+  await expect(box.locator('.zad')).toHaveCount(ile); await expect(box.locator('.zad.ok')).toHaveCount(0);
+  await rozwiaz(page, id); await expect(box.locator('.zad.ok')).toHaveCount(ile);
+  await page.reload(); await expect(box.locator('.zad.ok')).toHaveCount(ile); // postęp zostaje
+});
+test('spójność książki', async ({ page }) => {
+  await page.goto(url('index.html')); const r = await lista(page), ids = r.map(x => x.id), ex = r.flatMap(x => x.przyklady.map(e => e.id));
+  expect(r).toHaveLength(17); expect(new Set(ids).size).toBe(ids.length); expect(new Set(ex).size).toBe(ex.length);
+  r.forEach((x, i) => x.wymaga.forEach(w => { expect(ids, `${x.id} wymaga ${w}`).toContain(w); expect(ids.indexOf(w), `${w} musi być przed ${x.id}`).toBeLessThan(i); })); // K-01
+  r.filter(x => x.gotowy).forEach(x => { expect(x.przyklady.length).toBeGreaterThan(0); x.wymaga.forEach(w => expect(r.find(y => y.id === w).gotowy).toBe(true)); });
+  expect(ex.sort()).toEqual(Object.keys(ROZWIAZANIA).sort());
+  const pliki = fs.readdirSync(path.join(__dirname, '../site/rozdzialy')).filter(n => /^\d/.test(n)), html = fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8');
+  pliki.forEach(n => expect(html).toContain(`rozdzialy/${n}`));
+});
+test('każdy rozdział się otwiera i mieści na ekranie', async ({ page }) => {
+  await page.goto(url('index.html')); await fits(page);
+  for (const r of await lista(page)) {
+    await page.goto(url('index.html') + '#rozdzial-' + r.id);
+    await expect(page.locator('.czolo h1')).toHaveText(r.nazwa); await expect(page.locator('.ex')).toHaveCount(r.przyklady.length); await expect(page.locator('.kolejne li')).toHaveCount(r.plan);
+    await fits(page);
+  }
+});
+test('odnośniki wewnątrz książki prowadzą do istniejących miejsc', async ({ page }) => {
+  await page.goto(url('index.html')); const r = await lista(page);
+  const znane = new Set(['#spis', '#slowniczek', '#wzory', ...r.map(x => '#rozdzial-' + x.id), ...r.flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id))]);
+  for (const h of ['#spis', '#slowniczek', '#wzory', ...r.map(x => '#rozdzial-' + x.id)]) {
+    await page.goto(url('index.html') + h);
+    for (const a of await page.locator('a[href^="#"]').evaluateAll(l => l.map(x => x.getAttribute('href')))) expect(znane, `${h} → ${a}`).toContain(a);
+  }
+});
+test('spis treści: panel na telefonie, spis z boku na komputerze', async ({ page }) => {
+  await page.goto(url('index.html') + '#rozdzial-prosta'); let spis = page.locator('#bok');
+  if (await page.locator('#otworz-spis').isVisible()) { await page.click('#otworz-spis'); spis = page.locator('#panel-spis'); }
+  await spis.getByRole('link', { name: /Kolano/ }).click();
+  await expect(page.locator('.czolo h1')).toHaveText('Kolano'); await expect(page.locator('#panel')).not.toBeVisible();
+  await page.goBack(); await expect(page.locator('.czolo h1')).toHaveText('Prosta');
+});
+test('odnośnik do przykładu przewija do niego', async ({ page }) => {
+  await page.goto(url('index.html')); await page.locator('.przyklady a', { hasText: 'Daszek' }).click();
+  await expect(page.locator('#ex-daszek')).toBeInViewport(); expect(await page.evaluate(() => scrollY)).toBeGreaterThan(300);
+});
+test('szukanie w spisie', async ({ page }) => {
+  await page.goto(url('index.html')); await page.fill('#szukaj', 'taksówk'); await expect(page.locator('.wiersz:visible')).toHaveCount(1);
+  await page.fill('#szukaj', 'xyz'); await expect(page.locator('#brak')).toBeVisible(); await expect(page.locator('.wiersz:visible')).toHaveCount(0);
+  await page.fill('#szukaj', ''); await expect(page.locator('.wiersz:visible')).toHaveCount(17);
+});
+test('odpowiedzi i podpowiedzi są schowane', async ({ page }) => {
+  await page.goto(url('index.html') + '#rozdzial-prosta'); await expect(page.locator('.ex details[open]')).toHaveCount(0);
+  await expect(page.locator('.ex .g + .pyt + details p')).not.toBeVisible();
+});
+test('postęp i adresy z pierwszej wersji kursu nadal działają', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('kurs-ok', '{"0-0":1,"4-1":1}'));
+  await page.goto(url('index.html') + '#etap-5');
+  await expect(page.locator('.czolo h1')).toHaveText('Suma neuronów'); await expect(page.locator('#ex-daszek .zad.ok')).toHaveCount(1); await expect(page.locator('#ex-limit .zad.ok')).toHaveCount(0);
+});
+test('Run rusza, zatrzymuje się i nie działa po zmianie rozdziału', async ({ page }) => {
+  await page.goto(url('index.html') + '#przyklad-kulka'); await klik(page, 'kulka', 'Run'); await expect(page.locator('#r-kulka')).toContainText(/Zrobione kroki: [2-9]/);
+  await klik(page, 'kulka', 'Pauza'); await expect(page.locator('#ex-kulka').getByRole('button', { name: 'Run' })).toBeVisible();
+  await klik(page, 'kulka', 'Run'); await page.goto(url('index.html') + '#rozdzial-prosta'); await page.waitForTimeout(700); await expect(page.locator('.czolo h1')).toHaveText('Prosta');
+});
+test('wzór z łańcucha zgadza się ze sprawdzeniem przez trącenie', async ({ page }) => {
+  await page.goto(url('index.html') + '#przyklad-ogniwa');
+  const t = (await page.locator('#r-ogniwa').innerText()).replace(/−/g, '-').replace(/,/g, '.');
+  const wzor = +t.match(/Nachylenia: w (-?[\d.]+\d)/)[1], tracenie = +t.match(/trąceniem w o 0\.001: (-?[\d.]+)/)[1];
+  expect(wzor).toBe(-96); expect(Math.abs(wzor - tracenie)).toBeLessThan(.3);
+});
