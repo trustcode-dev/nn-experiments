@@ -81,7 +81,7 @@ Ksiazka.rozdzial('kolano', {
 <p>O zgięciu decyduje więc <b>max</b>, a nie liczba neuronów czy prostych.</p>
 <h2>Dlaczego to takie ważne</h2>
 <p>Prosta włożona w prostą to nadal prosta. Weź 2x + 1, pomnóż przez 3 i dodaj 4: wychodzi 6x + 7. Nawet sto takich kroków daje jedną prostą, więc bez zgięcia dokładanie kolejnych neuronów nie miałoby sensu. Kolano jest najmniejszą rzeczą, która to zmienia.</p>
-<p>Taka funkcja zaginająca nazywa się <b>funkcją aktywacji</b>. Nasza ma w literaturze nazwę ReLU. Jest stała, wpisana przez programistę: uczą się tylko a i b.</p>
+<p>Taka funkcja zaginająca nazywa się <b>funkcją aktywacji</b>. Nasza ma w literaturze nazwę ReLU. Jest stała, wpisana przez programistę: uczą się tylko a i b. Inne zagięcia i to, dlaczego wygrało akurat to, znajdziesz w <a href="#aktywacje">Porównaniu aktywacji</a>. Co się dzieje, gdy zgięcie zabrać, zobaczysz w <a href="#figury">Figurach z prostych</a>.</p>
 <h2>To samo w Javie</h2>
 <pre>double neuron(double x) {
     double z = a * x + b;      // prosta

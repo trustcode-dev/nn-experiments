@@ -129,6 +129,17 @@ const N = (() => {
   const plat = (P, fh, kol, n = 16) => { const p = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const r = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(q => [q[0] / n, q[1] / n]), h = r.map(q => fh(...q)); if (Math.min(...h) >= 1) continue; p.push([P.gl((i + .5) / n, (j + .5) / n), `<polygon points="${r.map((q, k) => P(q[0], q[1], Math.min(1, h[k])).map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${kol(h)}" fill-opacity=".8" stroke="var(--card)" stroke-width=".7"/>`]); } return p; };
   // powtarzalne losowanie
   const los = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  // mała sieć do dodatków: warstwy [2, 8, 1], aktywacja [funkcja, nachylenie, mnożnik losowania], na końcu szansa i kara logarytmiczna
+  const mlp = (ile, akt, ziarno) => {
+    const r = los(ziarno), g = () => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.283 * r()), W = ile.slice(1).map((n, k) => ({ w: Array.from({ length: n }, () => Array.from({ length: ile[k] }, () => g() * Math.sqrt(akt[2] / ile[k]))), b: Array(n).fill(0) })), ost = W.length - 1;
+    const przod = (x, sl) => { let a = x; W.forEach((q, k) => { const z = q.w.map((w, j) => w.reduce((t, v, i) => t + v * a[i], q.b[j])); if (sl) sl.push([a, z]); a = k < ost ? z.map(akt[0]) : z; }); return a[0]; };
+    // nachylenia dla sum z w każdej warstwie; dodaj(k, j, i, v) zbiera nachylenia wag (i = −1: przesunięcie)
+    const wstecz = (x, y, dodaj) => { const sl = []; let e = [esy(przod(x, sl)) - y]; const D = []; for (let k = ost; k >= 0; k--) { const [a, z] = sl[k], d = k < ost ? e.map((v, j) => v * akt[1](z[j])) : e; D[k] = d; e = a.map((_, i) => d.reduce((t, v, j) => t + v * W[k].w[j][i], 0)); if (dodaj) d.forEach((v, j) => { a.forEach((u, i) => dodaj(k, j, i, v * u)); dodaj(k, j, -1, v); }); } return D; };
+    const strata = D => D.reduce((s, d) => { const z = przod(d); return s + Math.log(1 + Math.exp(-Math.abs(z))) + mx(d[2] ? -z : z); }, 0) / D.length;
+    const nowe = () => W.map(q => ({ w: q.w.map(w => w.map(() => 0)), b: q.b.map(() => 0) })), M = nowe(), V = nowe(); let t = 0;
+    const krok = (D, tempo, gladko) => { const G = nowe(); D.forEach(d => wstecz(d, d[2], (k, j, i, v) => { if (i < 0) G[k].b[j] += v / D.length; else G[k].w[j][i] += v / D.length; })); t++; const zm = (g, m, v, i) => { if (!gladko) return tempo * g; m[i] = .9 * m[i] + .1 * g; v[i] = .99 * v[i] + .01 * g * g; return tempo * m[i] / (1 - .9 ** t) / (Math.sqrt(v[i] / (1 - .99 ** t)) + 1e-8); }; W.forEach((q, k) => q.w.forEach((w, j) => { w.forEach((_, i) => { w[i] -= zm(G[k].w[j][i], M[k].w[j], V[k].w[j], i); }); q.b[j] -= zm(G[k].b[j], M[k].b, V[k].b, j); })); };
+    return { W, przod: x => przod(x), wstecz, strata, krok };
+  };
   const procent = p => p < .005 ? '0%' : p > .995 ? '100%' : Math.round(p * 100) + '%', esy = z => 1 / (1 + Math.exp(-z));
-  return { mx, f, p, pm, linia, napis, kropka, kreski, rozmiar, wykres, mapa, siec, ikona, znak, szala, historia, rzut, plat, los, procent, esy, RGB, KOL };
+  return { mx, f, p, pm, linia, napis, kropka, kreski, rozmiar, wykres, mapa, siec, ikona, znak, szala, historia, rzut, plat, mlp, los, procent, esy, RGB, KOL };
 })();

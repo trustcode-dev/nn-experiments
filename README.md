@@ -13,6 +13,9 @@ site/
     matematyka-calosc.js  strona o całej sieci i modelu językowym
     krajobraz.js      skąd kształt krzywej błędu, na prawdziwych danych
     miski.js          ile jest misek błędu, jak głębokich, szerokich i odległych
+    wstecz.js         propagacja wsteczna w sieci z warstwami, obok macierze
+    aktywacje.js      próg, sigmoida, tangens h, ReLU i następcy
+    figury.js         zamknięte figury z prostych, ze zgięciem i bez
     historia.js       oś czasu, ludzie i tło historyczne rozdziałów
     perspektywy.js    problemy i perspektywy, stan na grudzień 2026
     etapy.js          etapy uczenia się czytelnika i to, co ma umieć po każdym

@@ -73,3 +73,6 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 | U-14 | Czym jest jedna miska, jak zobaczyć teren przy wielu wagach, co dają skróty między warstwami i co znaczy, że miski są połączone dołem | #miski (D.10, D.11) | ✅ |
 | U-15 | Literatura i źródła | #literatura | ✅ |
 | U-16 | Etapy przyswajania materiału: co już umiem, gdzie jestem i co mnie czeka | #etapy, wiersz na okładce | ✅ |
+| U-17 | Złożenie pochodnych i propagacja wsteczna w sieci z wieloma neuronami i warstwami, obok macierze: co przez co, jaki wynik i co z niego wynika | #wstecz (W.1–W.3), odnośnik w rozdziale 6 | ✅ |
+| U-18 | Zestawić ReLU, sigmoidę i tangens h: co zastąpiło co i dlaczego | #aktywacje (A.1–A.3), odnośnik w rozdziale 4 | ✅ |
+| U-19 | Zamknięte figury z prostych, liczenie „w środku czy na zewnątrz”, porównanie z samymi prostymi bez zgięć | #figury (F.1–F.4), odnośniki w rozdziałach 4 i 9 | ✅ |

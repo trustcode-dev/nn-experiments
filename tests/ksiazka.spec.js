@@ -64,6 +64,16 @@ const ROZWIAZANIA = {
   morze: async (p, i) => { await set(p, i, { w1: 0, w2: 8 }); await set(p, i, { w1: 1, w2: 0 }); await klik(p, i, 'Run'); await ile(p, i, 2); },
   skroty: async (p, i) => { await set(p, i, { L: 12 }); for (let k = 0; k < 12 && await p.locator('#z-' + i + ' .zad.ok').count() < 1; k++) await klik(p, i, 'Inny start'); await klik(p, i, 'Ze skrótami'); },
   dolem: async (p, i) => { await set(p, i, { t: .5 }); await klik(p, i, 'Łukiem'); },
+  zlozenie: async (p, i) => { await set(p, i, { x: 1, a: 2, b: 1 }); await klik(p, i, 'max(0; u)'); await set(p, i, { b: -3 }); },
+  'cala-siec': async (p, i) => { await klik(p, i, 'Dalej', 10); await set(p, i, { r: 2 }); await klik(p, i, 'Dalej'); await klik(p, i, 'Cały krok nauki', 10); await ile(p, i, 3); },
+  drogi: async (p, i) => { await set(p, i, { j: 2 }); await set(p, i, { j: 1, v1: -1 }); },
+  zgiecia: async (p, i) => { await set(p, i, { z: 0 }); await set(p, i, { z: 4 }); await set(p, i, { z: -2 }); },
+  gasnie: async (p, i) => { await set(p, i, { L: 12 }); await set(p, i, { L: 15 }); await klik(p, i, 'ReLU'); },
+  wyscig: async (p, i) => { await klik(p, i, 'Run'); await ile(p, i, 1); await set(p, i, { L: 5 }); await klik(p, i, 'Run'); await ile(p, i, 2); },
+  trojkat: async (p, i) => { await set(p, i, { x: 0, y: -2 }); await klik(p, i, 'Bez zgięć'); await set(p, i, { v1: 3, v2: 0, v3: 0 }); },
+  boki: async (p, i) => { await set(p, i, { n: 3 }); await set(p, i, { n: 16 }); await klik(p, i, 'Bez zgięć'); },
+  'dwie-figury': async (p, i) => { await klik(p, i, 'A bez B'); await set(p, i, { bx: -.4, by: 0, br: .8, x: -.4, y: 0 }); await klik(p, i, 'A lub B'); await set(p, i, { bx: 2.2, br: .5 }); await klik(p, i, 'Bez zgięć'); },
+  pojedynek: async (p, i) => { await klik(p, i, 'Run'); await ile(p, i, 1); await klik(p, i, 'Ramka'); await set(p, i, { L: 2 }); await klik(p, i, 'Run'); await ile(p, i, 2); },
 };
 const lista = (p, dodatki) => p.evaluate(d => (d ? Ksiazka.dodatki : Ksiazka.lista).map(r => ({ id: r.id, nr: r.nr, nazwa: r.nazwa, gotowy: r.gotowy, wymaga: r.wymaga, plan: r.planowane.length, przyklady: r.gotowe.map(e => ({ id: e.id, nr: e.nr, nazwa: e.nazwa, zadania: e.zadania.length })) })), dodatki);
 
@@ -94,8 +104,8 @@ test('każdy rozdział się otwiera i mieści na ekranie', async ({ page }) => {
 test('odnośniki wewnątrz książki prowadzą do istniejących miejsc', async ({ page }) => {
   await page.goto(url('index.html')); const r = await lista(page);
   await page.goto(url('index.html') + '#slowniczek'); const pojecia = await page.locator('.haslo').evaluateAll(l => l.map(x => '#pojecie-' + x.id.slice(2)));
-  const znane = new Set([...(await lista(page, true)).flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id)), '#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.filter(x => x.gotowy).map(x => '#matematyka-' + x.id), ...pojecia, ...r.map(x => '#rozdzial-' + x.id), ...r.flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id))]);
-  for (const h of ['#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.map(x => '#rozdzial-' + x.id)]) {
+  const znane = new Set([...(await lista(page, true)).flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id)), '#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.filter(x => x.gotowy).map(x => '#matematyka-' + x.id), ...pojecia, ...r.map(x => '#rozdzial-' + x.id), ...r.flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id))]);
+  for (const h of ['#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.map(x => '#rozdzial-' + x.id)]) {
     await page.goto(url('index.html') + h);
     for (const a of await page.locator('a[href^="#"]').evaluateAll(l => l.map(x => x.getAttribute('href')))) expect(znane, `${h} → ${a}`).toContain(a);
   }
@@ -183,7 +193,7 @@ test('słownik: szukanie po polsku i po angielsku', async ({ page }) => {
   await page.fill('#szukaj-p', 'xyz'); await expect(page.locator('#brak-p')).toBeVisible();
   await page.goto(url('index.html') + '#pojecie-softmax'); await expect(page.locator('#p-softmax')).toBeInViewport();
 });
-test('dodatki mieszczą się na ekranie', async ({ page }) => { for (const h of ['#matematyka', '#krajobraz', '#miski', '#historia', '#perspektywy', '#etapy', '#literatura', '#slowniczek', '#wzory']) { await page.goto(url('index.html') + h); await expect(page.locator('.czolo h1')).toBeVisible(); await fits(page); } });
+test('dodatki mieszczą się na ekranie', async ({ page }) => { for (const h of ['#matematyka', '#krajobraz', '#miski', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', '#slowniczek', '#wzory']) { await page.goto(url('index.html') + h); await expect(page.locator('.czolo h1')).toBeVisible(); await fits(page); } });
 test('oś czasu jest po kolei, a każdy gotowy rozdział ma tło historyczne', async ({ page }) => {
   await page.goto(url('index.html') + '#historia'); const lata = await page.locator('.tekst table').last().locator('tr td:first-child').allInnerTexts();
   expect(lata.length).toBeGreaterThan(30); expect(lata).toEqual([...lata].sort((a, b) => a - b));
@@ -206,4 +216,12 @@ test('etapy: odhaczanie przesuwa miejsce, zapisuje się i widać je na okładce'
 });
 test('literatura zbiera źródła z pozostałych stron', async ({ page }) => {
   await page.goto(url('index.html') + '#literatura'); for (const t of ['Historia i ludzie', 'Krajobraz błędu', 'Miski błędu', 'Problemy i perspektywy']) await expect(page.locator('#strona h3', { hasText: t })).toHaveCount(1);
+});
+test('propagacja wsteczna: macierze, drogi i trącenie dają to samo', async ({ page }) => {
+  await page.goto(url('index.html') + '#przyklad-drogi');
+  for (const i of [1, 2]) for (const j of [1, 2, 3]) { await set(page, 'drogi', { i, j }); const t = (await page.locator('#r-drogi').innerText()).replace(/−/g, '-').replace(/,/g, '.'), suma = +t.match(/= (-?[\d.]+)\s+W tabeli/)[1]; expect(+t.match(/z macierzy: (-?[\d.]+)/)[1]).toBe(suma); expect(Math.abs(+t.match(/Trącenie wagi: (-?[\d.]+)/)[1] - suma)).toBeLessThan(.2); }
+});
+test('bez zgięć figura znika, a z kolanami zgadza się z prawdą', async ({ page }) => {
+  await page.goto(url('index.html') + '#przyklad-trojkat'); const zle = async () => +(await page.locator('#r-trojkat').innerText()).match(/część mapy: (\d+)%/)[1];
+  expect(await zle()).toBeLessThan(4); await klik(page, 'trojkat', 'Bez zgięć'); expect(await zle()).toBeGreaterThan(50);
 });
