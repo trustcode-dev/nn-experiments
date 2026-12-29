@@ -5,7 +5,7 @@ const wstecz = s => { const c = przod(s), e = 2 * c.d, ga = e * s.v, gz = c.z > 
 Ksiazka.rozdzial('lancuch', {
   wstep: 'Błąd widać na końcu sieci, a wagi siedzą w środku. Ten rozdział pokazuje, jak wiadomość o błędzie wraca do każdej z nich. To serce uczenia sieci.',
   tresc: [
-    `<p>Weźmy jeden neuron i jedną daną: 4 godziny parkowania, prawdziwa cena 10 zł. Liczba idzie od lewej do prawej przez kolejne stacje: prosta daje z, kolano daje a, mnożenie przez v daje wynik ŷ.</p>
+    `<p>Weźmy jeden neuron i jedną daną: 4 godziny parkowania, prawdziwa cena 10 zł. Liczba idzie od lewej do prawej przez kolejne stacje: prosta daje z, kolano daje a (od teraz a to wynik neuronu, a waga to w), mnożenie przez v daje wynik ŷ. Daszek nad y znaczy: to odpowiedź modelu, a nie prawda.</p>
 <p>Zmiana wagi w nie dotyka wyniku bezpośrednio. Najpierw zmienia z, to zmienia a, to zmienia ŷ, a dopiero to zmienia błąd. Jak w skrzyni biegów: każde koło przekazuje ruch następnemu, z własnym przełożeniem.</p>
 <p>A przełożenia się mnoży. Jeśli pierwsze koło kręci drugim 4 razy mocniej, a drugie trzecim 3 razy mocniej, to pierwsze kręci trzecim 12 razy mocniej.</p>`,
     { przyklad: {

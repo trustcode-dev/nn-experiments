@@ -43,7 +43,7 @@ dialog{border:0;padding:0;margin:0;width:min(400px,92vw);height:100%;max-height:
 .wiersz p{font-size:17px;color:var(--soft);margin-top:4px;max-width:62ch}
 .przyklady{list-style:none;margin:10px 0 0;padding:0;font:15px/1.4 var(--ui);display:grid;gap:0 28px}@media(min-width:760px){.przyklady{grid-template-columns:1fr 1fr}}
 .przyklady li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:6px;padding:8px 0;color:var(--soft)}.przyklady a{font-weight:600}.przyklady .ok{color:var(--hot);font-weight:600}
-.dodatki{display:grid;gap:14px;margin-top:18px}@media(min-width:760px){.dodatki{grid-template-columns:repeat(3,1fr)}}.dodatki a{display:block;background:var(--pole);border-radius:14px;padding:18px;color:var(--ink);text-decoration:none}.dodatki b{font:700 20px var(--tyt);display:block}.dodatki span{font:15px/1.45 var(--ui);color:var(--soft)}
+.dodatki{display:grid;gap:14px;margin-top:18px}@media(min-width:760px){.dodatki{grid-template-columns:repeat(2,1fr)}}.dodatki a{display:block;background:var(--pole);border-radius:14px;padding:18px;color:var(--ink);text-decoration:none}.dodatki b{font:700 20px var(--tyt);display:block}.dodatki span{font:15px/1.45 var(--ui);color:var(--soft)}
 #brak{margin-top:24px}
 
 /* rozdział */
@@ -77,3 +77,12 @@ summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--hot);width:fit-
 .koniec{background:var(--ink);color:var(--inv);border-radius:16px;padding:22px clamp(18px,3vw,28px);margin-top:48px!important}.koniec>*+*{margin-top:12px}.koniec h2{margin:0;font-size:24px}
 .obok{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px!important;font-family:var(--ui)}.obok a{border:1.5px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}.obok small{display:block;font-weight:400;color:var(--soft);font-size:14px}.obok a:last-child{text-align:right}
 dl{margin:0}dt{font:700 19px var(--tyt);padding-top:16px;border-top:1px solid var(--line);margin-top:16px}dd{margin:4px 0 0}dd a{font:15px var(--ui)}
+
+/* matematyka i słownik */
+.mat{margin-top:44px;padding-top:4px}.mat>h2{border-top:3px solid var(--ink);padding-top:22px}.mat h3{font-size:21px;margin-top:30px}
+.r{font:600 19px/1.6 var(--tyt);background:var(--pole);border-radius:10px;padding:12px 16px;overflow-wrap:anywhere}
+dt span[lang]{font:15px var(--ui);color:var(--soft)}.nowe dt{font-size:18px;margin-top:12px;padding-top:12px}.nowe dt a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px}.nowe dd{font-size:17px;color:var(--soft)}
+#szukaj-p{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px}
+.litera{font:700 34px/1 var(--tyt);color:var(--hot);margin-top:36px}.haslo[hidden],.litera[hidden]{display:none}.haslo{scroll-margin-top:80px}
+.znaki td:first-child{font:600 19px var(--tyt);white-space:nowrap;padding-right:16px}.znaki i{font-style:normal;color:var(--soft)}.znaki td:last-child,.znaki th:last-child{text-align:right;padding-right:0}
+.haslo .ui{font-size:15px;color:var(--soft)}

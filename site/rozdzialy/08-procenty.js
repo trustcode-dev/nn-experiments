@@ -14,9 +14,9 @@ Ksiazka.rozdzial('procenty', {
     { przyklad: {
       id: 'egzamin', etap: 'reka', nazwa: 'Godziny nauki i szansa na zdanie', rysunek: 'Krzywa S: szansa zdania w zależności od godzin nauki',
       pytanie: 'Która liczba decyduje o tym, przy ilu godzinach jest pół na pół, a która o tym, jak gwałtownie rośnie szansa?',
-      odpowiedz: 'Pół na pół jest tam, gdzie suma wynosi 0, czyli w −b : a. Stromość ustala waga a: im większa, tym bliżej do twardego progu.',
+      odpowiedz: 'Pół na pół jest tam, gdzie suma wynosi 0, czyli w −b : w. Stromość ustala waga w: im większa, tym bliżej do twardego progu.',
       stan: { a: .5, b: -1, x: 4 },
-      suwaki: [['a', 'a: waga godzin', 0, 4, .1], ['b', 'b: przesunięcie', -20, 5, .5], ['x', 'godziny nauki', 0, 10, .5]],
+      suwaki: [['a', 'w: waga godzin', 0, 4, .1], ['b', 'b: przesunięcie', -20, 5, .5], ['x', 'godziny nauki', 0, 10, .5]],
       obrazy: [['siec', 'Neuron z krzywą S na końcu', 'Godziny, suma, procent'], ['s', 'Od sumy do procentu', 'Krzywa S w zależności od sumy']],
       rysuj({ s, svg, o }) {
         const z = s.a * s.x + s.b, y = N.esy(z);
@@ -26,12 +26,15 @@ Ksiazka.rozdzial('procenty', {
       },
       rachunek({ s }) { const z = s.a * s.x + s.b; return `<p class="f">suma = ${N.f(s.a)} · ${N.f(s.x)}${N.pm(s.b)} = ${N.f(z)}</p><p class="f">szansa = 1 : (1 + e<sup>${N.f(-z)}</sup>) = ${N.f(100 * N.esy(z), 1)}%</p><p>e to stała, około 2,72. Pół na pół wypada przy ${s.a ? `<b>${N.f(-s.b / s.a)} h</b>` : 'żadnej liczbie godzin, bo waga wynosi 0'}.</p><p>Kółka u góry zdały, kwadraty na dole oblały.</p>`; },
       zadania: [
-        { tresc: 'Ustaw krzywą tak, żeby 4 godziny dawały 50%, a 6 godzin ponad 95%.', podpowiedz: 'Pół na pół jest przy −b : a = 4. Potem zwiększaj a i b razem.', wniosek: 'Miejsce i stromość to dwa osobne pokrętła, tak jak przy kolanie.', gotowe: ({ s }) => Math.abs(4 * s.a + s.b) < .01 && N.esy(6 * s.a + s.b) > .95 },
+        { tresc: 'Ustaw krzywą tak, żeby 4 godziny dawały 50%, a 6 godzin ponad 95%.', podpowiedz: 'Pół na pół jest przy −b : w = 4. Potem zwiększaj w i oddalaj b od zera.', wniosek: 'Miejsce i stromość to dwa osobne pokrętła, tak jak przy kolanie.', gotowe: ({ s }) => Math.abs(4 * s.a + s.b) < .01 && N.esy(6 * s.a + s.b) > .95 },
         { tresc: 'Zrób neuron, który nic nie wie: 50% dla każdej liczby godzin.', podpowiedz: 'Suma musi zawsze wynosić 0.', wniosek: 'Same zera to stan sprzed nauki: czyste „nie wiem”.', gotowe: ({ s }) => s.a === 0 && s.b === 0 }],
     } },
-    `<h2>Jak karać za procenty</h2>
+    `<h2>Trzy zakończenia tej samej sumy</h2>
+<p>Neuron zawsze liczy tę samą sumę. Różni się tylko tym, co z nią robi na końcu:</p>
+<table><tr><th>zakończenie</th><th>wynik</th><th>gdzie się przydaje</th></tr><tr><td><b>kolano</b>, max(0; z)</td><td>zero albo dowolnie dużo</td><td>w środku sieci (rozdziały 4–6)</td></tr><tr><td><b>próg</b>, czy z > 0</td><td>tak albo nie</td><td>gdy trzeba zdecydować (rozdział 7)</td></tr><tr><td><b>krzywa S</b></td><td>od 0 do 100%</td><td>na końcu sieci, gdy liczy się pewność</td></tr></table>
+<h2>Jak karać za procenty</h2>
 <p>W rozdziale 2 mierzyliśmy błąd kwadratem różnicy. Przy procentach lepiej działa inna miara, bo pomyłka „jestem pewien na 99%” powinna boleć dużo mocniej niż pomyłka „chyba, na 55%”.</p>
-<p>Patrzymy tylko na jedno: <b>jaką szansę model dał temu, co się naprawdę stało</b>. Dał 90%? Mała kara. Dał 1%? Ogromna. Wzór używa logarytmu, ale jego sens widać na wykresie.</p>`,
+<p>Patrzymy tylko na jedno: <b>jaką szansę model dał temu, co się naprawdę stało</b>. Dał 90%? Mała kara. Dał 1%? Ogromna. Wzór używa logarytmu (na kalkulatorze klawisz ln). Skąd się tam wziął, tłumaczy <a href="#matematyka-procenty">matematyka tego rozdziału</a>, a jego sens widać na wykresie.</p>`,
     { przyklad: {
       id: 'kara', etap: 'miara', nazwa: 'Kara za pewność siebie', rysunek: 'Krzywa kary w zależności od szansy danej prawdziwej odpowiedzi',
       pytanie: 'Prognoza mówi: 99% szans na deszcz. Jest sucho. Ile razy większa kara niż przy prognozie 55%?',

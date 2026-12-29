@@ -20,7 +20,7 @@ Ksiazka.spis([
   { nazwa: 'Część 2. Od kresek do kształtów', rozdzialy: [
     { id: 'dwie-cechy', nazwa: 'Dwie cechy', wymaga: ['prosta', 'kolano'], opis: 'Neuron z dwoma wejściami to zgięta kartka, a na mapie kreska.', planowane: [
       ['Trzy cechy w sześcianie', 'Kreska zamienia się w płaszczyznę, którą można obracać.']] },
-    { id: 'procenty', nazwa: 'Tak czy nie, w procentach', wymaga: ['blad', 'dwie-cechy'], opis: 'Zamiana sumy na pewność i błąd dla odpowiedzi tak albo nie.', planowane: [
+    { id: 'procenty', nazwa: 'Tak czy nie, w procentach', wymaga: ['krok', 'lancuch', 'dwie-cechy'], opis: 'Zamiana sumy na pewność i błąd dla odpowiedzi tak albo nie.', planowane: [
       ['Fałszywy alarm czy przeoczenie?', 'Przesuwasz próg i wybierasz, która pomyłka jest gorsza.']] },
     { id: 'warstwy', nazwa: 'Warstwy', wymaga: ['suma', 'lancuch', 'dwie-cechy', 'procenty'], opis: 'Z kresek powstają wyspy, a z wysp dowolne kształty.', planowane: [
       ['Kula w sześcianie', 'Trzy cechy i bryła z płaskich ścianek.']] },
@@ -30,9 +30,9 @@ Ksiazka.spis([
       ['Brakująca cecha', 'Ciśnienie, które nagle rozdziela wymieszane dni.']] },
     { id: 'wiele-odpowiedzi', nazwa: 'Wiele odpowiedzi', wymaga: ['procenty', 'warstwy'], opis: 'Kilka neuronów na końcu i procenty, które sumują się do stu.', planowane: [
       ['Cyfry z kratek', 'Rysujesz cyfrę na siatce, a sieć zgaduje którą.']] },
-    { id: 'grupowanie', nazwa: 'Grupowanie bez podpowiedzi', wymaga: ['dwie-cechy'], opis: 'Komputer sam znajduje skupiska, gdy nikt nie podpisał danych.', planowane: [
+    { id: 'grupowanie', nazwa: 'Grupowanie bez podpowiedzi', wymaga: ['blad', 'dwie-cechy', 'procenty'], opis: 'Komputer sam znajduje skupiska, gdy nikt nie podpisał danych.', planowane: [
       ['Ile jest grup?', 'Wykres, który pomaga wybrać k, i dlaczego nie ma jednej dobrej odpowiedzi.']] },
-    { id: 'rodzaje', nazwa: 'Rodzaje uczenia', wymaga: ['krok', 'procenty', 'grupowanie'], opis: 'Z podpisami, bez podpisów, z zakrytym słowem i z nagrodami: skąd model wie, że się pomylił.', planowane: [
+    { id: 'rodzaje', nazwa: 'Rodzaje uczenia', wymaga: ['krok', 'wiele-odpowiedzi', 'grupowanie'], opis: 'Z podpisami, bez podpisów, z zakrytym słowem i z nagrodami: skąd model wie, że się pomylił.', planowane: [
       ['Robot w labiryncie', 'Nagroda dopiero na końcu drogi i pytanie, które kroki na nią zapracowały.']] }] },
   { nazwa: 'Część 3. Słowa jako liczby', rozdzialy: [
     { id: 'wektory', nazwa: 'Tokeny i wektory', wymaga: ['krok', 'dwie-cechy'], opis: 'Słowo jako punkt na mapie, którego położenia sieć uczy się sama.', planowane: [

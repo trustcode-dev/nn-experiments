@@ -57,7 +57,7 @@ Ksiazka.rozdzial('wiele-odpowiedzi', {
     } },
     `<p class="zrodlo">Dane: palmerpenguins (Horst, Hill, Gorman 2020), pomiary: Gorman, Williams, Fraser (2014), licencja CC0. Sieć jest tu sprawdzana na tych samych ptakach, na których się uczyła. Dlaczego to za mało, wyjaśni rozdział <a href="#rozdzial-nowe-dane">Nowe dane</a>.</p>
 <h2>Most do modeli językowych</h2>
-<p>Model językowy kończy się dokładnie tak samo. Różnica polega na liczbie neuronów wyniku: zamiast trzech gatunków ma po jednym na każdy token, zwykle ponad sto tysięcy. Pytanie brzmi: <b>w którym obszarze leży teraz to zdanie</b>, a softmax rozdziela procenty między następne słowa.</p>
+<p>Model językowy kończy się dokładnie tak samo. Różnica polega na liczbie neuronów wyniku: zamiast trzech gatunków ma po jednym na każdy token, czyli słowo albo jego kawałek. Zwykle to dziesiątki albo setki tysięcy. Pytanie brzmi: <b>w którym obszarze leży teraz to zdanie</b>, a softmax rozdziela procenty między następne słowa.</p>
 <h2>To samo w Javie</h2>
 <pre>double[] softmax(double[] sumy) {
     double razem = 0;

@@ -56,7 +56,7 @@ Ksiazka.rozdzial('kolano', {
     } },
     `<p>Zapamiętaj podział ról. <b>Dodawanie</b> miesza proste w jedną nową prostą. <b>Wybieranie</b> zostawia po kawałku każdej z nich, a na styku powstaje kolano. „Większa” zgina linię w górę, „mniejsza” w dół.</p>
 <h2>Gdy masz tylko max(0; …)</h2>
-<p>Sieć nie ma działania „weź większą z dwóch prostych”. Jej neurony umieją porównywać tylko z zerem. To jednak wystarczy, jeśli zadać inne pytanie: <b>o ile druga taryfa jest droższa od pierwszej?</b></p>
+<p>W następnym rozdziale połączymy neurony w <b>sieć</b>. Sieć nie ma działania „weź większą z dwóch prostych”. Jej neurony umieją porównywać tylko z zerem. To jednak wystarczy, jeśli zadać inne pytanie: <b>o ile druga taryfa jest droższa od pierwszej?</b></p>
 <p>Różnica to (4x + 2) − (2x + 10) = 2x − 8. Gdy jest ujemna, druga taryfa jest tańsza i nic nie dopłacasz. Gdy jest dodatnia, dopłacasz właśnie tyle. A „ujemne zamień na zero” to dokładnie jeden neuron:</p>
 <p class="wzor">max(2x + 10; 4x + 2) = (2x + 10) + max(0; 2x − 8)</p>`,
     { przyklad: (() => {
@@ -73,7 +73,7 @@ Ksiazka.rozdzial('kolano', {
         rachunek: ({ s }) => `<p class="f">y = (${N.f(s.a)}x${N.pm(s.b)}) + max(0; ${N.f(s.w)}x${N.pm(s.c)})</p><table class="licz"><tr><th>x</th><th>prosta</th><th>neuron</th><th>razem</th><th>cel</th></tr>${[2, 4, 6, 8].map(x => `<tr><td>${x}</td><td>${N.f(s.a * x + s.b)}</td><td>${N.f(N.mx(s.w * x + s.c))}</td><td><b>${N.f(y(s)(x))}</b></td><td>${N.f(cel(x))}</td></tr>`).join('')}</table><p>Fioletowa przerywana to prosta, pomarańczowa to neuron, różowa to suma.</p><p>Największa odległość od celu: <b>${N.f(odstep(s), 1)} zł</b></p>`,
         zadania: [
           { tresc: 'Odtwórz droższą z dwóch taryf.', podpowiedz: 'Zacznij od prostej 2x + 10. Potem dobierz neuron tak, żeby ruszył przy x = 4.', wniosek: 'Zgina jeden neuron. Prosta tylko nadaje nachylenie początkowe.', gotowe: ({ s }) => odstep(s) < .01 },
-          { tresc: 'Zrób to samo drugim sposobem: zacznij od drugiej taryfy, 4x + 2.', podpowiedz: 'Teraz dopłata jest potrzebna przed x = 4, a nie po. Jaki znak musi mieć w?', wniosek: 'Dwa różne zestawy wag, ten sam wykres. Dlatego sieć ucząca się sama może dojść do innych liczb niż Ty.', gotowe: ({ s }) => odstep(s) < .01 && s.w < 0 }],
+          { tresc: 'Zrób to samo drugim sposobem: zacznij od drugiej taryfy, 4x + 2.', podpowiedz: 'Teraz dopłata jest potrzebna przed x = 4, a nie po. Jaki znak musi mieć w?', wniosek: 'Dwa różne zestawy wag, ten sam wykres. Dlatego komputer, który uczy się sam, może dojść do innych liczb niż Ty.', gotowe: ({ s }) => odstep(s) < .01 && s.w < 0 }],
       };
     })() },
     `<h2>Sposoby na kolano w jednej tabeli</h2>
@@ -92,7 +92,7 @@ double drozszaTaryfa(double x) {
     return (2 * x + 10) + Math.max(0, 2 * x - 8);
 }</pre>
 <div class="pomylka"><p><b>Częsta pomyłka.</b> „Kolana trzeba się nauczyć”. Samo zgięcie jest zawsze takie samo. Wędruje po wykresie tylko dlatego, że zmieniają się a i b.</p></div>`],
-  zabierasz: '<p><b>Neuron</b> to prosta, a potem zgięcie: max(0; a · x + b). Od następnych rozdziałów wagę przy wejściu nazywamy <b>w</b>, bo tak robią wszyscy.</p><p>Jeden neuron daje jedno kolano. A co, gdy cena najpierw rośnie, a potem staje?</p>',
+  zabierasz: '<p><b>Neuron</b> to prosta, a potem zgięcie: max(0; a · x + b). Od następnego rozdziału wagę przy wejściu nazywamy <b>w</b>, bo tak robią wszyscy. Litera a przyda się później do czegoś innego.</p><p>Jeden neuron daje jedno kolano. A co, gdy cena najpierw rośnie, a potem staje?</p>',
   pojecia: [['Maksimum (max)', 'Większa z dwóch liczb. max(0; −5) = 0, max(0; 3) = 3. Wybiera, zamiast mieszać, i dlatego potrafi zgiąć linię.'], ['Neuron', 'Suma wejść pomnożonych przez wagi, plus przesunięcie, a na końcu zgięcie.'], ['Kolano', 'Robocza nazwa miejsca, w którym wynik neuronu zmienia nachylenie. Leży tam, gdzie prosta przecina zero.'], ['Funkcja aktywacji', 'Zgięcie dokładane po sumie. Bez niego cała sieć byłaby jedną prostą.'], ['ReLU', 'Funkcja aktywacji max(0; z): dodatnie przepuszcza, ujemne zamienia na 0.']],
   wzory: [['Neuron z jednym wejściem', 'y = max(0; a · x + b)'], ['Położenie kolana', 'x = −b : a'], ['Większa z dwóch prostych', 'max(p₁; p₂) = p₁ + max(0; p₂ − p₁)']],
 });

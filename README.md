@@ -9,6 +9,9 @@ site/
   rozdzialy/
     spis.js           spis treści: części, rozdziały, zależności, planowane przykłady
     01-prosta.js …    treść rozdziałów, każdy w osobnym pliku
+    matematyka.js     część matematyczna każdego rozdziału
+    matematyka-calosc.js  strona o całej sieci i modelu językowym
+    slownik.js        nazwy angielskie, pojęcia z planowanych części, znaki we wzorach
     _szablon.js       wzór nowego rozdziału i przykładu
   js/ksiazka.js       silnik: nawigacja, przykłady, zadania, postęp
   js/narzedzia.js     liczby po polsku, wykresy, mapy, schematy sieci, ikony
