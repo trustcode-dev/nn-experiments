@@ -36,6 +36,7 @@ Ksiazka.rozdzial('krok', {
 <p>Zwiększ a o 0,01 i zobacz, o ile zmienił się błąd. Podziel jedno przez drugie. To jest <b>nachylenie</b>:</p>
 <ul><li><b>ujemne:</b> większe a zmniejsza błąd, więc trzeba iść w prawo</li><li><b>dodatnie:</b> większe a zwiększa błąd, więc trzeba iść w lewo</li><li><b>bliskie zera:</b> jesteś na płaskim, zwykle przy dnie</li></ul>
 <p>W szkole nazywa się to pochodną. Trącanie działa zawsze, ale jest wolne: przy miliardzie wag trzeba by miliard razy przeliczyć cały model. Dlatego używa się wzoru, który daje ten sam wynik od razu. Dla naszego błędu to średnia z 2 · różnica · x.</p>
+<p>Fioletowa linia w przykładzie to <b>styczna</b>: prosta o tym samym nachyleniu co krzywa w tym punkcie. Jak długo można jej wierzyć i skąd wiadomo, że dno jest blisko, sprawdzisz w <a href="#krajobraz">Krajobrazie błędu</a>.</p>
 <h2>Krok nauki</h2>
 <p class="wzor">nowa waga = stara waga − tempo · nachylenie</p>
 <p>Minus bierze się stąd, że nachylenie pokazuje pod górę, a my chcemy w dół. <b>Tempo</b> to jedyna liczba, którą wybiera człowiek:</p>

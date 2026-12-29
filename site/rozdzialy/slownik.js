@@ -15,6 +15,10 @@ Ksiazka.slownik({
   },
   // [pojęcie, po angielsku, wyjaśnienie, rozdział, który je rozwinie]
   dalej: [
+    ['Styczna', 'tangent line', 'Prosta, która w danym punkcie ma to samo nachylenie co krzywa. Z bliska prawie się z nią pokrywa.', 'krok'],
+    ['Minimum lokalne', 'local minimum', 'Dno doliny: w najbliższej okolicy nie ma nic niższego, ale dalej może być.', 'lancuch'],
+    ['Punkt siodłowy', 'saddle point', 'Płaskie miejsce, z którego w jedną stronę idzie się pod górę, a w inną w dół.', 'lancuch'],
+    ['Płaskowyż', 'plateau', 'Obszar, w którym błąd jest duży, a nachylenie prawie zerowe, więc nauka stoi.', 'lancuch'],
     ['Przeuczenie', 'overfitting', 'Model zapamiętał przykłady zamiast zasady: w nauce prawie się nie myli, a na nowych danych tak.', 'nowe-dane'],
     ['Zbiór uczący i testowy', 'training set, test set', 'Podział danych na te do nauki i te odłożone na sprawdzian.', 'nowe-dane'],
     ['Regularyzacja', 'regularization', 'Sposoby na to, żeby model nie wkuwał, na przykład dopłata do błędu za duże wagi.', 'nowe-dane'],
