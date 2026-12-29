@@ -54,7 +54,7 @@ dialog{border:0;padding:0;margin:0;width:min(400px,92vw);height:100%;max-height:
 .tekst ul{padding-left:1.2em}.tekst li+li{margin-top:6px}
 pre{overflow-x:auto;background:light-dark(#06222e,#03141b);color:#e6f4f9;border-radius:12px;padding:16px;font:14.5px/1.6 ui-monospace,Menlo,Consolas,monospace;tab-size:4}
 .pomylka{border:2px solid var(--ink);border-radius:14px;padding:16px 18px}.pomylka b{font-family:var(--tyt)}
-table{width:100%;border-collapse:collapse;font:15px/1.4 var(--ui);font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 6px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;font-weight:400;color:var(--soft);font-size:14px}
+table{width:100%;border-collapse:collapse;font:15px/1.4 var(--ui);font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 6px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;font-weight:400;color:var(--soft);font-size:14px}.tekst td,.tekst th{overflow-wrap:anywhere;hyphens:auto}
 .licz td,.licz th{text-align:right;padding:6px 3px}.licz td:first-child,.licz th:first-child{text-align:left}
 
 /* przykład */

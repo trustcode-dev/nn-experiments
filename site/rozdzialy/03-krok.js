@@ -42,7 +42,7 @@ Ksiazka.rozdzial('krok', {
 <ul><li>za małe: kulka drepcze i nauka trwa wieki</li><li>dobre: kilka długich kroków, potem coraz krótsze</li><li>za duże: kulka przeskakuje dolinę i błąd wybucha</li></ul>
 <h2>Trzy etapy życia modelu</h2>
 <p>Do tej pory model tylko się uczył. W prawdziwym zastosowaniu to dopiero początek, a dalsze etapy rządzą się innymi prawami:</p>
-<table><tr><th></th><th>nauka</th><th>sprawdzian</th><th>praca</th></tr><tr><td>co dostaje</td><td>przykłady z odpowiedziami</td><td>inne przykłady z odpowiedziami</td><td>same pytania</td></tr><tr><td>czy liczymy błąd</td><td>tak</td><td>tak</td><td>nie, prawdy nie znamy</td></tr><tr><td>czy wagi się zmieniają</td><td><b>tak</b></td><td>nie</td><td>nie</td></tr><tr><td>jak często</td><td>tysiące kroków</td><td>co jakiś czas</td><td>przy każdym pytaniu</td></tr></table>
+<table><tr><th></th><th>nauka</th><th>sprawdzian</th><th>praca</th></tr><tr><td>co dostaje</td><td>paragony z ceną</td><td>inne paragony z ceną</td><td>same kilometry</td></tr><tr><td>czy liczymy błąd</td><td>tak</td><td>tak</td><td>nie, prawdy nie znamy</td></tr><tr><td>czy wagi się zmieniają</td><td><b>tak</b></td><td>nie</td><td>nie</td></tr><tr><td>jak często</td><td>tysiące kroków</td><td>co jakiś czas</td><td>przy każdym pytaniu</td></tr></table>
 <p>Najważniejszy jest trzeci wiersz. Poza nauką wagi są <b>zamknięte na kłódkę</b>. Model, który pracuje, tylko podstawia liczby do gotowego wzoru.</p>
 <p>Na sprawdzian trzeba odłożyć osobne paragony. Gdyby pytać o te same, na których model się uczył, nie wiedzielibyśmy, czy zrozumiał cennik, czy po prostu zapamiętał kwoty.</p>`,
     { przyklad: {
