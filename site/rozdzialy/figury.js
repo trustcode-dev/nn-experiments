@@ -14,21 +14,7 @@ const KIER = [[0, -1], [.82, .57], [-.87, .5]], trojkat = s => KIER.map((k, i) =
 const wielokat = (n, r) => Array.from({ length: n }, (_, i) => { const t = 2 * Math.PI * i / n - Math.PI / 2; return [Math.cos(t), Math.sin(t), r]; });
 const tr = c => Object.keys(TRYBY).filter(k => c.includes(k)).map(k => ({ napis: TRYBY[k], klik: q => { q.s.m = k; }, wcisniety: q => q.s.m === k }));
 
-// sieć jak na tablicy: kółka wejść, neurony podzielone na sumę i zgięcie, na końcu neuron, który zbiera odpowiedzi
-// o: { we: [[nazwa, wartość]], ne: [{ w: [wagi], z, a, n }], v: [wagi do wyniku], b, wynik, tryb }
-const tablica = (svg, o) => {
-  const n = o.ne.length, W0 = svg.clientWidth || 320, r = n > 9 ? 13 : n > 5 ? 20 : W0 < 480 ? 31 : 38, od = n > 9 ? 31 : n > 5 ? 47 : 104, H = Math.max(n * od + 24, 190), W = N.rozmiar(svg, H), x0 = 24, x1 = W * .5, rk = W0 < 480 ? 33 : 42, x2 = W - rk - 8, cy = H / 2 - 8, yn = i => cy + (i - (n - 1) / 2) * od, yw = i => cy + (i - (o.we.length - 1) / 2) * Math.min(120, H * .45), duze = n <= 5;
-  const pod = 'paint-order:stroke;stroke:var(--card);stroke-width:5px;font-weight:600;', kol = v => v < 0 ? 'var(--neg)' : 'var(--knee)'; let l = '', t = '';
-  const zgiecie = (cx, y, R) => { const m = R * .3, x = cx + R * .5; return o.tryb === 'bez' ? `<path d="M${x - m} ${y + m}L${x + m} ${y - m}" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>` : o.tryb === 'prog' ? `<path d="M${x - m} ${y - m}H${x}V${y + m}H${x + m}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>` : `<path d="M${x - m} ${y + m * .7}H${x}L${x + m} ${y - m}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`; };
-  o.ne.forEach((q, i) => {
-    const y = yn(i);
-    q.w.forEach((w, k) => { if (Math.abs(w) < .005) return; const xa = x0 + 20, xb = x1 - r, ya = yw(k), g = o.we.length > 1 ? (k ? .36 : .7) : .5; l += N.linia(xa, ya, xb, y, kol(w), 1.2 + 2 * Math.abs(w), 'stroke-opacity=".75"'); if (duze) t += N.napis(xa + (xb - xa) * g, ya + (y - ya) * g + 4, N.f(w), 'middle', pod + `fill:${kol(w)}`); });
-    const cicho = Math.abs(q.a) < 1e-9, v = o.v[i]; l += N.linia(x1 + r, y, x2 - rk, cy, kol(v), 1.2 + 2 * Math.min(1.5, Math.abs(v)), `stroke-opacity="${cicho ? .2 : .8}"`); if (duze) t += N.napis((x1 + r) * .5 + (x2 - rk) * .5, (y + cy) / 2 + 4, N.f(v), 'middle', pod + `fill:${kol(v)}`);
-    t += N.kropka(x1, y, r, 'var(--card)', `stroke="var(--knee)" stroke-width="2" ${cicho ? 'stroke-opacity=".5"' : ''}`) + N.linia(x1, y - r, x1, y + r, 'var(--knee)', 1.5, cicho ? 'stroke-opacity=".5"' : '') + zgiecie(x1, y, r) + (n > 9 ? '' : N.napis(x1 - r * .48, y + 4, N.f(q.z, 1), 'middle', `font-weight:600;font-size:${r < 25 ? 11 : 14}px`)) + (duze ? N.napis(x1, y + r + 15, `${q.n}: ${N.f(q.a)}`, 'middle', 'font-size:12.5px') : '');
-  });
-  o.we.forEach((q, k) => { t += N.kropka(x0, yw(k), 20, 'var(--pole)', 'stroke="var(--soft)" stroke-width="2"') + N.napis(x0, yw(k) + 5, N.f(q[1], 1), 'middle', 'font-weight:600') + N.napis(x0, yw(k) + 36, q[0], 'middle', 'fill:var(--soft)'); });
-  const tak = o.wynik > 0; svg.innerHTML = l + t + N.kropka(x2, cy, rk, tak ? 'var(--yes)' : 'var(--card)', `stroke="${tak ? 'var(--yes)' : 'var(--neg)'}" stroke-width="2.5"`) + N.napis(x2, cy - 2, N.f(o.wynik), 'middle', `font-weight:600;font-size:16px;${tak ? 'fill:var(--inv)' : ''}`) + N.napis(x2, cy + 15, tak ? 'środek' : 'zewn.', 'middle', `font-size:12px;${tak ? 'fill:var(--inv)' : ''}`) + N.napis(x2, cy + rk + 18, 'b = ' + N.f(o.b), 'middle', 'fill:var(--soft);font-size:12.5px');
-};
+const { tablica } = N;
 const poZgieciu = (m, z) => m === 'kol' ? N.mx(z) : m === 'prog' ? (z <= 0 ? 1 : 0) : z;
 const F0 = { przyklad: (() => {
   const Z = (s, x) => [s.l - x, x - s.p], f = s => x => MARG - Z(s, x).reduce((t, z) => t + poZgieciu(s.m, z), 0);

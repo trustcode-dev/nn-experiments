@@ -65,6 +65,11 @@ const ROZWIAZANIA = {
   morze: async (p, i) => { await set(p, i, { w1: 0, w2: 8 }); await set(p, i, { w1: 1, w2: 0 }); await klik(p, i, 'Run'); await ile(p, i, 2); },
   skroty: async (p, i) => { await set(p, i, { L: 12 }); for (let k = 0; k < 12 && await p.locator('#z-' + i + ' .zad.ok').count() < 1; k++) await klik(p, i, 'Inny start'); await klik(p, i, 'Ze skrótami'); },
   dolem: async (p, i) => { await set(p, i, { t: .5 }); await klik(p, i, 'Łukiem'); },
+  'jeden-neuron': async (p, i) => { await set(p, i, { w1: 1, w2: .5, b: -6 }); await set(p, i, { w1: -1, w2: 0, b: 2.4 }); },
+  'rysunek-w-siec': async (p, i) => { await set(p, i, { k: 1 }); await set(p, i, { rx: 2, ry: 2.2 }); await set(p, i, { k: 2 }); await set(p, i, { rx: 5.2, ry: 2.2 }); await set(p, i, { k: 3 }); await set(p, i, { rx: 3.5, ry: 5.2 }); await klik(p, i, 'Czworokąt'); },
+  'punkt-przez-siec': async (p, i) => { await klik(p, i, 'Następny punkt', 12); },
+  'niech-sama': async (p, i) => { await klik(p, i, 'Run'); await ile(p, i, 2); await klik(p, i, 'Pauza'); await set(p, i, { H: 1 }); await klik(p, i, '20 prób'); await set(p, i, { H: 4 }); await klik(p, i, '20 prób'); },
+  'prawdziwe-osie': async (p, i) => { await set(p, i, { x: 3.5, y: 3.4 }); await klik(p, i, 'Wypiek chleba'); await klik(p, i, 'Samogłoski'); },
   zlozenie: async (p, i) => { await set(p, i, { x: 1, a: 2, b: 1 }); await klik(p, i, 'max(0; u)'); await set(p, i, { b: -3 }); },
   'cala-siec': async (p, i) => { await klik(p, i, 'Dalej', 10); await set(p, i, { r: 2 }); await klik(p, i, 'Dalej'); await klik(p, i, 'Cały krok nauki', 10); await ile(p, i, 3); },
   drogi: async (p, i) => { await set(p, i, { j: 2 }); await set(p, i, { j: 1, v1: -1 }); },
@@ -106,8 +111,8 @@ test('każdy rozdział się otwiera i mieści na ekranie', async ({ page }) => {
 test('odnośniki wewnątrz książki prowadzą do istniejących miejsc', async ({ page }) => {
   await page.goto(url('index.html')); const r = await lista(page);
   await page.goto(url('index.html') + '#slowniczek'); const pojecia = await page.locator('.haslo').evaluateAll(l => l.map(x => '#pojecie-' + x.id.slice(2)));
-  const znane = new Set([...(await lista(page, true)).flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id)), '#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.filter(x => x.gotowy).map(x => '#matematyka-' + x.id), ...pojecia, ...r.map(x => '#rozdzial-' + x.id), ...r.flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id))]);
-  for (const h of ['#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.map(x => '#rozdzial-' + x.id)]) {
+  const znane = new Set([...(await lista(page, true)).flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id)), '#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#kolka', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.filter(x => x.gotowy).map(x => '#matematyka-' + x.id), ...pojecia, ...r.map(x => '#rozdzial-' + x.id), ...r.flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id))]);
+  for (const h of ['#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#kolka', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.map(x => '#rozdzial-' + x.id)]) {
     await page.goto(url('index.html') + h);
     for (const a of await page.locator('a[href^="#"]').evaluateAll(l => l.map(x => x.getAttribute('href')))) expect(znane, `${h} → ${a}`).toContain(a);
   }
@@ -195,7 +200,7 @@ test('słownik: szukanie po polsku i po angielsku', async ({ page }) => {
   await page.fill('#szukaj-p', 'xyz'); await expect(page.locator('#brak-p')).toBeVisible();
   await page.goto(url('index.html') + '#pojecie-softmax'); await expect(page.locator('#p-softmax')).toBeInViewport();
 });
-test('dodatki mieszczą się na ekranie', async ({ page }) => { for (const h of ['#matematyka', '#krajobraz', '#miski', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', '#slowniczek', '#wzory']) { await page.goto(url('index.html') + h); await expect(page.locator('.czolo h1')).toBeVisible(); await fits(page); } });
+test('dodatki mieszczą się na ekranie', async ({ page }) => { for (const h of ['#matematyka', '#krajobraz', '#miski', '#kolka', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', '#slowniczek', '#wzory']) { await page.goto(url('index.html') + h); await expect(page.locator('.czolo h1')).toBeVisible(); await fits(page); } });
 test('oś czasu jest po kolei, a każdy gotowy rozdział ma tło historyczne', async ({ page }) => {
   await page.goto(url('index.html') + '#historia'); const lata = await page.locator('.tekst table').last().locator('tr td:first-child').allInnerTexts();
   expect(lata.length).toBeGreaterThan(30); expect(lata).toEqual([...lata].sort((a, b) => a - b));

@@ -117,7 +117,7 @@ Ksiazka.rozdzial('warstwy', {
         { tresc: 'Kwiat: pokaż, że dwa neurony to za mało. Niech uczą się co najmniej 800 kroków.', podpowiedz: 'Ustaw 2 neurony, wybierz „Kwiat” i naciśnij Run.', wniosek: 'Dwie kreski nie zamkną kształtu z trzech stron. Tu nie pomoże ani czas, ani tempo.', gotowe: ({ s }) => s.k === 'kwiat' && s.H === 2 && s.n >= 800 && trafU(s) < 88 }],
     } },
     `<p>Spróbuj też kawiarni. Jedna warstwa ukryta potrzebuje do niej kilkunastu neuronów i tysięcy kroków, a i tak często zostaje kilka pomyłek. Dwie warstwy z poprzedniego przykładu załatwiły sprawę dwunastoma neuronami. Głębokość pozwala używać tych samych pomiarów wiele razy.</p>
-<p>Jak wygląda błąd takiej sieci z lotu ptaka, pokazuje <a href="#przyklad-przekroj">Przekrój przez krajobraz sieci</a>. Trójkąty, koła i ramki złożysz sam w <a href="#figury">Figurach z prostych</a>.</p>
+<p>Jak wygląda błąd takiej sieci z lotu ptaka, pokazuje <a href="#przyklad-przekroj">Przekrój przez krajobraz sieci</a>. Trójkąty, koła i ramki złożysz sam w <a href="#figury">Figurach z prostych</a>. Jeden problem przeprowadzony od rysunku do programu znajdziesz w <a href="#kolka">Kółkach i kwadracikach</a>.</p>
 <h2>To samo w Javie</h2>
 <pre>double[] warstwa(double[] wejscie, double[][] wagi, double[] b) {
     double[] wynik = new double[wagi.length];
