@@ -125,10 +125,26 @@ const N = (() => {
     wykres(svg, { h: 190, x: [0, n, kr], y: [0, gora, gora / 2], xl: 'kroki', yl: 'błąd', rysuj: q => `<path d="${hist.map((p, i) => (i ? 'L' : 'M') + q.X(p[0]).toFixed(1) + ' ' + q.Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>` + (hist.length ? kropka(q.X(hist[hist.length - 1][0]), q.Y(hist[hist.length - 1][1]), 5, 'var(--hot)') : '') });
   };
   // rzut przestrzenny powierzchni (Krajobraz błędu, Miski błędu): x, y, h w zakresie 0..1
-  const rzut = (W, obr, sk, y0, wys) => { const t = obr * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), f = (x, y, h) => { const a = x - .5, b = y - .5; return [W / 2 + sk * (a * c - b * s), y0 + sk * .5 * (a * s + b * c) - wys * h]; }; f.gl = (x, y) => (x - .5) * s + (y - .5) * c; return f; };
+  // poch: 0 = patrzymy z boku, 90 = z góry; bez niego stały widok z ukosa
+  const rzut = (W, obr, sk, y0, wys, poch) => { const sy = poch === undefined ? .5 : Math.sin(poch * Math.PI / 180), sh = poch === undefined ? 1 : Math.cos(poch * Math.PI / 180), t = obr * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), f = (x, y, h) => { const a = x - .5, b = y - .5; return [W / 2 + sk * (a * c - b * s), y0 + sk * sy * (a * s + b * c) - wys * sh * h]; }; f.gl = (x, y) => (x - .5) * s + (y - .5) * c; return f; };
   const plat = (P, fh, kol, n = 16) => { const p = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const r = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(q => [q[0] / n, q[1] / n]), h = r.map(q => fh(...q)); if (Math.min(...h) >= 1) continue; p.push([P.gl((i + .5) / n, (j + .5) / n), `<polygon points="${r.map((q, k) => P(q[0], q[1], Math.min(1, h[k])).map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${kol(h)}" fill-opacity=".8" stroke="var(--card)" stroke-width=".7"/>`]); } return p; };
   // powtarzalne losowanie
   const los = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  // sieć jak na tablicy: kółka wejść, neurony podzielone na sumę i zgięcie, na końcu neuron, który zbiera odpowiedzi
+  // o: { we: [[nazwa, wartość]], ne: [{ w: [wagi], z, a, n }], v: [wagi do wyniku], b, wynik, tryb }
+  const tablica = (svg, o) => {
+    const n = o.ne.length, W0 = svg.clientWidth || 320, r = n > 9 ? 13 : n > 5 ? 20 : W0 < 480 ? 31 : 38, od = n > 9 ? 31 : n > 5 ? 47 : 104, H = Math.max(n * od + 24, 190), W = rozmiar(svg, H), x0 = 24, x1 = W * .5, rk = W0 < 480 ? 33 : 42, x2 = W - rk - 8, cy = H / 2 - 8, yn = i => cy + (i - (n - 1) / 2) * od, yw = i => cy + (i - (o.we.length - 1) / 2) * Math.min(120, H * .45), duze = n <= 5;
+    const pod = 'paint-order:stroke;stroke:var(--card);stroke-width:5px;font-weight:600;', kol = v => v < 0 ? 'var(--neg)' : 'var(--knee)'; let l = '', t = '';
+    const zgiecie = (cx, y, R) => { const m = R * .3, x = cx + R * .5; return o.tryb === 'bez' ? `<path d="M${x - m} ${y + m}L${x + m} ${y - m}" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>` : o.tryb === 'prog' ? `<path d="M${x - m} ${y - m}H${x}V${y + m}H${x + m}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>` : `<path d="M${x - m} ${y + m * .7}H${x}L${x + m} ${y - m}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`; };
+    o.ne.forEach((q, i) => {
+      const y = yn(i);
+      q.w.forEach((w, k) => { if (Math.abs(w) < .005) return; const xa = x0 + 20, xb = x1 - r, ya = yw(k), g = o.we.length > 1 ? (k ? .36 : .7) : .5; l += linia(xa, ya, xb, y, kol(w), 1.2 + 2 * Math.min(1.5, Math.abs(w)), 'stroke-opacity=".75"'); if (duze) t += napis(xa + (xb - xa) * g, ya + (y - ya) * g + 4, f(w), 'middle', pod + `fill:${kol(w)}`); });
+      const cicho = Math.abs(q.a) < 1e-9, v = o.v[i]; l += linia(x1 + r, y, x2 - rk, cy, kol(v), 1.2 + 2 * Math.min(1.5, Math.abs(v)), `stroke-opacity="${cicho ? .2 : .8}"`); if (duze) t += napis((x1 + r) * .5 + (x2 - rk) * .5, (y + cy) / 2 + 4, f(v), 'middle', pod + `fill:${kol(v)}`);
+      t += kropka(x1, y, r, 'var(--card)', `stroke="var(--knee)" stroke-width="2" ${cicho ? 'stroke-opacity=".5"' : ''}`) + linia(x1, y - r, x1, y + r, 'var(--knee)', 1.5, cicho ? 'stroke-opacity=".5"' : '') + zgiecie(x1, y, r) + (n > 9 ? '' : napis(x1 - r * .48, y + 4, f(q.z, 1), 'middle', `font-weight:600;font-size:${r < 25 ? 11 : 14}px`)) + (duze ? napis(x1, y + r + 15, `${q.n}: ${f(q.a)}`, 'middle', 'font-size:12.5px') : '');
+    });
+    o.we.forEach((q, k) => { t += kropka(x0, yw(k), 20, 'var(--pole)', 'stroke="var(--soft)" stroke-width="2"') + napis(x0, yw(k) + 5, f(q[1], 1), 'middle', 'font-weight:600') + napis(x0, yw(k) + 36, q[0], 'middle', 'fill:var(--soft)'); });
+    const tak = o.wynik > 0; svg.innerHTML = l + t + kropka(x2, cy, rk, tak ? 'var(--yes)' : 'var(--card)', `stroke="${tak ? 'var(--yes)' : 'var(--neg)'}" stroke-width="2.5"`) + napis(x2, cy - 2, f(o.wynik), 'middle', `font-weight:600;font-size:16px;${tak ? 'fill:var(--inv)' : ''}`) + napis(x2, cy + 15, tak ? o.tak || 'środek' : o.nie || 'zewn.', 'middle', `font-size:12px;${tak ? 'fill:var(--inv)' : ''}`) + napis(x2, cy + rk + 18, 'b = ' + f(o.b), 'middle', 'fill:var(--soft);font-size:12.5px');
+  };
   // mała sieć do dodatków: warstwy [2, 8, 1], aktywacja [funkcja, nachylenie, mnożnik losowania], na końcu szansa i kara logarytmiczna
   const mlp = (ile, akt, ziarno) => {
     const r = los(ziarno), g = () => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.283 * r()), W = ile.slice(1).map((n, k) => ({ w: Array.from({ length: n }, () => Array.from({ length: ile[k] }, () => g() * Math.sqrt(akt[2] / ile[k]))), b: Array(n).fill(0) })), ost = W.length - 1;
@@ -141,5 +157,5 @@ const N = (() => {
     return { W, przod: x => przod(x), wstecz, strata, krok };
   };
   const procent = p => p < .005 ? '0%' : p > .995 ? '100%' : Math.round(p * 100) + '%', esy = z => 1 / (1 + Math.exp(-z));
-  return { mx, f, p, pm, linia, napis, kropka, kreski, rozmiar, wykres, mapa, siec, ikona, znak, szala, historia, rzut, plat, mlp, los, procent, esy, RGB, KOL };
+  return { mx, f, p, pm, linia, napis, kropka, kreski, rozmiar, wykres, mapa, siec, ikona, znak, szala, historia, rzut, plat, tablica, mlp, los, procent, esy, RGB, KOL };
 })();
