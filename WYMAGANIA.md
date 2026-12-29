@@ -75,5 +75,6 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 | U-16 | Etapy przyswajania materiału: co już umiem, gdzie jestem i co mnie czeka | #etapy, wiersz na okładce | ✅ |
 | U-17 | Złożenie pochodnych i propagacja wsteczna w sieci z wieloma neuronami i warstwami, obok macierze: co przez co, jaki wynik i co z niego wynika | #wstecz (W.1–W.3), odnośnik w rozdziale 6 | ✅ |
 | U-18 | Zestawić ReLU, sigmoidę i tangens h: co zastąpiło co i dlaczego | #aktywacje (A.1–A.3), odnośnik w rozdziale 4 | ✅ |
-| U-19 | Zamknięte figury z prostych, liczenie „w środku czy na zewnątrz”, porównanie z samymi prostymi bez zgięć | #figury (F.1–F.4), odnośniki w rozdziałach 4 i 9 | ✅ |
+| U-19 | Zamknięte figury z prostych, liczenie „w środku czy na zewnątrz”, porównanie z samymi prostymi bez zgięć | #figury (F.1–F.5), odnośniki w rozdziałach 4 i 9 | ✅ |
 | U-20 | Jak może być ułożone kolano: liczenie progu, strona, stromość, w górę i w dół; neuron jak na tablicy | przykład 4.2 | ✅ |
+| U-21 | Zamknięta figura razem z jej modelem sieci: ile kolan potrzeba, schemat jak na tablicy, zapis w tabeli wag | F.1, F.2 i F.3 | ✅ |

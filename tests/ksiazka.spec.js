@@ -71,6 +71,7 @@ const ROZWIAZANIA = {
   zgiecia: async (p, i) => { await set(p, i, { z: 0 }); await set(p, i, { z: 4 }); await set(p, i, { z: -2 }); },
   gasnie: async (p, i) => { await set(p, i, { L: 12 }); await set(p, i, { L: 15 }); await klik(p, i, 'ReLU'); },
   wyscig: async (p, i) => { await klik(p, i, 'Run'); await ile(p, i, 1); await set(p, i, { L: 5 }); await klik(p, i, 'Run'); await ile(p, i, 2); },
+  odcinek: async (p, i) => { await set(p, i, { l: 2, p: 5, x: 3 }); await klik(p, i, 'Bez zgięć'); await set(p, i, { x: -4 }); await klik(p, i, 'Z kolanami'); await set(p, i, { p: 1 }); },
   trojkat: async (p, i) => { await set(p, i, { x: 0, y: -2 }); await klik(p, i, 'Bez zgięć'); await set(p, i, { v1: 3, v2: 0, v3: 0 }); },
   boki: async (p, i) => { await set(p, i, { n: 3 }); await set(p, i, { n: 16 }); await klik(p, i, 'Bez zgięć'); },
   'dwie-figury': async (p, i) => { await klik(p, i, 'A bez B'); await set(p, i, { bx: -.4, by: 0, br: .8, x: -.4, y: 0 }); await klik(p, i, 'A lub B'); await set(p, i, { bx: 2.2, br: .5 }); await klik(p, i, 'Bez zgięć'); },
