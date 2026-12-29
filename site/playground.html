@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<title>Playground neuronu</title>
+<meta name="claude:search" content="Interaktywny symulator małej sieci neuronowej po polsku. Najpierw uczysz sieć z 1 do 8 neuronów na przykładach z jedną lub dwiema cechami, potem sam podajesz dane i widzisz rachunek krok po kroku. Pokazuje wykres lub mapę z kreskami zgięć, strukturę sieci, wagi z następną zmianą i wykres błędu. Podobny do neural network playground.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f9);--soft:light-dark(#3a5966,#a3c2ce);--card:light-dark(#fff,#0d3140);--line:light-dark(#a9c8d3,#2b5566);--hot:light-dark(#d8115f,#ff5c98);--btn:light-dark(#06222e,#e6f4f9);--btnt:light-dark(#fff,#06222e);--knee:light-dark(#6a4fd8,#ab9bff);--neg:light-dark(#c2501c,#ff9a66);--yes:light-dark(#1f6fd1,#5fa8ff);--no:light-dark(#99600f,#e0a043)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:20px}p{margin:0}
+.wrap{max-width:1180px;margin:auto;padding:24px 16px 56px}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+button:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>button{flex:1 1 auto}
+.lab{font-size:14px;color:var(--soft);margin:0 0 6px}
+.card{background:var(--card);border-radius:14px;padding:16px}
+svg{display:block;width:100%}svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<style>
+header{display:grid;gap:6px;margin-bottom:18px}header p{color:var(--soft);max-width:62ch}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0}.stage button{min-height:52px;font-size:17px}
+.exp{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px}.exp button{flex:none}
+#q{min-height:48px;font-weight:600}
+</style>
+<header><h1>Playground neuronu</h1><p>Najpierw naucz sieć na przykładach, potem zadaj jej własne dane i sprawdź, skąd bierze się odpowiedź. Dane są wymyślone.</p></header>
+<p class="lab">Gotowe doświadczenia: wybierz, zgadnij wynik, naciśnij Run</p>
+<div class="exp" id="exps"></div>
+<p id="q" aria-live="polite"></p>
+<div class="stage"><button id="s1">1. Nauka</button><button id="s2">2. Sprawdzanie</button></div>
+<style>
+.grid{display:grid;gap:14px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+#st{font-weight:600;min-height:48px;margin-top:8px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-top:6px}
+.key i{display:inline-block;width:14px;height:4px;vertical-align:4px;margin-right:4px}.key i.d{width:11px;height:11px;border-radius:50%;vertical-align:-1px}.key i.k{width:10px;height:10px;vertical-align:-1px}
+</style>
+<div class="grid">
+<section class="card"><div class="top"><h2 id="mt"></h2><span id="hit" class="fig"></span></div><svg id="map" role="img"></svg><div class="key" id="key"></div><p id="st" aria-live="polite"></p>
+<div id="run1"><div class="row"><button id="run" style="background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#06222e);flex:2 1 120px">Run</button><button id="one">Jeden krok</button><button id="zero">Od nowa</button><button id="luck">Inny los</button></div></div>
+<div id="in2" hidden></div></section>
+<section class="card"><div class="top"><h2>Struktura sieci</h2><span class="lab">dotknij neuronu</span></div><svg id="net" role="group" aria-label="Struktura sieci"></svg>
+<div class="key"><span><i style="background:var(--knee)"></i>waga dodatnia</span><span><i style="background:var(--neg)"></i>waga ujemna</span><span>grubość = siła wagi</span></div></section>
+</div>
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}td,th{padding:7px 4px;border-top:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{font-weight:400;color:var(--soft);font-size:14px;border:0}
+.f{font-weight:600;font-size:17px;overflow-wrap:anywhere;margin:4px 0 8px}
+.set{display:grid;gap:12px}.note{font-size:14px;color:var(--soft);margin-top:8px}
+</style>
+<div id="p1"><div class="grid">
+<section class="card set"><h2>Ustawienia</h2><div><p class="lab">Przykład</p><div class="row" id="exs"></div></div><div><p class="lab">Neurony w środku</p><div class="row" id="hs"></div></div><div><p class="lab">Zagięcie</p><div class="row" id="acts"></div></div><div><label class="lab" for="lr">Tempo nauki: <b id="lro"></b></label><input type="range" id="lr" min="0" max="4" step="1"></div></section>
+<section class="card"><h2 id="nt"></h2><p class="f" id="nf"></p><svg id="mini" role="img" aria-label="Co liczy wybrany neuron"></svg><div id="nw"></div><p class="note">Zmiana = minus tempo × nachylenie błędu. Strzałka mówi, co zrobi następny krok.</p></section>
+<section class="card" style="grid-column:1/-1"><div class="top"><h2>Błąd w czasie</h2><span id="el" class="fig"></span></div><svg id="err" role="img" aria-label="Wykres błędu w czasie nauki"></svg><p class="note">Skala jest logarytmiczna: każda pozioma linia to błąd 10 razy mniejszy. Płasko i wysoko = utknięcie, w górę = za duże tempo.</p></section>
+</div></div>
+<style>
+.big{font-size:clamp(28px,6vw,40px);color:var(--hot)}
+.br{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:9px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.br p{font-size:15px;overflow-wrap:anywhere}.tr{position:relative;height:12px;background:var(--bg);border-radius:4px;overflow:hidden}.tr::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:var(--ink)}.tr i{position:absolute;top:0;bottom:0}
+</style>
+<div id="p2" hidden><div class="grid">
+<section class="card"><h2>Rachunek krok po kroku</h2><div id="calc" style="margin-top:8px"></div></section>
+<section class="card"><h2>Odpowiedź sieci</h2><p class="fig big" id="ans" style="margin:10px 0 6px"></p><p id="tru"></p><p id="far" style="font-weight:600;color:var(--hot);margin-top:8px"></p><h2 style="margin-top:22px">Egzamin na nowych punktach</h2><p id="ex2" style="margin-top:6px"></p><p class="note">Te punkty nie brały udziału w nauce. Wagi są tu zamrożone, nic się już nie zmienia.</p></section>
+</div></div>
+</div>
+<script>{
+function rng(s){return function(){s=(s+0x6D2B79F5)|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var EX={
+parking:{n:1,cls:false,c:[5],s:[5],out:20,truth:function(x){return Math.min(20,Math.max(0,5*x[0]-10))}},
+sniadanie:{n:1,cls:true,c:[8.5],s:[3.5],out:1,truth:function(x){return x[0]>7&&x[0]<9.5?1:0}},
+parasol:{n:2,cls:true,c:[5,5],s:[5,5],out:1,truth:function(x){return x[0]+x[1]>12?1:0}},
+komfort:{n:2,cls:true,c:[21,50],s:[6,30],out:1,truth:function(x){return 5*Math.abs(x[0]-21)+Math.abs(x[1]-50)<20?1:0}}};
+function makeData(k,n,seed){var e=EX[k],r=rng(seed),D=[],g=0;
+if(e.n===1){for(var i=0;i<n;i++){var u=-1+2*(i+.5)/n,x=[e.c[0]+e.s[0]*u];D.push([x,e.truth(x)])}return D}
+var pos=0;while(D.length<n&&g++<1e5){var a=[r()*2-1,r()*2-1],x=[e.c[0]+e.s[0]*a[0],e.c[1]+e.s[1]*a[1]],y=e.truth(x);
+if(k==='parasol'&&Math.abs(x[0]+x[1]-12)<.7)continue;if(k==='komfort'){var q=5*Math.abs(x[0]-21)+Math.abs(x[1]-50);if(Math.abs(q-20)<3)continue;if(y&&pos>=n*.45)continue;if(!y&&D.length-pos>=n*.55)continue}
+if(D.some(function(d){return Math.hypot((d[0][0]-x[0])/e.s[0],(d[0][1]-x[1])/e.s[1])<.12}))continue;if(y)pos++;D.push([x,y])}return D}
+function Net(k,H,act,seed){var e=EX[k],r=rng(seed*7919+13),g=function(){return Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(6.283185*r())};this.k=k;this.e=e;this.H=H;this.act=act;this.h=[];this.c=0;this.t=0;
+for(var i=0;i<H;i++){var w=[];if(e.n===1)w=[(r()<.5?-1:1)*(.7+r()*.8)];else{var a=r()*6.283185,m=.8+r()*.7;w=[m*Math.cos(a),m*Math.sin(a)]}var p=0;for(var j=0;j<e.n;j++)p+=w[j]*(r()*1.4-.7);this.h.push({w:w,b:-p,v:g()*.5})}}
+Net.prototype.norm=function(x){var e=this.e;return x.map(function(v,j){return(v-e.c[j])/e.s[j]})};
+Net.prototype.bend=function(z){return this.act==='kolano'?Math.max(0,z):this.act==='prog'?(z>0?1:0):z};
+Net.prototype.run=function(x){var u=this.norm(x),s=this.c,Z=[],A=[];for(var i=0;i<this.H;i++){var h=this.h[i],z=h.b;for(var j=0;j<u.length;j++)z+=h.w[j]*u[j];var a=this.bend(z);Z.push(z);A.push(a);s+=a*h.v}return{u:u,z:Z,a:A,s:s,y:this.e.cls?1/(1+Math.exp(-s)):s*this.e.out}};
+Net.prototype.grad=function(D){var e=this.e,G=this.h.map(function(h){return{w:h.w.map(function(){return 0}),b:0,v:0}}),gc=0,L=0,n=D.length;
+for(var d=0;d<n;d++){var o=this.run(D[d][0]),y=D[d][1],q;if(e.cls){q=(o.y-y)/n;L-=Math.log(Math.max(1e-12,y?o.y:1-o.y))/n}else{q=2*(o.s-y/e.out)/n;L+=Math.pow(o.s-y/e.out,2)/n}gc+=q;
+for(var i=0;i<this.H;i++){var h=this.h[i];G[i].v+=q*o.a[i];var dz=this.act==='kolano'?(o.z[i]>0?1:0):this.act==='prog'?0:1;if(dz){var t=q*h.v;G[i].b+=t;for(var j=0;j<h.w.length;j++)G[i].w[j]+=t*o.u[j]}}}return{h:G,c:gc,L:L}};
+Net.prototype.step=function(D,lr){var g=this.grad(D);for(var i=0;i<this.H;i++){var h=this.h[i];for(var j=0;j<h.w.length;j++)h.w[j]-=lr*g.h[i].w[j];h.b-=lr*g.h[i].b;h.v-=lr*g.h[i].v}this.c-=lr*g.c;this.t++;return g.L};
+Net.prototype.hits=function(D){var t=this;return D.filter(function(d){var y=t.run(d[0]).y;return t.e.cls?(y>.5?1:0)===d[1]:Math.abs(y-d[1])<=1}).length};
+var $=function(i){return document.getElementById(i)},T={
+parking:{n:'Parking',t:'Cena parkingu',f:['godziny'],u:[' h'],r:[[0,14]],st:[.5],d:[6],N:21,y:'zł',rule:'5 zł za godzinę, pierwsze 2 h gratis, najwyżej 20 zł'},
+sniadanie:{n:'Kawiarnia',t:'Kiedy jest tłoczno?',f:['godzina'],u:[':00'],r:[[3,15]],st:[.5],d:[8],N:28,yes:'tłoczno',no:'pusto',rule:'tłoczno między 7:00 a 9:30'},
+parasol:{n:'Parasol',t:'Brać parasol?',f:['chmury','wilgotność'],u:['',''],r:[[0,10],[0,10]],st:[.5,.5],d:[8,7],N:40,yes:'bierz',no:'nie bierz',rule:'chmury + wilgotność powyżej 12'},
+komfort:{n:'Komfort',t:'Wygodnie w pokoju?',f:['temperatura','wilgotność'],u:['°C','%'],r:[[10,32],[5,95]],st:[.5,1],d:[23,55],N:70,yes:'wygodnie',no:'niewygodnie',rule:'20 punktów minus 5 za każdy stopień od 21° i 1 za każdy procent od 50%'}};
+var A={brak:'Brak',prog:'Próg',kolano:'Kolano'},LR=[.03,.1,.3,1,3];
+var X=[['Dwa kolana','parking',2,'kolano',2,1,'Cena rośnie, a potem staje. Czy wystarczą dwa neurony?'],['Jeden neuron','parking',1,'kolano',2,2,'Jeden neuron to jedno kolano. Którego załamania ceny nie odtworzy?'],['Pechowy start','parking',2,'kolano',2,2,'Ta sama sieć co w „Dwa kolana”, tylko inne losowe wagi. Czy też się nauczy?'],['Bez zagięcia','sniadanie',4,'brak',2,1,'Cztery neurony, ale żadnego zagięcia. Jaki kształt wyjdzie?'],['Próg zamiast kolana','sniadanie',4,'prog',2,1,'Dotknij neuronu i spójrz na zmianę wag przy godzinie. Dlaczego wynosi 0?'],['Za duże tempo','parking',4,'kolano',4,1,'Tempo 3 zamiast 0,3. Naciskaj „Jeden krok” i patrz na błąd.'],['Dwie cechy, jedna kreska','parasol',1,'kolano',2,1,'Dwie cechy to mapa. Czy jeden neuron wystarczy?'],['Zamknięty kształt','komfort',4,'kolano',2,1,'Wygodnie jest tylko w środku. Czy cztery kreski zamkną kształt?']];
+var S={k:'parking',H:2,act:'kolano',lr:2,seed:1,stage:1,x:null,sel:0,xi:0},net,D,hist,tm=null,end='';
+var f=function(v){if(!isFinite(v))return '∞';var a=Math.abs(v),d=a>=100?0:a>=10?1:a>=1||a<.0005?2:3;var s=v.toFixed(d);if(d&&+s===0)s='0';return s.replace('.',',').replace('-','−')},pm=function(v){return (v<0?' − ':' + ')+f(Math.abs(v))},E=function(){return EX[S.k]},I=function(){return T[S.k]};
+function esc(a){return a}
+function raw(n,i){var e=n.e,h=n.h[i],b=h.b;var w=h.w.map(function(v,j){b-=v*e.c[j]/e.s[j];return v/e.s[j]});return{w:w,b:b,v:h.v*e.out}}
+function fresh(){stop();net=new Net(S.k,S.H,S.act,S.seed);D=makeData(S.k,I().N,5);hist=[[0,net.grad(D).L]];end='';if(S.sel>=S.H)S.sel=0;S.x=S.x&&S.x.length===E().n&&S.xk===S.k?S.x:I().d.slice();S.xk=S.k;ui();draw()}
+function good(L){return net.hits(D)===D.length&&L<(E().cls?.1:.001)}
+function adv(m){for(var i=0;i<m;i++){var L=net.step(D,LR[S.lr]);if(!(L<1e3)||net.h.some(function(h){return!isFinite(h.v)})){hist.push([net.t,1e3]);end='boom';return}if(net.t%Math.max(1,Math.floor(net.t/150))===0)hist.push([net.t,L]);if(good(L)){hist.push([net.t,L]);end='ok';return}if(net.t>=4000){end='stuck';return}}}
+function stop(){if(tm)clearInterval(tm);tm=null;$('run').textContent='Run'}
+function status(){var h=net.hits(D),n=D.length,k=net.t;
+if(end==='ok')return 'Nauczona po '+k+' krokach. Przejdź do etapu 2 i podaj własne dane.';
+if(end==='boom')return 'Wybuch w kroku '+k+': tempo jest za duże, każda poprawka przeskakuje cel dalej niż poprzednia. Zmniejsz tempo.';
+if(end==='stuck')return 'Utknęła: po '+k+' krokach trafia '+h+' z '+n+'. '+(S.act==='brak'?'Bez zagięcia wszystkie neurony razem dają jedną prostą.':S.act==='prog'?'Próg nie ma nachylenia, więc progi stoją tam, gdzie wypadły przy losowaniu.':S.H<(({parking:2,sniadanie:2,parasol:1,komfort:3})[S.k])?'Za mało kolan na ten kształt. Dodaj neuron.':'Kolan wystarczyłoby, ale start był pechowy. Spróbuj „Inny los” albo dodaj neuron.');
+if(!k)return 'Wagi są losowe, sieć jeszcze nic nie umie.';return 'Krok '+k+(tm?': uczy się…':': pauza.')}
+function runb(){if(tm){stop();draw();return}if(end)fresh();$('run').textContent='Pauza';tm=setInterval(function(){adv(Math.min(20,1+Math.floor(net.t/40)));if(end)stop();draw()},40);draw()}
+function btns(id,arr,cur,fn){var b=$(id);b.innerHTML='';arr.forEach(function(a){var e=document.createElement('button');e.textContent=a[1];e.setAttribute('aria-pressed',a[0]===cur);e.onclick=function(){fn(a[0])};b.appendChild(e)})}
+function ui(){btns('exps',X.map(function(x,i){return[i,x[0]]}),S.xi,function(i){var x=X[i];S.xi=i;S.k=x[1];S.H=x[2];S.act=x[3];S.lr=x[4];S.seed=x[5];S.stage=1;S.sel=0;fresh()});
+$('q').textContent=S.xi<0?'Własne ustawienia.':X[S.xi][6];
+btns('exs',Object.keys(T).map(function(k){return[k,T[k].n]}),S.k,function(k){S.k=k;S.xi=-1;fresh()});
+btns('hs',[1,2,3,4,6,8].map(function(k){return[k,''+k]}),S.H,function(k){S.H=k;S.xi=-1;fresh()});
+btns('acts',Object.keys(A).map(function(k){return[k,A[k]]}),S.act,function(k){S.act=k;S.xi=-1;fresh()});
+$('lr').value=S.lr;$('lro').textContent=(''+LR[S.lr]).replace('.',',');
+[1,2].forEach(function(i){$('s'+i).setAttribute('aria-pressed',S.stage===i)});$('p1').hidden=S.stage!==1;$('run1').hidden=S.stage!==1;$('p2').hidden=$('in2').hidden=S.stage!==2;
+$('mt').textContent=I().t;
+$('key').innerHTML=E().cls?'<span><i class="d" style="background:var(--yes)"></i>'+I().yes+'</span><span><i class="k" style="background:var(--no)"></i>'+I().no+'</span><span><i style="background:var(--hot)"></i>'+(E().n===1?'wynik sieci':'granica sieci')+'</span>'+(S.act==='brak'?'':'<span><i style="background:var(--knee)"></i>zgięcie neuronu</span>'):'<span><i class="d" style="background:var(--yes)"></i>prawdziwa cena</span><span><i style="background:var(--hot)"></i>wynik sieci</span>'+(S.act==='brak'?'':'<span><i style="background:var(--knee)"></i>zgięcie neuronu</span>');
+if(S.stage===2){$('in2').innerHTML=I().f.map(function(n,j){return '<label class="lab" for="x'+j+'">'+n+': <b id="xo'+j+'" style="color:var(--ink);font-size:18px"></b></label><input type="range" id="x'+j+'" min="'+I().r[j][0]+'" max="'+I().r[j][1]+'" step="'+I().st[j]+'" value="'+S.x[j]+'">'}).join('');I().f.forEach(function(_,j){$('x'+j).oninput=function(){S.x[j]=+this.value;draw()}})}}
+function val(j,v){if(S.k==='sniadanie'){return Math.floor(v)+':'+(v%1?'30':'00')}return (''+v).replace('.',',')+I().u[j]}
+function tx(x,y,t,a,s){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(a||'start')+'"'+(s?' style="'+s+'"':'')+'>'+t+'</text>'}
+function ln(x1,y1,x2,y2,c,w,e){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'"'+(e||'')+'/>'}
+function rng1(j){var e=E();return[e.c[j]-e.s[j],e.c[j]+e.s[j]]}
+function mapv(id,H,fn,big){var g=$(id),W=g.clientWidth||320,o=I(),e=E(),L=big?42:34,B=H-(big?36:22),R=W-8,U=big?14:8,s='',x0=o.r[0][0],x1=o.r[0][1],PX=function(v){return L+(v-x0)/(x1-x0)*(R-L)};g.setAttribute('viewBox','0 0 '+W+' '+H);g.style.height=H+'px';var tr=rng1(0);
+if(e.n===1){var lo,hi,i,n=140,P=[],Q=[];for(i=0;i<=n;i++){var x=x0+(x1-x0)*i/n,z=fn(x);P.push([x,z[0]]);if(z.length>1)Q.push([x,z[1]])}
+if(big){lo=e.cls?0:-10;hi=e.cls?100:30}else{var al=P.concat(Q).filter(function(p){return isFinite(p[1])}).map(function(p){return p[1]});lo=Math.min(0,Math.min.apply(0,al));hi=Math.max(.5,Math.max.apply(0,al));if(hi-lo<1)hi=lo+1}
+var PY=function(v){return B-(Math.max(lo-2*(hi-lo),Math.min(hi+2*(hi-lo),v))-lo)/(hi-lo)*(B-U)};s+='<defs><clipPath id="c'+id+'"><rect x="'+L+'" y="'+(U-4)+'" width="'+(R-L)+'" height="'+(B-U+8)+'"/></clipPath></defs>';
+if(big){[[x0,tr[0]],[tr[1],x1]].forEach(function(p){if(p[1]>p[0])s+='<rect x="'+PX(p[0])+'" y="'+U+'" width="'+(PX(p[1])-PX(p[0]))+'" height="'+(B-U)+'" fill="var(--line)" fill-opacity=".45"/>'});if(tr[1]<x1)s+=tx((PX(tr[1])+PX(x1))/2,U+16,'bez danych','middle','fill:var(--soft)');
+(e.cls?[0,50,100]:[0,10,20,30]).forEach(function(v){s+=ln(L,PY(v),R,PY(v),v?'var(--line)':'var(--soft)',1)+tx(L-6,PY(v)+4,e.cls?v+'%':v,'end')})}else s+=ln(L,PY(0),R,PY(0),'var(--soft)',1)+tx(L-6,PY(0)+4,'0','end')+(hi>.05?tx(L-6,U+8,f(hi),'end'):'');
+for(var v=Math.ceil(x0/2)*2;v<=x1;v+=2)s+=tx(PX(v),B+16,v,'middle');if(big)s+=tx(R,H-4,o.f[0],'end','fill:var(--soft)');
+var C=function(a){return a.map(function(p,i){return(i?'L':'M')+PX(p[0]).toFixed(1)+' '+PY(p[1]).toFixed(1)}).join('')};s+='<g clip-path="url(#c'+id+')">';
+if(Q.length)s+='<path d="'+C(Q)+'" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="4 5"/>';
+if(big&&S.act!=='brak')net.h.forEach(function(h,i){var r=raw(net,i),k=-r.b/r.w[0];if(k>x0&&k<x1){s+=ln(PX(k),U,PX(k),B,'var(--knee)',i===S.sel?3:1.5,' stroke-dasharray="5 4"')}});
+s+='<path d="'+C(P)+'" fill="none" stroke="'+(big?'var(--hot)':'var(--knee)')+'" stroke-width="'+(big?4:3)+'" stroke-linejoin="round"/></g>';
+if(big){if(S.act!=='brak')net.h.forEach(function(h,i){var r=raw(net,i),k=-r.b/r.w[0];if(k>x0&&k<x1)s+=tx(Math.min(R-6,PX(k)+4),B-6-(i%3)*15,i+1,'start','fill:var(--knee);font-weight:600')});
+D.forEach(function(d){var y=e.cls?d[1]*100:d[1];s+=e.cls&&!d[1]?'<rect x="'+(PX(d[0][0])-4)+'" y="'+(PY(y)-4)+'" width="8" height="8" fill="var(--no)"/>':'<circle cx="'+PX(d[0][0])+'" cy="'+PY(y)+'" r="4.5" fill="var(--yes)"/>'});
+if(S.stage===2){var a=net.run(S.x).y*(e.cls?100:1),ay=Math.max(U,Math.min(B,PY(a)));s+=ln(PX(S.x[0]),B,PX(S.x[0]),ay,'var(--ink)',2)+'<circle cx="'+PX(S.x[0])+'" cy="'+ay+'" r="9" fill="var(--ink)" stroke="var(--card)" stroke-width="3"/>'}}
+g.innerHTML=s;return}
+var y0=o.r[1][0],y1=o.r[1][1],PYb=function(v){return B-(v-y0)/(y1-y0)*(B-U)},nx=big?72:44,ny=big?56:26,c=document.createElement('canvas');c.width=nx;c.height=ny;var ct=c.getContext('2d'),im=ct.createImageData(nx,ny),V=[],mx=1e-6;
+for(var j=0;j<=ny;j++){V.push([]);for(i=0;i<=nx;i++)V[j].push(fn([x0+(x1-x0)*i/nx,y0+(y1-y0)*j/ny]))}
+if(!big)V.forEach(function(r){r.forEach(function(v){mx=Math.max(mx,Math.abs(v))})});
+for(j=0;j<ny;j++)for(i=0;i<nx;i++){var q=((ny-1-j)*nx+i)*4,vv=(V[j][i]+V[j+1][i+1])/2;var p=big?1/(1+Math.exp(-vv)):vv/mx,col=big?[47,123,220]:p<0?[214,96,40]:[122,98,232];im.data[q]=col[0];im.data[q+1]=col[1];im.data[q+2]=col[2];im.data[q+3]=Math.abs(p)*(big?150:200)}
+ct.putImageData(im,0,0);s+='<defs><clipPath id="c'+id+'"><rect x="'+L+'" y="'+U+'" width="'+(R-L)+'" height="'+(B-U)+'"/></clipPath></defs><image href="'+c.toDataURL()+'" x="'+L+'" y="'+U+'" width="'+(R-L)+'" height="'+(B-U)+'" preserveAspectRatio="none"/><g clip-path="url(#c'+id+')">';
+if(S.act!=='brak')net.h.forEach(function(h,i){if(!big&&i!==S.sel)return;var r=raw(net,i),a=r.w[0],b=r.w[1],cc=r.b,p=[];if(Math.abs(b)*(y1-y0)>Math.abs(a)*(x1-x0))p=[[x0,-(cc+a*x0)/b],[x1,-(cc+a*x1)/b]];else p=[[-(cc+b*y0)/a,y0],[-(cc+b*y1)/a,y1]];s+=ln(PX(p[0][0]),PYb(p[0][1]),PX(p[1][0]),PYb(p[1][1]),'var(--knee)',big&&i!==S.sel?1.5:3,big?' stroke-dasharray="6 4"':'')});
+if(big){var dd='';for(j=0;j<ny;j++)for(i=0;i<nx;i++)[[[i,j],[i+1,j],[i+1,j+1]],[[i,j],[i+1,j+1],[i,j+1]]].forEach(function(t){var p=[];for(var k=0;k<3;k++){var a=t[k],b=t[(k+1)%3],u=V[a[1]][a[0]],w=V[b[1]][b[0]];if((u>0)!==(w>0)){var q=u/(u-w);p.push([a[0]+q*(b[0]-a[0]),a[1]+q*(b[1]-a[1])])}}if(p.length===2)dd+='M'+p.map(function(q){return PX(x0+(x1-x0)*q[0]/nx).toFixed(1)+' '+PYb(y0+(y1-y0)*q[1]/ny).toFixed(1)}).join('L')});s+='<path d="'+dd+'" fill="none" stroke="var(--hot)" stroke-width="4" stroke-linecap="round"/>'}
+s+='</g>';var tj=rng1(1);if(big&&tr[0]>x0)s+='<rect x="'+PX(tr[0])+'" y="'+PYb(tj[1])+'" width="'+(PX(tr[1])-PX(tr[0]))+'" height="'+(PYb(tj[0])-PYb(tj[1]))+'" fill="none" stroke="var(--soft)" stroke-dasharray="3 4"/>'+tx(PX(tr[0])+4,PYb(tj[1])-5,'tu były dane','start','fill:var(--soft)');
+if(big){D.forEach(function(d){var x=PX(d[0][0]),y=PYb(d[0][1]);s+=d[1]?'<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="var(--yes)" stroke="var(--card)"/>':'<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="var(--no)" stroke="var(--card)"/>'});if(S.stage===2)s+='<circle cx="'+PX(S.x[0])+'" cy="'+PYb(S.x[1])+'" r="10" fill="var(--ink)" stroke="var(--card)" stroke-width="3"/>'}
+s+='<rect x="'+L+'" y="'+U+'" width="'+(R-L)+'" height="'+(B-U)+'" fill="none" stroke="var(--line)"/>';var st=function(a,b){return b-a>50?20:b-a>15?5:2};for(v=Math.ceil(x0/st(x0,x1))*st(x0,x1);v<=x1;v+=st(x0,x1))s+=tx(PX(v),B+16,v,'middle');for(v=Math.ceil(y0/st(y0,y1))*st(y0,y1);v<=y1;v+=st(y0,y1))s+=tx(L-6,PYb(v)+4,v,'end');if(big)s+=tx(R,H-4,'→ '+o.f[0]+'   ↑ '+o.f[1],'end','fill:var(--soft)');g.innerHTML=s}
+function netv(){var g=$('net'),W=g.clientWidth||320,e=E(),H=S.H,gp=H>6?42:H>4?50:62,Ht=Math.max(190,H*gp+16),xi=W*.15,xh=W*.53,xo=W-34,s='',r=S.stage===2?net.run(S.x):null;g.setAttribute('viewBox','0 0 '+W+' '+Ht);g.style.height=Ht+'px';
+var yh=net.h.map(function(_,i){return Ht/2+(i-(H-1)/2)*gp}),yi=e.n===1?[Ht/2]:[Ht/2-46,Ht/2+46],bw=Math.max(80,W*.25);
+var wd=function(w){return Math.min(8,.8+Math.abs(w)*1.6)||.8},cl=function(w){return w<0?'var(--neg)':'var(--knee)'};
+net.h.forEach(function(h,i){var off=r&&S.act!=='brak'&&r.a[i]===0,op=' stroke-opacity="'+(off?.15:S.sel===i||S.sel<0?.95:.45)+'"';h.w.forEach(function(w,j){s+=ln(xi+bw/2-6,yi[j],xh-20,yh[i],cl(w),wd(w),op)});s+=ln(xh+20,yh[i],xo-22,Ht/2,cl(h.v),wd(h.v),op)});
+I().f.forEach(function(n,j){s+='<rect x="'+(xi-bw/2+4).toFixed(1)+'" y="'+(yi[j]-21)+'" width="'+bw.toFixed(1)+'" height="42" rx="8" fill="var(--bg)" stroke="var(--line)"/>'+tx(xi+4,yi[j]+(r?-3:5),n,'middle')+(r?tx(xi+4,yi[j]+14,val(j,S.x[j]),'middle','font-weight:600'):'')});
+net.h.forEach(function(h,i){var off=r&&S.act!=='brak'&&r.a[i]===0;s+='<g role="button" tabindex="0" data-i="'+i+'" style="cursor:pointer" aria-label="Neuron '+(i+1)+(off?', milczy':'')+'"><circle cx="'+xh+'" cy="'+yh[i]+'" r="19" fill="'+(off?'var(--card)':'var(--knee)')+'" stroke="'+(S.sel===i?'var(--ink)':'var(--knee)')+'" stroke-width="'+(S.sel===i?4:1.5)+'"/>'+tx(xh,yh[i]+5,r?f(r.a[i]):i+1,'middle','font-weight:600;fill:'+(off?'var(--soft)':'light-dark(#fff,#06222e)'))+'</g>'});
+s+='<g role="button" tabindex="0" data-i="-1" style="cursor:pointer" aria-label="Neuron wyniku"><circle cx="'+xo+'" cy="'+Ht/2+'" r="26" fill="var(--hot)" stroke="'+(S.sel<0?'var(--ink)':'var(--hot)')+'" stroke-width="'+(S.sel<0?4:1.5)+'"/>'+tx(xo,Ht/2+5,r?(e.cls?Math.round(r.y*100)+'%':f(r.y)):'wynik','middle','font-weight:600;fill:light-dark(#fff,#06222e)')+'</g>';
+g.innerHTML=s;[].forEach.call(g.querySelectorAll('[data-i]'),function(n){var p=function(){S.sel=+n.dataset.i;draw()};n.onclick=p;n.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();p()}}})}
+function form(i){var r=raw(net,i),o=I(),t=r.w.map(function(w,j){return(j?(w<0?' − ':' + ')+f(Math.abs(w)):f(w))+' · '+o.f[j]}).join('')+pm(r.b);return S.act==='kolano'?'max(0; '+t+')':S.act==='prog'?'1, gdy '+t+' > 0':t}
+function rowsw(a){return '<table><tr><th>parametr</th><th>teraz</th><th>następna zmiana</th></tr>'+a.map(function(r){var d=r[2],z=!(Math.abs(d)>=5e-6);return '<tr><td>'+r[0]+'</td><td>'+f(r[1])+'</td><td>'+(z?'0':(d>0?'↑ ':'↓ ')+(Math.abs(d)<.01?Math.abs(d).toFixed(Math.abs(d)<.0001?6:4).replace('.',','):f(Math.abs(d))))+'</td></tr>'}).join('')+'</table>'}
+function sel(){var n=new Net(S.k,S.H,S.act,1);n.h=net.h.map(function(h){return{w:h.w.slice(),b:h.b,v:h.v}});n.c=net.c;n.step(D,LR[S.lr]);var e=E(),i=S.sel;
+if(i<0){$('nt').textContent='Neuron wyniku';$('nf').textContent=e.cls?'suma wkładów + b, potem zamiana na procent':'suma wkładów + b = cena w zł';$('mini').style.display='none';$('nw').innerHTML=rowsw(net.h.map(function(h,j){return['waga neuronu '+(j+1),h.v*e.out,(n.h[j].v-h.v)*e.out]}).concat([['b',net.c*e.out,(n.c-net.c)*e.out]]));return}
+var a=raw(net,i),b=raw(n,i);$('mini').style.display='block';$('nt').textContent='Neuron '+(i+1);$('nf').textContent=form(i);mapv('mini',130,e.n===1?function(x){var z=a.w[0]*x+a.b;return S.act==='brak'?[z]:[net.bend(z),z]}:function(x){return net.bend(a.w[0]*x[0]+a.w[1]*x[1]+a.b)});
+$('nw').innerHTML=rowsw(a.w.map(function(w,j){return['waga: '+I().f[j],w,b.w[j]-w]}).concat([['b',a.b,b.b-a.b],['waga do wyniku',a.v,b.v-a.v]]))}
+function errv(){var g=$('err'),W=g.clientWidth||320,H=150,s='',L=52,R=W-10,h=hist,mxt=Math.max(20,net.t),l=h.map(function(p){return Math.log10(Math.max(1e-5,Math.min(1e3,p[1])))}),lo=Math.floor(Math.min(-1,Math.min.apply(0,l))),hi=Math.ceil(Math.max(0,Math.max.apply(0,l)));g.setAttribute('viewBox','0 0 '+W+' '+H);g.style.height=H+'px';var Y=function(v){return 122-(v-lo)/(hi-lo)*110};
+for(var v=lo;v<=hi;v++)s+=ln(L,Y(v),R,Y(v),'var(--line)',1)+tx(L-6,Y(v)+4,(''+(v<0?Math.pow(10,v).toFixed(-v):Math.pow(10,v))).replace('.',','),'end');
+s+='<path d="'+h.map(function(p,i){return(i?'L':'M')+(L+p[0]/mxt*(R-L)).toFixed(1)+' '+Y(l[i]).toFixed(1)}).join('')+'" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>'+tx(R,142,'krok '+net.t,'end','fill:var(--soft)');g.innerHTML=s;$('el').textContent=end==='boom'?'wybuch':h[h.length-1][1].toFixed(4).replace('.',',')}
+function calc(){var e=E(),o=I(),r=net.run(S.x),m=Math.abs(net.c*e.out),out=[];o.f.forEach(function(_,j){$('xo'+j).textContent=val(j,S.x[j])});net.h.forEach(function(h,i){m=Math.max(m,Math.abs(r.a[i]*h.v*e.out))});m=m||1;
+var bar=function(v){var p=Math.min(50,Math.abs(v)/m*50);return '<div class="tr"><i style="width:'+p+'%;left:'+(v<0?50-p:50)+'%;background:var('+(v<0?'--neg':'--knee')+')"></i></div>'};
+net.h.forEach(function(h,i){var w=raw(net,i),c=r.a[i]*w.v;out.push('<div class="br"><p><b>Neuron '+(i+1)+':</b> '+w.w.map(function(a,j){return(j?(a<0?' − ':' + ')+f(Math.abs(a)):f(a))+' · '+(''+S.x[j]).replace('.',',')}).join('')+pm(w.b)+' = '+f(r.z[i])+(S.act==='brak'?'':' → '+(S.act==='prog'?'próg':'kolano')+' → <b>'+f(r.a[i])+'</b>')+'</p><p>razy waga '+f(w.v)+' = <b>'+f(c)+'</b></p>'+bar(c)+'</div>')});
+var c=net.c*e.out,sm=r.s*e.out;out.push('<div class="br"><p><b>b wyniku:</b> '+f(c)+'</p>'+bar(c)+'</div><div class="br"><p><b>Suma: '+f(sm)+'</b>'+(e.cls?' → na procent → <b>'+Math.round(r.y*100)+'%</b>. Suma 0 to 50%, dodatnia znaczy „'+o.yes+'”.':' zł')+'</p></div>');$('calc').innerHTML=out.join('');
+$('ans').textContent=e.cls?(r.y>.5?o.yes:o.no)+', '+(Math.round((r.y>.5?r.y:1-r.y)*100))+'%':f(r.y)+' zł';
+var t=e.truth(S.x),ok=e.cls?(r.y>.5?1:0)===t:Math.abs(r.y-t)<=1;$('tru').innerHTML='Prawdziwa odpowiedź: <b>'+(e.cls?(t?o.yes:o.no):f(t)+' zł')+'</b>. '+(ok?'Sieć trafiła.':'Sieć się myli.')+'<br><span class="lab">Reguła, której sieć nie zna: '+o.rule+'.</span>';
+var far=S.x.some(function(x,j){var q=rng1(j);return x<q[0]||x>q[1]});$('far').textContent=net.t===0?'Ta sieć nie była jeszcze uczona. Wróć do etapu 1 i naciśnij Run.':far?'Tu nie było żadnych przykładów. Sieć i tak odpowiada, ale to zgadywanie.':'';
+var R=rng(909),n=200,h=0;for(var i=0;i<n;i++){var x=e.c.map(function(c,j){return c+e.s[j]*(R()*2-1)}),y=net.run(x).y,tt=e.truth(x);if(e.cls?(y>.5?1:0)===tt:Math.abs(y-tt)<=1)h++}$('ex2').innerHTML='<b class="fig" style="font-size:26px">'+h+' z 200</b> trafionych'+(e.cls?'':' (z dokładnością do 1 zł)')}
+function draw(){var e=E();mapv('map',e.n===1?270:320,e.n===1?function(x){return[net.run([x]).y*(e.cls?100:1)]}:function(x){return net.run(x).s},true);$('map').setAttribute('aria-label',I().t+', trafione '+net.hits(D)+' z '+D.length);$('hit').textContent=net.hits(D)+' z '+D.length;$('st').textContent=S.stage===1?status():'';$('st').style.display=S.stage===1?'':'none';netv();if(S.stage===1){sel();errv()}else calc()}
+$('run').onclick=runb;$('one').onclick=function(){stop();if(end)return fresh();adv(1);draw()};$('zero').onclick=fresh;$('luck').onclick=function(){S.seed++;S.xi=-1;fresh()};
+$('lr').oninput=function(){S.lr=+this.value;S.xi=-1;if(end==='boom')fresh();else{if(end==='stuck')end='';ui();draw()}};
+$('s1').onclick=function(){S.stage=1;ui();draw()};$('s2').onclick=function(){stop();S.stage=2;ui();draw()};
+var hot=window.claude&&window.claude.hot;function boot(d){if(d&&d.S&&T[d.S.k]){S=d.S;fresh();net.h=d.h;net.c=d.c;net.t=d.t;hist=d.hist;end=d.end;ui();draw()}else fresh()}
+if(hot&&hot.snapshot)hot.snapshot(function(){return{S:S,h:net.h,c:net.c,t:net.t,hist:hist,end:end}});
+var ro=new ResizeObserver(function(){if(net)draw()});if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);ro.observe(document.querySelector('.wrap'));
+}</script></body></html>
