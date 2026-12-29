@@ -60,6 +60,7 @@ table{width:100%;border-collapse:collapse;font:15px/1.4 var(--ui);font-variant-n
 /* przykład */
 .ex{background:var(--pole);margin:44px 0;padding:clamp(20px,3vw,36px) max(16px,3vw);font:16px/1.5 var(--ui)}.ex>div{max-width:1080px;margin:auto}
 .ex .g{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}.ex h2{font-size:26px}.ex h2 span{color:var(--hot)}.ex .g a{font-size:14px}
+.ex .etap{font-size:14.5px;color:var(--soft);margin:4px 0 0;max-width:none}.sl[hidden],.rzad button[hidden]{display:none}
 .ex .pyt{font-size:18px;font-weight:600;margin:10px 0 0;max-width:62ch}
 .siatka{display:grid;gap:14px;margin-top:16px;grid-template-columns:minmax(0,1fr)}@media(min-width:820px){.siatka{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.siatka .rys{grid-row:span 2}.siatka{grid-template-rows:auto 1fr}}
 .karta{background:var(--card);border-radius:14px;padding:16px}.karta h3{font-size:18px}

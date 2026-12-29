@@ -6,7 +6,7 @@ Ksiazka.rozdzial('kolano', {
 <p class="wzor">wynik = max(0; a · x + b)</p>
 <p>Na wykresie prosta kładzie się na podłodze, a w pewnym miejscu odrywa się od niej i rusza w górę. To miejsce nazwiemy kolanem.</p>`,
     { przyklad: {
-      id: 'gratis', nazwa: 'Parking z darmowymi godzinami', rysunek: 'Prosta z kolanem i ceny parkingu',
+      id: 'gratis', etap: 'reka', nazwa: 'Parking z darmowymi godzinami', rysunek: 'Prosta z kolanem i ceny parkingu',
       pytanie: 'Trzy godziny gratis, potem 4 zł za każdą. Co zrobić z prostą, która na początku schodzi poniżej zera?',
       odpowiedz: 'Wziąć większą z dwóch liczb: zero albo wynik prostej. Dla tego parkingu to max(0; 4 · x − 12), a kolano wypada przy 12 : 4 = 3 godzinach.',
       stan: { a: 5, b: -10, x: 1, z: 0 },
@@ -33,7 +33,7 @@ Ksiazka.rozdzial('kolano', {
 <p>Skoro kolano to przesiadka z jednej linii na drugą, to może wystarczą dwie zwykłe proste? Zależy, co z nimi zrobisz. Można je dodać albo w każdym miejscu wybrać jedną z nich. Tylko jeden z tych pomysłów coś zgina.</p>
 <p>Przykład z życia: firma ma dwie taryfy i zawsze liczy Ci <b>droższą</b>. Pierwsza to 10 zł na start i 2 zł za kilometr, druga 2 zł na start i 4 zł za kilometr.</p>`,
     { przyklad: {
-      id: 'dwie-proste', nazwa: 'Dwie proste: dodać czy wybrać?', rysunek: 'Dwie proste i wynik ich dodania albo wyboru',
+      id: 'dwie-proste', etap: 'reka', nazwa: 'Dwie proste: dodać czy wybrać?', rysunek: 'Dwie proste i wynik ich dodania albo wyboru',
       pytanie: 'Masz dwie proste, 2x + 10 i 4x + 2. Kiedy powstanie z nich kolano: gdy je dodasz czy gdy weźmiesz większą?',
       odpowiedz: 'Tylko gdy weźmiesz większą. Suma to (2 + 4)x + (10 + 2) = 6x + 12, czyli znowu prosta. Większa z dwóch zmienia się w miejscu przecięcia, przy x = 4, i tam jest kolano.',
       stan: { a1: 2, b1: 10, a2: 4, b2: 2, x: 6, t: 'suma' },
@@ -62,7 +62,7 @@ Ksiazka.rozdzial('kolano', {
     { przyklad: (() => {
       const cel = x => Math.max(2 * x + 10, 4 * x + 2), y = s => x => s.a * x + s.b + N.mx(s.w * x + s.c), odstep = s => Math.max(...[...Array(11).keys()].map(x => Math.abs(y(s)(x) - cel(x))));
       return {
-        id: 'doplata', nazwa: 'Prosta plus dopłata', rysunek: 'Prosta, neuron z dopłatą, ich suma i punkty droższej taryfy',
+        id: 'doplata', etap: 'reka', nazwa: 'Prosta plus dopłata', rysunek: 'Prosta, neuron z dopłatą, ich suma i punkty droższej taryfy',
         pytanie: 'Niebieskie punkty to droższa z dwóch taryf. Jak je odtworzyć jedną prostą i jednym neuronem?',
         odpowiedz: 'Weź pierwszą taryfę, 2x + 10, i dodaj neuron z dopłatą, max(0; 2x − 8). Do x = 4 neuron milczy, potem dokłada po 2 zł za kilometr i z nachylenia 2 robi się 4.',
         stan: { a: 1, b: 5, w: 1, c: -2 },

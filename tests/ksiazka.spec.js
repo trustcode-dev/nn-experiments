@@ -6,6 +6,13 @@ const klik = async (p, id, napis, n = 1) => { for (let k = 0; k < n; k++) await 
 const ROZWIAZANIA = {
   taksowka: async (p, i) => { await set(p, i, { a: 3, b: 8 }); await set(p, i, { a: 0, b: 10 }); },
   korki: async (p, i) => { await set(p, i, { a: 0, b: 23 }); await set(p, i, { a: 2.8, b: 9 }); },
+  'mapa-bledu': async (p, i) => { await set(p, i, { a: 2.8, b: 9 }); await set(p, i, { a: 4.3, b: 0 }); },
+  'zly-paragon': async (p, i) => { await set(p, i, { p: 30 }); await set(p, i, { p: 95 }); },
+  piekarnia: async (p, i) => { await set(p, i, { p: 53 }); await klik(p, i, 'Odległość'); await set(p, i, { p: 45 }); await klik(p, i, 'Pieniądze'); await set(p, i, { p: 58 }); },
+  'trzy-etapy': async (p, i) => { await klik(p, i, '3. Praca'); await klik(p, i, 'Od nowa'); await klik(p, i, 'Jeden krok', 8); await klik(p, i, '2. Sprawdzian'); await klik(p, i, '3. Praca'); await set(p, i, { x: 20 }); },
+  bary: async (p, i) => { const dni = async n => { await klik(p, i, 'Run'); await expect(p.locator('#r-' + i)).toContainText(`Dzień ${n}`, { timeout: 40000 }); }; await dni(200); await set(p, i, { eps: 20 }); await dni(200); await set(p, i, { eps: 100 }); await dni(200); },
+  'zakryte-slowo': async (p, i) => { await set(p, i, { ile: 1 }); await set(p, i, { ile: 10 }); await klik(p, i, 'na'); },
+  'jaki-rodzaj': async (p, i) => { for (const t of ['Z podpisami', 'Bez podpisów', 'Dane podpisują się same', 'Z nagrodami', 'Z podpisami', 'Z nagrodami', 'Dane podpisują się same', 'Bez podpisów']) { await klik(p, i, t); await klik(p, i, 'Następna karta'); } },
   kulka: async (p, i) => { await set(p, i, { tempo: .1 }); await klik(p, i, 'Jeden krok', 4); await klik(p, i, 'Od nowa'); await set(p, i, { tempo: .25 }); await klik(p, i, 'Jeden krok', 9); },
   gratis: async (p, i) => { await klik(p, i, /Zagięcie/); await set(p, i, { a: 4, b: -12 }); await set(p, i, { a: -2, b: 10 }); },
   'dwie-proste': async (p, i) => { await set(p, i, { a2: -2 }); await klik(p, i, 'Od nowa'); await klik(p, i, 'Weź większą'); await set(p, i, { b2: 0 }); await set(p, i, { a1: 0, b1: 0 }); },
@@ -40,7 +47,7 @@ for (const [id, rozwiaz] of Object.entries(ROZWIAZANIA)) test(`przykład ${id}: 
 });
 test('spójność książki', async ({ page }) => {
   await page.goto(url('index.html')); const r = await lista(page), ids = r.map(x => x.id), ex = r.flatMap(x => x.przyklady.map(e => e.id));
-  expect(r).toHaveLength(18); expect(new Set(ids).size).toBe(ids.length); expect(new Set(ex).size).toBe(ex.length);
+  expect(r).toHaveLength(19); expect(new Set(ids).size).toBe(ids.length); expect(new Set(ex).size).toBe(ex.length);
   r.forEach((x, i) => x.wymaga.forEach(w => { expect(ids, `${x.id} wymaga ${w}`).toContain(w); expect(ids.indexOf(w), `${w} musi być przed ${x.id}`).toBeLessThan(i); })); // K-01
   r.filter(x => x.gotowy).forEach(x => { expect(x.przyklady.length).toBeGreaterThan(0); x.wymaga.forEach(w => expect(r.find(y => y.id === w).gotowy).toBe(true)); });
   expect(ex.sort()).toEqual(Object.keys(ROZWIAZANIA).sort());
@@ -77,7 +84,7 @@ test('odnośnik do przykładu przewija do niego', async ({ page }) => {
 test('szukanie w spisie', async ({ page }) => {
   await page.goto(url('index.html')); await page.fill('#szukaj', 'taksówk'); await expect(page.locator('.wiersz:visible')).toHaveCount(1);
   await page.fill('#szukaj', 'xyz'); await expect(page.locator('#brak')).toBeVisible(); await expect(page.locator('.wiersz:visible')).toHaveCount(0);
-  await page.fill('#szukaj', ''); await expect(page.locator('.wiersz:visible')).toHaveCount(18);
+  await page.fill('#szukaj', ''); await expect(page.locator('.wiersz:visible')).toHaveCount(19);
 });
 test('odpowiedzi i podpowiedzi są schowane', async ({ page }) => {
   await page.goto(url('index.html') + '#rozdzial-prosta'); await expect(page.locator('.ex details[open]')).toHaveCount(0);
@@ -107,4 +114,14 @@ test('dotknięcie mapy przenosi punkt', async ({ page }) => {
 test('dane pingwinów są kompletne', async ({ page }) => {
   await page.goto(url('index.html')); const n = await page.evaluate(() => [0, 1, 2].map(k => PINGWINY.filter(p => p[0] === k && p.length === 5 && p.every(Number.isFinite)).length));
   expect(n).toEqual([151, 68, 123]);
+});
+test('w pracy i na sprawdzianie waga stoi', async ({ page }) => {
+  await page.goto(url('index.html') + '#przyklad-trzy-etapy'); await klik(page, 'trzy-etapy', 'Run'); await page.waitForTimeout(900);
+  await klik(page, 'trzy-etapy', '3. Praca'); const waga = () => page.locator('#g-trzy-etapy-droga').textContent(), w = await waga();
+  await page.waitForTimeout(900); await set(page, 'trzy-etapy', { x: 12 }); expect(await waga()).toBe(w);
+  await expect(page.locator('#ex-trzy-etapy').getByRole('button', { name: 'Run' })).toHaveCount(0);
+});
+test('każdy przykład mówi, który to etap', async ({ page }) => {
+  await page.goto(url('index.html')); const r = await page.evaluate(() => Ksiazka.lista.filter(x => x.gotowy).map(x => x.id));
+  for (const id of r) { await page.goto(url('index.html') + '#rozdzial-' + id); for (const t of await page.locator('.etap').allInnerTexts()) expect(t).not.toContain('undefined'); expect(await page.locator('.etap').count()).toBe(await page.locator('.ex').count()); }
 });

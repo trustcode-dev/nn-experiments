@@ -22,7 +22,7 @@ Ksiazka.rozdzial('suma', {
     `<p>Nowy parking: 2 godziny gratis, potem 5 zł za godzinę, ale nigdy więcej niż 20 zł za dzień. Cena leży płasko, rośnie, a od szóstej godziny znowu leży płasko. Dwa zgięcia, więc jeden neuron nie wystarczy.</p>
 <p>Weźmy dwa i dodajmy ich wyniki. Każdy dostaje jeszcze jedną wagę, <b>v</b>, która mówi, z jaką siłą liczy się w sumie. Żeby było mniej suwaków, wagę przy wejściu ustawiliśmy na 1. Kolano neuronu wypada wtedy po prostu w −b.</p>`,
     { przyklad: dwa({
-      id: 'limit', nazwa: 'Parking z limitem dziennym', cel: limit,
+      id: 'limit', etap: 'reka', nazwa: 'Parking z limitem dziennym', cel: limit,
       pytanie: 'Cena rośnie od 2. godziny, ale od 6. stoi na 20 zł. Jak zatrzymać wzrost, mając tylko kolana?',
       odpowiedz: 'Drugi neuron włącza się przy 6. godzinie i ciągnie w dół dokładnie tak mocno, jak pierwszy ciągnie w górę. +5 i −5 dają razem 0, więc linia leży płasko.',
       zadania: [{ tresc: 'Odtwórz parking z limitem 20 zł.', podpowiedz: 'Neuron 1 ma ruszyć przy 2 h z siłą 5. Neuron 2 ma ruszyć przy 6 h i go skasować.', wniosek: '5 · max(0; x − 2) − 5 · max(0; x − 6). Cztery liczby i gotowy cennik.', gotowe: ({ s }) => odstep(s, limit) < .01 }],
@@ -31,7 +31,7 @@ Ksiazka.rozdzial('suma', {
 <p>Idź po wykresie od lewej do prawej. Dopóki żaden neuron się nie włączył, linia leży płasko. W kolanie pierwszego neuronu nachylenie zmienia się o v₁, w kolanie drugiego o v₂. Neuron mówi więc: <b>od tego miejsca skręć o tyle</b>.</p>
 <p>Nachylenia się dodają. Dla parkingu to 0, potem 0 + 5 = 5, potem 5 − 5 = 0. Sprawdź tę zasadę na trudniejszym kształcie.</p>`,
     { przyklad: dwa({
-      id: 'daszek', nazwa: 'Daszek: w górę i w dół', cel: daszek,
+      id: 'daszek', etap: 'reka', nazwa: 'Daszek: w górę i w dół', cel: daszek,
       pytanie: 'Teraz linia ma po 6. godzinie nie stanąć, ale opadać tak samo stromo, jak rosła. Jaką wagę musi mieć drugi neuron?',
       odpowiedz: 'Minus 10. Pięć idzie na skasowanie wzrostu, a drugie pięć na pociągnięcie linii w dół.',
       zadania: [{ tresc: 'Odtwórz daszek ze szczytem 20 zł przy 6. godzinie.', podpowiedz: 'Pierwszy neuron jest taki sam jak przy parkingu. Policz, ile trzeba dodać do 5, żeby wyszło −5.', wniosek: 'Zakręt o −10: z nachylenia +5 na −5.', gotowe: ({ s }) => odstep(s, daszek) < .01 }],
@@ -43,7 +43,7 @@ Ksiazka.rozdzial('suma', {
       const CELE = { v: x => Math.abs(x - 5), taryfy: x => Math.max(2 * x + 10, 4 * x + 2) };
       const y = s => x => s.c + s.v1 * N.mx(s.k - x) + s.v2 * N.mx(x - s.k), odstep = s => Math.max(...[...Array(11).keys()].map(x => Math.abs(y(s)(x) - CELE[s.cel](x))));
       return {
-        id: 'dowolne-kolano', nazwa: 'Dowolne kolano', rysunek: 'Dwa neurony skierowane w przeciwne strony, ich suma i punkty celu',
+        id: 'dowolne-kolano', etap: 'reka', nazwa: 'Dowolne kolano', rysunek: 'Dwa neurony skierowane w przeciwne strony, ich suma i punkty celu',
         pytanie: 'Litera V opada, a potem rośnie. Jak złożyć ją z dwóch neuronów, z których każdy umie tylko jedno ramię?',
         odpowiedz: 'Oba kolana postaw w x = 5 i obu daj wagę 1. Na lewo działa pierwszy, na prawo drugi, a razem dają odległość od piątki, czyli wartość bezwzględną |x − 5|.',
         stan: { k: 3, v1: -1, v2: 2, c: 4, cel: 'v' },
