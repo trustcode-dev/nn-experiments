@@ -59,6 +59,9 @@ const Ksiazka = (() => {
     };
   }
 
+  // co się w przykładzie dzieje z wagami; objaśnienie w 3.2
+  const ETAP = { reka: 'nauka, wagi ustawiasz Ty', uczy: 'nauka, wagi ustawia komputer', praca: 'praca, wagi są gotowe', miara: 'nauka, mierzymy pomyłkę', wszystkie: 'nauka, sprawdzian i praca po kolei', quiz: 'sprawdzasz siebie' };
+
   // --- rozdział ---
   function stronaRozdzialu(r) {
     const i = LISTA.indexOf(r), wst = LISTA[i - 1], nast = LISTA[i + 1];
@@ -69,8 +72,8 @@ const Ksiazka = (() => {
     if (r.gotowy) { ostatni = r.id; zapisz(); }
   }
   function ramkaPrzykladu(e) {
-    return `<section class="ex" id="ex-${e.id}" aria-labelledby="ex-${e.id}-t"><div><div class="g"><h2 id="ex-${e.id}-t"><span>${e.nr}</span> ${e.nazwa}</h2><a href="${uwaga(`Przykład ${e.nr} ${e.nazwa}: `)}">Zgłoś uwagę</a></div><p class="pyt">${e.pytanie}</p><details><summary>Pokaż odpowiedź</summary><p>${e.odpowiedz}</p></details>
-<div class="siatka"><div class="karta rys"><svg id="g-${e.id}" role="img" aria-label="${e.rysunek}"></svg>${e.suwaki.map(q => `<div class="sl"><label for="s-${e.id}-${q[0]}">${q[1]}</label><b id="o-${e.id}-${q[0]}"></b><input type="range" id="s-${e.id}-${q[0]}" min="${q[2]}" max="${q[3]}" step="${q[4]}"></div>`).join('')}<div class="rzad">${(e.przyciski || []).map((b, i) => `<button data-b="${i}"></button>`).join('')}<button data-b="nowo">Od nowa</button></div></div>
+    return `<section class="ex" id="ex-${e.id}" aria-labelledby="ex-${e.id}-t"><div><div class="g"><h2 id="ex-${e.id}-t"><span>${e.nr}</span> ${e.nazwa}</h2><a href="${uwaga(`Przykład ${e.nr} ${e.nazwa}: `)}">Zgłoś uwagę</a></div><p class="etap"><a href="#przyklad-trzy-etapy">Etap</a>: ${ETAP[e.etap]}</p><p class="pyt">${e.pytanie}</p><details><summary>Pokaż odpowiedź</summary><p>${e.odpowiedz}</p></details>
+<div class="siatka"><div class="karta rys"><svg id="g-${e.id}" role="img" aria-label="${e.rysunek}"></svg>${e.suwaki.map(q => `<div class="sl" id="w-${e.id}-${q[0]}"><label for="s-${e.id}-${q[0]}">${q[1]}</label><b id="o-${e.id}-${q[0]}"></b><input type="range" id="s-${e.id}-${q[0]}" min="${q[2]}" max="${q[3]}" step="${q[4]}"></div>`).join('')}<div class="rzad">${(e.przyciski || []).map((b, i) => `<button data-b="${i}"></button>`).join('')}<button data-b="nowo">Od nowa</button></div></div>
 <div class="karta rach po"><h3>Rachunek na Twoich liczbach</h3><div id="r-${e.id}"></div></div><div class="karta zadania po"><h3>Zadania</h3><div id="z-${e.id}" aria-live="polite"></div></div>${(e.obrazy || []).map(o => `<div class="karta obraz ${o[3] || ''}"><h3>${o[1]}</h3><svg id="g-${e.id}-${o[0]}" role="img" aria-label="${o[2]}"></svg></div>`).join('')}</div></div></section>`;
   }
   function ozyw(e) {
@@ -83,8 +86,8 @@ const Ksiazka = (() => {
       get biegnie() { return !!zegar; },
       nowo() { if (zegar) clearInterval(zegar); zegar = null; Object.assign(s, kopia(e.stan)); c.odswiez(); },
       odswiez() {
-        e.suwaki.forEach(q => { $(`s-${e.id}-${q[0]}`).value = s[q[0]]; $(`o-${e.id}-${q[0]}`).textContent = N.f(s[q[0]], q[4] < .01 ? 3 : 2); });
-        (e.przyciski || []).forEach((b, i) => { const el = box.querySelector(`[data-b="${i}"]`); el.textContent = typeof b.napis === 'function' ? b.napis(c) : b.napis; if (b.wcisniety) el.setAttribute('aria-pressed', !!b.wcisniety(c)); });
+        e.suwaki.forEach(q => { $(`s-${e.id}-${q[0]}`).value = s[q[0]]; $(`o-${e.id}-${q[0]}`).textContent = N.f(s[q[0]], q[4] < .01 ? 3 : 2); if (q[5]) $(`w-${e.id}-${q[0]}`).hidden = !q[5](s); });
+        (e.przyciski || []).forEach((b, i) => { const el = box.querySelector(`[data-b="${i}"]`); el.textContent = typeof b.napis === 'function' ? b.napis(c) : b.napis; if (b.widac) el.hidden = !b.widac(s); if (b.wcisniety) el.setAttribute('aria-pressed', !!b.wcisniety(c)); });
         e.rysuj(c); $('r-' + e.id).innerHTML = e.rachunek(c);
         let nowe = false; e.zadania.forEach((z, i) => { const k = e.id + '/' + i; if (!zrobione[k] && z.gotowe(c)) { zrobione[k] = 1; nowe = true; } });
         if (nowe) { zapisz(); zadania(e); boki(); }

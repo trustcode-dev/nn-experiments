@@ -12,7 +12,7 @@ Ksiazka.rozdzial('procenty', {
 <p>Suma neuronu może być dowolna: −30, 0, 250. Potrzebujemy czegoś, co wciśnie ją między 0 a 100%. Robi to <b>krzywa S</b>, po angielsku sigmoid:</p>
 <ul><li>suma 0 daje równo 50%, czyli „nie wiem”</li><li>suma 2 daje około 88%, a suma −2 około 12%</li><li>dalej krzywa się kładzie: do 100% zbliża się, ale nigdy go nie osiąga</li></ul>`,
     { przyklad: {
-      id: 'egzamin', nazwa: 'Godziny nauki i szansa na zdanie', rysunek: 'Krzywa S: szansa zdania w zależności od godzin nauki',
+      id: 'egzamin', etap: 'reka', nazwa: 'Godziny nauki i szansa na zdanie', rysunek: 'Krzywa S: szansa zdania w zależności od godzin nauki',
       pytanie: 'Która liczba decyduje o tym, przy ilu godzinach jest pół na pół, a która o tym, jak gwałtownie rośnie szansa?',
       odpowiedz: 'Pół na pół jest tam, gdzie suma wynosi 0, czyli w −b : a. Stromość ustala waga a: im większa, tym bliżej do twardego progu.',
       stan: { a: .5, b: -1, x: 4 },
@@ -33,7 +33,7 @@ Ksiazka.rozdzial('procenty', {
 <p>W rozdziale 2 mierzyliśmy błąd kwadratem różnicy. Przy procentach lepiej działa inna miara, bo pomyłka „jestem pewien na 99%” powinna boleć dużo mocniej niż pomyłka „chyba, na 55%”.</p>
 <p>Patrzymy tylko na jedno: <b>jaką szansę model dał temu, co się naprawdę stało</b>. Dał 90%? Mała kara. Dał 1%? Ogromna. Wzór używa logarytmu, ale jego sens widać na wykresie.</p>`,
     { przyklad: {
-      id: 'kara', nazwa: 'Kara za pewność siebie', rysunek: 'Krzywa kary w zależności od szansy danej prawdziwej odpowiedzi',
+      id: 'kara', etap: 'miara', nazwa: 'Kara za pewność siebie', rysunek: 'Krzywa kary w zależności od szansy danej prawdziwej odpowiedzi',
       pytanie: 'Prognoza mówi: 99% szans na deszcz. Jest sucho. Ile razy większa kara niż przy prognozie 55%?',
       odpowiedz: 'Około 6 razy. Przy 99% prawdziwa odpowiedź dostała tylko 1%, więc kara to 4,61. Przy 55% dostała 45%, a kara to 0,80.',
       stan: { p: 60, padalo: 1 },
@@ -52,7 +52,7 @@ Ksiazka.rozdzial('procenty', {
 <p>Na wyspach archipelagu Palmera na Antarktydzie badacze zmierzyli setki pingwinów. Weźmy dwa gatunki: 151 pingwinów Adeli i 68 maskowych. Z daleka są podobnej wielkości, ale różnią się dziobem.</p>
 <p>Tym razem niczego nie ustawiasz ręcznie. Neuron zaczyna od samych zer, liczy karę dla wszystkich 219 ptaków i robi znany krok: stara waga minus tempo razy nachylenie. Naciśnij Run i patrz, jak kreska znajduje swoje miejsce.</p>`,
     { przyklad: {
-      id: 'dwa-gatunki', nazwa: 'Adeli czy maskowy?', rysunek: 'Mapa pingwinów: długość i wysokość dzioba, kolor to przewidywany gatunek',
+      id: 'dwa-gatunki', etap: 'uczy', nazwa: 'Adeli czy maskowy?', rysunek: 'Mapa pingwinów: długość i wysokość dzioba, kolor to przewidywany gatunek',
       pytanie: 'Który pomiar dzioba bardziej zdradza gatunek: długość czy wysokość? Zgadnij, zanim neuron sam to odkryje.',
       odpowiedz: 'Długość. Pingwiny maskowe mają dziób średnio o centymetr dłuższy, a wysokość prawie taką samą. Po nauce waga długości jest wyraźnie większa.',
       stan: { w1: 0, w2: 0, b: 0, n: 0, tempo: 1, d: 44, w: 18, hist: [[0, .693]] },

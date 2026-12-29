@@ -6,10 +6,8 @@ Ksiazka.spis([
     { id: 'prosta', nazwa: 'Prosta', wymaga: [], opis: 'Najprostszy model świata: jedna waga i jedno przesunięcie.', planowane: [
       ['Rachunek za prąd', 'Abonament i cena za kilowatogodzinę, czyli te same a i b w innym przebraniu.'],
       ['Kaloryfer i mróz', 'Ujemna waga: im cieplej na dworze, tym słabiej grzeje.']] },
-    { id: 'blad', nazwa: 'Błąd', wymaga: ['prosta'], opis: 'Jak jedną liczbą powiedzieć, że model się myli.', planowane: [
-      ['Jeden zepsuty paragon', 'Kwadrat kontra zwykła odległość: co robi z prostą jeden punkt daleko od reszty.'],
-      ['Mapa błędu', 'Oba pokrętła naraz: a w poziomie, b w pionie, kolor to błąd.']] },
-    { id: 'krok', nazwa: 'Nachylenie i krok', wymaga: ['blad'], opis: 'Skąd komputer wie, w którą stronę kręcić pokrętłem i jak mocno.', planowane: [
+    { id: 'blad', nazwa: 'Błąd', wymaga: ['prosta'], opis: 'Jak jedną liczbą powiedzieć, że model się myli, i dlaczego wybór miary zmienia wynik.', planowane: [] },
+    { id: 'krok', nazwa: 'Nachylenie i krok', wymaga: ['blad'], opis: 'Skąd komputer wie, w którą stronę kręcić pokrętłem, i czym nauka różni się od sprawdzianu i pracy.', planowane: [
       ['Trzy tempa obok siebie', 'Za małe, dobre i za duże tempo na trzech kulkach jednocześnie.'],
       ['Dwa pokrętła naraz', 'Schodzenie po mapie błędu, gdy uczą się i a, i b.']] },
     { id: 'kolano', nazwa: 'Kolano', wymaga: ['prosta'], opis: 'Neuron, czyli prosta, której wolno się raz zgiąć.', planowane: [
@@ -33,7 +31,9 @@ Ksiazka.spis([
     { id: 'wiele-odpowiedzi', nazwa: 'Wiele odpowiedzi', wymaga: ['procenty', 'warstwy'], opis: 'Kilka neuronów na końcu i procenty, które sumują się do stu.', planowane: [
       ['Cyfry z kratek', 'Rysujesz cyfrę na siatce, a sieć zgaduje którą.']] },
     { id: 'grupowanie', nazwa: 'Grupowanie bez podpowiedzi', wymaga: ['dwie-cechy'], opis: 'Komputer sam znajduje skupiska, gdy nikt nie podpisał danych.', planowane: [
-      ['Ile jest grup?', 'Wykres, który pomaga wybrać k, i dlaczego nie ma jednej dobrej odpowiedzi.']] }] },
+      ['Ile jest grup?', 'Wykres, który pomaga wybrać k, i dlaczego nie ma jednej dobrej odpowiedzi.']] },
+    { id: 'rodzaje', nazwa: 'Rodzaje uczenia', wymaga: ['krok', 'procenty', 'grupowanie'], opis: 'Z podpisami, bez podpisów, z zakrytym słowem i z nagrodami: skąd model wie, że się pomylił.', planowane: [
+      ['Robot w labiryncie', 'Nagroda dopiero na końcu drogi i pytanie, które kroki na nią zapracowały.']] }] },
   { nazwa: 'Część 3. Słowa jako liczby', rozdzialy: [
     { id: 'wektory', nazwa: 'Tokeny i wektory', wymaga: ['krok', 'dwie-cechy'], opis: 'Słowo jako punkt na mapie, którego położenia sieć uczy się sama.', planowane: [
       ['Mapa słów', 'Kot obok psa, daleko od faktury, i zamek w pół drogi.'],

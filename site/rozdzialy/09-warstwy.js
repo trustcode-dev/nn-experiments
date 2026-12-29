@@ -27,7 +27,7 @@ Ksiazka.rozdzial('warstwy', {
     `<p>Światło na schodach ma dwa włączniki, na dole i na górze. Świeci, gdy są ustawione <b>różnie</b>. Zapiszmy je jako 0 i 1. Na mapie „świeci” leży w dwóch przeciwległych rogach, więc żadna prosta kreska nie oddzieli ich od „ciemno”.</p>
 <p>Jeden neuron tu przegrywa, ile byś go nie uczył. Dwa neurony i trzeci, który zbiera ich wyniki, wygrywają. Neurony pośrodku tworzą <b>warstwę ukrytą</b>.</p>`,
     { przyklad: {
-      id: 'schody', nazwa: 'Światło na schodach', rysunek: 'Schody z dwoma włącznikami i żarówką sterowaną przez sieć',
+      id: 'schody', etap: 'reka', nazwa: 'Światło na schodach', rysunek: 'Schody z dwoma włącznikami i żarówką sterowaną przez sieć',
       pytanie: 'Pierwszy neuron liczy, ile włączników jest w górze: 0, 1 albo 2. Co musi zrobić drugi, żeby światło zgasło przy dwóch?',
       odpowiedz: 'Odezwać się tylko wtedy, gdy oba są w górze (b₂ = −1), i odjąć dwa razy tyle, ile dodał (v₂ = −2). Wtedy 1 · 2 − 2 · 1 = 0.',
       stan: { d: 1, g: 0, b2: 0, v1: 0, v2: 0 },
@@ -51,7 +51,7 @@ Ksiazka.rozdzial('warstwy', {
 <p>Popatrz, kto co robi. Neurony ukryte zadają proste pytania: ile włączników w górze, czy oba. Ostatni neuron nie widzi włączników w ogóle, widzi tylko ich odpowiedzi. To ogólna zasada: <b>środkowe neurony mierzą, ostatni waży i decyduje</b>.</p>
 <p>W następnym przykładzie neurony pilnują pokoju. Każdy zna jedną rzecz, na przykład „za ciepło”, i im gorzej, tym głośniej się odzywa.</p>`,
     { przyklad: {
-      id: 'pokoj', nazwa: 'Komfort w pokoju: czterej strażnicy', rysunek: 'Mapa temperatury i wilgotności z rombem komfortu',
+      id: 'pokoj', etap: 'praca', nazwa: 'Komfort w pokoju: czterej strażnicy', rysunek: 'Mapa temperatury i wilgotności z rombem komfortu',
       pytanie: 'Każdy z czterech neuronów ma prostą, pionową albo poziomą kreskę. Skąd na mapie wzięły się skośne boki?',
       odpowiedz: 'Z sumowania kar. Im więcej punktów straci pokój za temperaturę, tym mniej zostaje na wilgotność. Granica to miejsca, w których suma kar wynosi równo 20.',
       stan: { t: 21, w: 50 },
@@ -75,7 +75,7 @@ Ksiazka.rozdzial('warstwy', {
 <p>Kawiarnia zapełnia się w trzech porach: na śniadanie i obiad w dni robocze oraz na brunch w weekend. Na mapie to trzy osobne wyspy. Jedna suma ich nie ogarnie, więc dokładamy drugą warstwę:</p>
 <ul><li><b>warstwa 1</b> mierzy: o ile po ósmej, o ile przed ósmą, czy to weekend</li><li><b>warstwa 2</b> składa z tego po jednej wyspie</li><li><b>ostatni neuron</b> mówi: którakolwiek wyspa się odzywa, więc tłoczno</li></ul>`,
     { przyklad: {
-      id: 'kawiarnia', nazwa: 'Kiedy w kawiarni jest tłoczno?', rysunek: 'Mapa godziny i dnia tygodnia z trzema wyspami tłoku',
+      id: 'kawiarnia', etap: 'praca', nazwa: 'Kiedy w kawiarni jest tłoczno?', rysunek: 'Mapa godziny i dnia tygodnia z trzema wyspami tłoku',
       pytanie: 'Jest jedenasta. Czy będzie wolny stolik?',
       odpowiedz: 'Zależy od dnia. W środę o jedenastej jest pusto, bo to przerwa między śniadaniem a obiadem. W sobotę trwa brunch. Dopiero godzina i dzień razem dają odpowiedź.',
       stan: { h: 11, d: 3 },
@@ -97,7 +97,7 @@ Ksiazka.rozdzial('warstwy', {
 <p>Do tej pory wagi dobierał człowiek, żeby dało się je odczytać. W ostatnim przykładzie sieć dostaje 90 punktów z odpowiedziami i losowe wagi. Reszta to rozdziały 3, 6 i 8: kara, nachylenia wstecz, krok, i tak kilkaset razy.</p>
 <p>Fioletowe kreski to zgięcia poszczególnych neuronów, różowa linia to granica całej sieci. Patrz, jak kreski wędrują w miejsca, w których są potrzebne.</p>`,
     { przyklad: {
-      id: 'uczy-sie', nazwa: 'Sieć uczy się sama', rysunek: 'Mapa z punktami, kreskami neuronów i granicą sieci',
+      id: 'uczy-sie', etap: 'uczy', nazwa: 'Sieć uczy się sama', rysunek: 'Mapa z punktami, kreskami neuronów i granicą sieci',
       pytanie: 'Ilu neuronów potrzeba, żeby zamknąć jeden kształt na mapie: dwóch, trzech czy czterech?',
       odpowiedz: 'Co najmniej trzech, bo dopiero trzy kreski dają trójkąt. W praktyce lepiej dać kilka więcej: sieć z zapasem rzadziej utyka na pechowym starcie.',
       stan: start,

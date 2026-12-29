@@ -13,7 +13,7 @@ Ksiazka.rozdzial('dwie-cechy', {
 <p>Gdy z wychodzi powyżej zera, neuron mówi „bierz”. To dalej ten sam rachunek co w taksówce, tylko z jednym składnikiem więcej.</p>
 <p>Zmienia się za to rysunek. Dwie cechy to dwie osie, więc każdy dzień jest <b>punktem na mapie</b>, a odpowiedź pokazuje kolor.</p>`,
     { przyklad: {
-      id: 'parasol', nazwa: 'Czy brać parasol?', rysunek: 'Mapa ośmiu dni: chmury w poziomie, wilgotność w pionie, kolor to odpowiedź neuronu',
+      id: 'parasol', etap: 'reka', nazwa: 'Czy brać parasol?', rysunek: 'Mapa ośmiu dni: chmury w poziomie, wilgotność w pionie, kolor to odpowiedź neuronu',
       pytanie: 'Osiem dni: w cztery padało, w cztery było sucho. Czy da się je rozdzielić, patrząc tylko na chmury?',
       odpowiedz: 'Nie. Dzień z chmurami 8 i wilgotnością 1 był suchy, a dzień z chmurami 6 deszczowy. Dopiero obie cechy razem wystarczają, na przykład w₁ = 1, w₂ = 1, b = −12.',
       stan: { w1: 1, w2: 0, b: -2, c: 8, w: 1 },
@@ -37,7 +37,7 @@ Ksiazka.rozdzial('dwie-cechy', {
 <h2>Jeden neuron, cztery rysunki</h2>
 <p>Neuron można narysować na wiele sposobów i w książkach spotkasz je wszystkie. Każdy pokazuje ten sam rachunek, ale podkreśla co innego. W następnym przykładzie widzisz cztery naraz i wszystkie reagują na te same suwaki.</p>`,
     { przyklad: {
-      id: 'rower', nazwa: 'Rower: jeden neuron, cztery rysunki', rysunek: 'Schemat neuronu z temperaturą i wiatrem',
+      id: 'rower', etap: 'reka', nazwa: 'Rower: jeden neuron, cztery rysunki', rysunek: 'Schemat neuronu z temperaturą i wiatrem',
       pytanie: 'Ciepło zachęca do jazdy, a wiatr zniechęca. Jaki znak musi mieć waga wiatru?',
       odpowiedz: 'Ujemny. Przy wadze −0,5 każde 10 km/h wiatru zabiera 5 punktów, czyli tyle, ile daje 5 stopni.',
       stan: { w1: 1, w2: -.5, b: -5, t: 18, v: 20, obr: 310 },
@@ -66,7 +66,7 @@ Ksiazka.rozdzial('dwie-cechy', {
 <p>Trzy cechy to już sześcian, a czterech nie narysujesz. Neuronowi to nie przeszkadza: dochodzi kolejne mnożenie i kolejny składnik sumy.</p>
 <p>Zamiast mapy lepiej wtedy patrzeć na <b>słupki za i przeciw</b>. Tak działały pierwsze filtry spamu: każda podejrzana cecha dokładała punkty, a znany nadawca je odejmował.</p>`,
     { przyklad: {
-      id: 'spam', nazwa: 'Skrzynka: spam czy nie?', rysunek: 'Osiem wiadomości z sumą punktów i oceną neuronu',
+      id: 'spam', etap: 'reka', nazwa: 'Skrzynka: spam czy nie?', rysunek: 'Osiem wiadomości z sumą punktów i oceną neuronu',
       pytanie: 'Mama napisała „sto lat!!!!!” z pięcioma wykrzyknikami. Jak nie wrzucić jej do spamu, a złapać „Odbierz nagrodę!!!!”?',
       odpowiedz: 'Dać mocną ujemną wagę znanemu nadawcy. Wykrzykniki nadal mogą być podejrzane, ale zaufany nadawca je przeważa.',
       stan: { w1: 1, w2: 1, w3: 1, w4: 1, b: -3, m: 1 },

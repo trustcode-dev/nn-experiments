@@ -9,7 +9,7 @@ Ksiazka.rozdzial('lancuch', {
 <p>Zmiana wagi w nie dotyka wyniku bezpośrednio. Najpierw zmienia z, to zmienia a, to zmienia ŷ, a dopiero to zmienia błąd. Jak w skrzyni biegów: każde koło przekazuje ruch następnemu, z własnym przełożeniem.</p>
 <p>A przełożenia się mnoży. Jeśli pierwsze koło kręci drugim 4 razy mocniej, a drugie trzecim 3 razy mocniej, to pierwsze kręci trzecim 12 razy mocniej.</p>`,
     { przyklad: {
-      id: 'ogniwa', nazwa: 'Ogniwo po ogniwie', rysunek: 'Łańcuch: wejście, prosta, kolano, wynik, a pod nimi nachylenia idące wstecz',
+      id: 'ogniwa', etap: 'uczy', nazwa: 'Ogniwo po ogniwie', rysunek: 'Łańcuch: wejście, prosta, kolano, wynik, a pod nimi nachylenia idące wstecz',
       pytanie: 'Waga w siedzi na początku, a błąd widać na końcu. Jak obliczyć, o ile zmienić w?',
       odpowiedz: 'Iść od błędu wstecz i mnożyć nachylenia kolejnych stacji. Na starcie: −8 · 3 · 1 · 4 = −96. Minus mówi, że zwiększenie w zmniejszy błąd.',
       stan: { x: 4, w: 1, b: -2, v: 3, tempo: .005, n: 0 },

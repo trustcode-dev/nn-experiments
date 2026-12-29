@@ -13,7 +13,7 @@ Ksiazka.rozdzial('wiele-odpowiedzi', {
     `<p>Wychodzisz z domu. Kurtka, okulary przeciwsłoneczne czy parasol? Jeden neuron nie wybierze z trzech. Dajmy więc każdej odpowiedzi własny neuron, z własnymi wagami. Każdy liczy swoją sumę z tych samych dwóch cech.</p>
 <p>Zostają trzy liczby, na przykład 5, −3,5 i 0,5. Wygrywa największa, ale chcemy też wiedzieć, o ile. Funkcja <b>softmax</b> zamienia je na procenty, które razem dają 100. Większa suma dostaje nieproporcjonalnie więcej, ale nikt nie dostaje równego zera.</p>`,
     { przyklad: {
-      id: 'ubranie', nazwa: 'Kurtka, okulary czy parasol?', rysunek: 'Trzy słupki z procentami dla kurtki, okularów i parasola',
+      id: 'ubranie', etap: 'praca', nazwa: 'Kurtka, okulary czy parasol?', rysunek: 'Trzy słupki z procentami dla kurtki, okularów i parasola',
       pytanie: 'Jest 12°C i pół nieba w chmurach. Czy sieć będzie pewna swego?',
       odpowiedz: 'Nie. Sumy kurtki i parasola są wtedy podobne: kurtka dostaje 54%, a parasol 40%. Punkt leży blisko granicy dwóch obszarów.',
       stan: { t: 5, c: 5 },
@@ -35,7 +35,7 @@ Ksiazka.rozdzial('wiele-odpowiedzi', {
 <p>Wracamy na Antarktydę, tym razem po wszystkie 342 ptaki: 151 pingwinów Adeli, 68 maskowych i 123 białobrewe. Sieć ma dwa wejścia i trzy neurony wyniku. Uczy się tak samo jak w rozdziale 8, tylko procentów jest trzy.</p>
 <p>Możesz też wybrać, <b>które pomiary</b> dostanie. To zwykle ważniejsza decyzja niż liczba neuronów.</p>`,
     { przyklad: {
-      id: 'trzy-gatunki', nazwa: 'Trzy gatunki pingwinów', rysunek: 'Mapa 342 pingwinów z trzema obszarami gatunków',
+      id: 'trzy-gatunki', etap: 'uczy', nazwa: 'Trzy gatunki pingwinów', rysunek: 'Mapa 342 pingwinów z trzema obszarami gatunków',
       pytanie: 'Masz do wyboru dwa pomiary dzioba albo długość płetwy i masę ciała. Które lepiej rozdzielą trzy gatunki?',
       odpowiedz: 'Dziób: sieć trafia około 96% ptaków. Po płetwie i masie łatwo poznać tylko dużego białobrewego. Adeli i maskowy mają podobne ciało i mieszają się na mapie.',
       stan: { k: 'dziob', ...zero() },

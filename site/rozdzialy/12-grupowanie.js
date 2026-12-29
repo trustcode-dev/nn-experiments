@@ -17,7 +17,7 @@ Ksiazka.rozdzial('grupowanie', {
     `<table><tr><th></th><th>klasyfikacja</th><th>grupowanie</th></tr><tr><td>co dostaje</td><td>punkty z podpisami</td><td>same punkty</td></tr><tr><td>o co pyta</td><td>do której znanej grupy należy ten punkt?</td><td>jakie grupy tu w ogóle są?</td></tr><tr><td>przykład</td><td>spam czy nie</td><td>jakie typy klientów mamy</td></tr></table>
 <p>Kawiarnia zapisuje dla każdego stałego klienta dwie liczby: ile razy w miesiącu przychodzi i ile wydaje podczas wizyty. Nikt nie dopisał „student” ani „spotkania firmowe”. Popatrz na mapę i sam wskaż środki trzech grup.</p>`,
     { przyklad: {
-      id: 'klienci', nazwa: 'Klienci kawiarni: wskaż środki', rysunek: 'Mapa klientów: liczba wizyt i średni rachunek, trzy środki grup',
+      id: 'klienci', etap: 'reka', nazwa: 'Klienci kawiarni: wskaż środki', rysunek: 'Mapa klientów: liczba wizyt i średni rachunek, trzy środki grup',
       pytanie: 'Ile grup widzisz na mapie i jak byś je nazwał?',
       odpowiedz: 'Trzy. Rzadko i tanio: przypadkowi goście. Często i tanio: codzienna kawa przed pracą. Rzadko, ale z dużym rachunkiem: spotkania w kilka osób. Nazwy wymyśla człowiek, komputer widzi tylko skupiska.',
       stan: { x1: 5, y1: 70, x2: 12, y2: 40, x3: 22, y3: 70, nr: 1 },
@@ -37,7 +37,7 @@ Ksiazka.rozdzial('grupowanie', {
 <p>I tak w kółko, aż nic się nie zmienia. Liczbę grup, <b>k</b>, podaje człowiek.</p>
 <p>Wypróbujmy to na pingwinach, udając, że nie znamy gatunków. Na końcu odsłonisz prawdę i sprawdzisz, czy grupy z pomiarów zgadzają się z biologią.</p>`,
     { przyklad: {
-      id: 'bez-podpisow', nazwa: 'Pingwiny bez podpisów', rysunek: 'Mapa pingwinów: długość dzioba i płetwy, środki grup i ich ślady',
+      id: 'bez-podpisow', etap: 'uczy', nazwa: 'Pingwiny bez podpisów', rysunek: 'Mapa pingwinów: długość dzioba i płetwy, środki grup i ich ślady',
       pytanie: 'Komputer nie wie, że istnieją trzy gatunki. Czy same pomiary wystarczą, żeby je odkrył?',
       odpowiedz: 'Prawie. Przy k = 3 grupy zgadzają się z gatunkami u mniej więcej 95% ptaków. Komputer nie zna jednak nazw, dostajesz tylko „grupa 1, 2, 3”.',
       stan: st,
@@ -75,8 +75,8 @@ Ksiazka.rozdzial('grupowanie', {
     return k;
 }</pre>
 <div class="pomylka"><p><b>Częsta pomyłka.</b> „Skoro komputer znalazł grupy, to one istnieją”. Znajdzie je zawsze, nawet w czystym szumie. Czy coś znaczą, musi ocenić człowiek.</p></div>`],
-  zabierasz: '<p><b>Klasyfikacja</b> uczy się z podpisów, <b>grupowanie</b> szuka skupisk bez nich. W obu przypadkach liczy się odległość na mapie cech.</p><p>Wszystkie cechy były dotąd liczbami ze świata: milimetry, stopnie, godziny. A jaką długość dzioba ma słowo „zamek”?</p>',
-  pojecia: [['Grupowanie', 'Szukanie skupisk w danych bez podpisów. Po angielsku clustering.'], ['K-średnich', 'Przepis na grupowanie: przypisz punkty do najbliższych środków, przesuń środki do średnich, powtórz.'], ['Uczenie z nadzorem i bez', 'Z nadzorem: dane mają podpisane odpowiedzi. Bez nadzoru: są same dane.']],
+  zabierasz: '<p><b>Klasyfikacja</b> uczy się z podpisów, <b>grupowanie</b> szuka skupisk bez nich. W obu przypadkach liczy się odległość na mapie cech.</p><p>To już dwa rodzaje uczenia. Są jeszcze dwa inne i bez nich nie byłoby modeli językowych.</p>',
+  pojecia: [['Grupowanie', 'Szukanie skupisk w danych bez podpisów. Po angielsku clustering.'], ['K-średnich', 'Przepis na grupowanie: przypisz punkty do najbliższych środków, przesuń środki do średnich, powtórz.']],
   wzory: [['Odległość na mapie', 'd = √((x − cₓ)² + (y − cᵧ)²)']],
 });
 }

@@ -6,7 +6,7 @@ Ksiazka.rozdzial('prosta', {
 <p>Czytaj go tak: cena <b>y</b> to stawka <b>a</b> razy kilometry <b>x</b>, plus opłata startowa <b>b</b>. Na wykresie taki wzór zawsze jest prostą.</p>
 <p>W przykładzie poniżej masz trzy paragony, ale nikt nie powiedział Ci stawki ani opłaty. Najpierw spróbuj zgadnąć, potem ustaw suwaki.</p>`,
     { przyklad: {
-      id: 'taksowka', nazwa: 'Trzy paragony z taksówki', rysunek: 'Prosta ceny i trzy paragony',
+      id: 'taksowka', etap: 'reka', nazwa: 'Trzy paragony z taksówki', rysunek: 'Prosta ceny i trzy paragony',
       pytanie: 'Paragony: 2 km za 14 zł, 5 km za 23 zł, 8 km za 32 zł. Jaka jest cena za kilometr, a jaka opłata startowa?',
       odpowiedz: 'Między 2 a 5 km cena rośnie o 9 zł, czyli o 3 zł na kilometr. Skoro 2 km kosztują 14 zł, a same kilometry to 6 zł, opłata startowa wynosi 8 zł.',
       stan: { a: 1, b: 3, x: 5 },

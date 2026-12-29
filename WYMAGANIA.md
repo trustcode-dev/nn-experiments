@@ -18,6 +18,7 @@ Stan: ✅ działa, 🔜 zaplanowane. Numer nie zmienia się nigdy, zmienia się 
 | K-10 | Odpowiedzi i podpowiedzi są schowane, dopóki czytelnik ich nie odsłoni | ✅ |
 | K-11 | Przy każdym przykładzie jest „Zgłoś uwagę”, które otwiera zgłoszenie na GitHubie z numerem przykładu | ✅ |
 | K-12 | Każdy gotowy rozdział ma ten sam rachunek w Javie i częstą pomyłkę | ✅ |
+| K-13 | Każdy przykład mówi, który to etap (nauka, sprawdzian, praca) i kto ustawia wagi | ✅ |
 
 ## Rozdziały
 
@@ -43,6 +44,7 @@ Planowane przykłady są w `site/rozdzialy/spis.js`. Większość tych z częśc
 | E-16 | Następne słowo | E-11, E-15 | 🔜 |
 | E-17 | Mini-LLM | E-10, E-16 | 🔜 |
 | E-18 | Grupowanie bez podpowiedzi (w spisie po E-11) | E-07 | ✅ |
+| E-19 | Rodzaje uczenia (w spisie po E-18) | E-03, E-08, E-18 | ✅ |
 
 ## Uwagi czytelnika
 
@@ -52,3 +54,6 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 |---|---|---|---|
 | U-01 | Czy kolano robi jeden neuron max(0; x), czy dwie proste a₁x + b₁ i a₂x + b₂? Rozwinąć w interaktywny samouczek | przykłady 4.2, 4.3 i 5.3 | ✅ |
 | U-02 | Więcej realnych przykładów z różnymi cechami, grafiki, grupowania i klasyfikowania, więcej rysunków neuronu i sieci | rozdziały 7, 8, 9, 11 i 12, schematy w 4.1 i 5.x | ✅ |
+| U-03 | Rozwinąć rozdział „Błąd” | przykłady 2.2, 2.3 i 2.4 | ✅ |
+| U-04 | Czy etap uczenia jest wyraźnie oddzielony od dalszych etapów? | przykład 3.2, napis „Etap” przy każdym przykładzie (K-13) | ✅ |
+| U-05 | Czy są różne rodzaje uczenia? | rozdział 13 | ✅ |
