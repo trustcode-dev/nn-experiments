@@ -68,3 +68,4 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 | U-09 | Tło historyczne, ludzie, oś czasu | #historia (H.1, H.2), K-17 | ✅ |
 | U-10 | Perspektywy na przyszłość, główne problemy i wyzwania | #perspektywy (P.1–P.3), K-18 | ✅ |
 | U-11 | Z czego wynika kształt krzywej błędu? Czy zawsze kwadrat i parabola, po co styczna, skąd wiadomo, że dolina jest blisko, wpływ wejść i warstw, na prawdziwych danych | #krajobraz (K.1–K.6), odnośniki w rozdziałach 2, 3, 6 i 9 | ✅ |
+| U-12 | Czy to powierzchnie 3D, dywany? Podział na liczbę wag i sposób rysowania | #krajobraz, K.7 i K.8 | ✅ |
