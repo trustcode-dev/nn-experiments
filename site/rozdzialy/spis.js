@@ -21,24 +21,19 @@ Ksiazka.spis([
       ['Pechowy start', 'Ta sama sieć, inne losowe wagi: raz się uczy, raz utyka.']] }] },
   { nazwa: 'Część 2. Od kresek do kształtów', rozdzialy: [
     { id: 'dwie-cechy', nazwa: 'Dwie cechy', wymaga: ['prosta', 'kolano'], opis: 'Neuron z dwoma wejściami to zgięta kartka, a na mapie kreska.', planowane: [
-      ['Czy brać parasol?', 'Chmury i wilgotność, dwie wagi i próg, osiem dni na mapie.'],
-      ['Zgięta kartka', 'Ten sam neuron z boku i z góry, dla jednego, dwóch i trzech wejść.']] },
+      ['Trzy cechy w sześcianie', 'Kreska zamienia się w płaszczyznę, którą można obracać.']] },
     { id: 'procenty', nazwa: 'Tak czy nie, w procentach', wymaga: ['blad', 'dwie-cechy'], opis: 'Zamiana sumy na pewność i błąd dla odpowiedzi tak albo nie.', planowane: [
-      ['Od sumy do procentu', 'Krzywa S: suma 0 to 50%, a dalej pewność rośnie coraz wolniej.'],
-      ['Kara za pewność siebie', 'Dlaczego pomyłka przy 99% boli bardziej niż przy 55%.']] },
+      ['Fałszywy alarm czy przeoczenie?', 'Przesuwasz próg i wybierasz, która pomyłka jest gorsza.']] },
     { id: 'warstwy', nazwa: 'Warstwy', wymaga: ['suma', 'lancuch', 'dwie-cechy', 'procenty'], opis: 'Z kresek powstają wyspy, a z wysp dowolne kształty.', planowane: [
-      ['Światło na schodach', 'Dwa włączniki i zadanie, którego jeden neuron nie rozwiąże.'],
-      ['Komfort w pokoju', 'Cztery neurony osobno i ich złożenie w romb.'],
-      ['Kawiarnia', 'Godzina i dzień tygodnia: trzy wyspy tłoku i dwie warstwy.'],
-      ['Przed nauką i po nauce', 'Kreski neuronów, które same układają się w brzeg wysp.'],
       ['Kula w sześcianie', 'Trzy cechy i bryła z płaskich ścianek.']] },
     { id: 'nowe-dane', nazwa: 'Nowe dane', wymaga: ['warstwy'], opis: 'Skąd wiadomo, że sieć zrozumiała, a nie wykuła na pamięć.', planowane: [
       ['Splątane czy wymieszane', 'Dwa rodzaje bałaganu: jeden da się rozdzielić, drugi nie.'],
       ['Czysty los', 'Etykiety z rzutu monetą: 100% na znanych danych i 50% na nowych.'],
       ['Brakująca cecha', 'Ciśnienie, które nagle rozdziela wymieszane dni.']] },
     { id: 'wiele-odpowiedzi', nazwa: 'Wiele odpowiedzi', wymaga: ['procenty', 'warstwy'], opis: 'Kilka neuronów na końcu i procenty, które sumują się do stu.', planowane: [
-      ['Kurtka, parasol czy okulary?', 'Trzy sumy zamienione na procenty, czyli softmax.'],
-      ['Mapa obszarów', 'Punkt, granice i wahanie w ich pobliżu.']] }] },
+      ['Cyfry z kratek', 'Rysujesz cyfrę na siatce, a sieć zgaduje którą.']] },
+    { id: 'grupowanie', nazwa: 'Grupowanie bez podpowiedzi', wymaga: ['dwie-cechy'], opis: 'Komputer sam znajduje skupiska, gdy nikt nie podpisał danych.', planowane: [
+      ['Ile jest grup?', 'Wykres, który pomaga wybrać k, i dlaczego nie ma jednej dobrej odpowiedzi.']] }] },
   { nazwa: 'Część 3. Słowa jako liczby', rozdzialy: [
     { id: 'wektory', nazwa: 'Tokeny i wektory', wymaga: ['krok', 'dwie-cechy'], opis: 'Słowo jako punkt na mapie, którego położenia sieć uczy się sama.', planowane: [
       ['Mapa słów', 'Kot obok psa, daleko od faktury, i zamek w pół drogi.'],

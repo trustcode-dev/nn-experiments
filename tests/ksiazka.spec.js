@@ -14,6 +14,20 @@ const ROZWIAZANIA = {
   daszek: async (p, i) => { await set(p, i, { b1: -2, v1: 5, b2: -6, v2: -10 }); },
   'dowolne-kolano': async (p, i) => { await set(p, i, { k: 5, v1: 1, v2: 1, c: 0 }); await klik(p, i, 'Cel: droższa taryfa'); await set(p, i, { k: 4, v1: -2, v2: 4, c: 18 }); },
   ogniwa: async (p, i) => { await klik(p, i, 'Jeden krok nauki', 12); await klik(p, i, 'Od nowa'); await set(p, i, { x: 1 }); },
+  parasol: async (p, i) => { await set(p, i, { b: -5 }); await set(p, i, { w2: 1, b: -12 }); },
+  rower: async (p, i) => { await set(p, i, { t: 15 }); await set(p, i, { w2: 0 }); await set(p, i, { b: -10 }); },
+  spam: async (p, i) => { await set(p, i, { w1: 1, w2: 0, w3: 4, w4: -5, b: -4 }); },
+  egzamin: async (p, i) => { await set(p, i, { a: 1.5, b: -6 }); await set(p, i, { a: 0, b: 0 }); },
+  kara: async (p, i) => { await set(p, i, { p: 99 }); await klik(p, i, 'Było sucho'); },
+  'dwa-gatunki': async (p, i) => { await set(p, i, { d: 44, w: 18 }); await klik(p, i, 'Run'); await expect(p.locator('#r-' + i)).toContainText('Kroki: 300', { timeout: 40000 }); },
+  schody: async (p, i) => { await set(p, i, { v1: 1 }); await set(p, i, { b2: -1, v2: -2 }); },
+  pokoj: async (p, i) => { await set(p, i, { t: 23, w: 55 }); await set(p, i, { w: 60 }); },
+  kawiarnia: async (p, i) => { await set(p, i, { h: 11, d: 6 }); await set(p, i, { h: 13.5, d: 3 }); },
+  'uczy-sie': async (p, i) => { await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(1, { timeout: 40000 }); await klik(p, i, 'Pauza'); await klik(p, i, 'Kwiat'); await set(p, i, { H: 2 }); await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(2, { timeout: 40000 }); },
+  ubranie: async (p, i) => { await set(p, i, { t: 30, c: 0 }); await set(p, i, { t: 22, c: 6 }); },
+  'trzy-gatunki': async (p, i) => { await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(1, { timeout: 40000 }); await klik(p, i, 'Płetwa i masa'); await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(2, { timeout: 40000 }); },
+  klienci: async (p, i) => { await set(p, i, { x1: 4, y1: 14, x2: 17, y2: 19, x3: 7, y3: 58 }); },
+  'bez-podpisow': async (p, i) => { await klik(p, i, 'Run'); await expect(p.locator('#r-' + i)).toContainText('Koniec', { timeout: 40000 }); await klik(p, i, 'Odsłoń gatunki'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(2); await set(p, i, { k: 5 }); await klik(p, i, 'Run'); await expect(p.locator('#r-' + i)).toContainText('Koniec', { timeout: 60000 }); },
 };
 const lista = p => p.evaluate(() => Ksiazka.lista.map(r => ({ id: r.id, nr: r.nr, nazwa: r.nazwa, gotowy: r.gotowy, wymaga: r.wymaga, plan: r.planowane.length, przyklady: r.gotowe.map(e => ({ id: e.id, nr: e.nr, nazwa: e.nazwa, zadania: e.zadania.length })) })));
 
@@ -26,7 +40,7 @@ for (const [id, rozwiaz] of Object.entries(ROZWIAZANIA)) test(`przykład ${id}: 
 });
 test('spójność książki', async ({ page }) => {
   await page.goto(url('index.html')); const r = await lista(page), ids = r.map(x => x.id), ex = r.flatMap(x => x.przyklady.map(e => e.id));
-  expect(r).toHaveLength(17); expect(new Set(ids).size).toBe(ids.length); expect(new Set(ex).size).toBe(ex.length);
+  expect(r).toHaveLength(18); expect(new Set(ids).size).toBe(ids.length); expect(new Set(ex).size).toBe(ex.length);
   r.forEach((x, i) => x.wymaga.forEach(w => { expect(ids, `${x.id} wymaga ${w}`).toContain(w); expect(ids.indexOf(w), `${w} musi być przed ${x.id}`).toBeLessThan(i); })); // K-01
   r.filter(x => x.gotowy).forEach(x => { expect(x.przyklady.length).toBeGreaterThan(0); x.wymaga.forEach(w => expect(r.find(y => y.id === w).gotowy).toBe(true)); });
   expect(ex.sort()).toEqual(Object.keys(ROZWIAZANIA).sort());
@@ -63,7 +77,7 @@ test('odnośnik do przykładu przewija do niego', async ({ page }) => {
 test('szukanie w spisie', async ({ page }) => {
   await page.goto(url('index.html')); await page.fill('#szukaj', 'taksówk'); await expect(page.locator('.wiersz:visible')).toHaveCount(1);
   await page.fill('#szukaj', 'xyz'); await expect(page.locator('#brak')).toBeVisible(); await expect(page.locator('.wiersz:visible')).toHaveCount(0);
-  await page.fill('#szukaj', ''); await expect(page.locator('.wiersz:visible')).toHaveCount(17);
+  await page.fill('#szukaj', ''); await expect(page.locator('.wiersz:visible')).toHaveCount(18);
 });
 test('odpowiedzi i podpowiedzi są schowane', async ({ page }) => {
   await page.goto(url('index.html') + '#rozdzial-prosta'); await expect(page.locator('.ex details[open]')).toHaveCount(0);
@@ -84,4 +98,13 @@ test('wzór z łańcucha zgadza się ze sprawdzeniem przez trącenie', async ({ 
   const t = (await page.locator('#r-ogniwa').innerText()).replace(/−/g, '-').replace(/,/g, '.');
   const wzor = +t.match(/Nachylenia: w (-?[\d.]+\d)/)[1], tracenie = +t.match(/trąceniem w o 0\.001: (-?[\d.]+)/)[1];
   expect(wzor).toBe(-96); expect(Math.abs(wzor - tracenie)).toBeLessThan(.3);
+});
+test('dotknięcie mapy przenosi punkt', async ({ page }) => {
+  await page.goto(url('index.html') + '#przyklad-parasol'); await page.locator('#g-parasol').scrollIntoViewIfNeeded(); const przed = await page.locator('#r-parasol').innerText();
+  const m = await page.locator('#g-parasol').boundingBox(); await page.mouse.click(m.x + m.width * .45, m.y + m.height * .4);
+  expect(await page.locator('#r-parasol').innerText()).not.toBe(przed);
+});
+test('dane pingwinów są kompletne', async ({ page }) => {
+  await page.goto(url('index.html')); const n = await page.evaluate(() => [0, 1, 2].map(k => PINGWINY.filter(p => p[0] === k && p.length === 5 && p.every(Number.isFinite)).length));
+  expect(n).toEqual([151, 68, 123]);
 });

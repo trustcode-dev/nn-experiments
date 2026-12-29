@@ -12,10 +12,12 @@ Ksiazka.rozdzial('kolano', {
       stan: { a: 5, b: -10, x: 1, z: 0 },
       suwaki: [['a', 'a: zł za godzinę', -6, 8, .5], ['b', 'b: przesunięcie', -20, 20, 1], ['x', 'x: godziny', 0, 10, .5]],
       przyciski: [{ napis: c => 'Zagięcie: ' + (c.s.z ? 'włączone' : 'wyłączone'), klik: c => { c.s.z = c.s.z ? 0 : 1; }, wcisniety: c => c.s.z }],
-      rysuj({ s, svg }) {
+      rysuj({ s, svg, o }) {
         const l = x => s.a * x + s.b, y = x => s.z ? N.mx(l(x)) : l(x);
         N.wykres(svg, { x: [0, 10, 2], y: [-20, 40, 10], xl: 'godziny', yl: 'zł', rysuj: q => (s.z ? q.krzywa(l, 'var(--soft)', 2, N.kreski) : '') + q.krzywa(y, 'var(--knee)', 4) + [...Array(11).keys()].map(x => N.kropka(q.X(x), q.Y(N.mx(4 * x - 12)), 4.5, 'var(--yes)')).join('') + (s.a && s.z ? N.kropka(q.X(-s.b / s.a), q.Y(0), 7, 'var(--neg)') : '') + N.kropka(q.X(s.x), q.Y(y(s.x)), 8, 'var(--ink)', 'stroke="var(--card)" stroke-width="2"') });
+        const z = l(s.x), w = y(s.x); N.siec(o.siec, { podpisy: true, h: 130, max: 8, kolumny: [[{ n: 'godziny', v: s.x, ikona: 'zegar' }], [{ v: z, n: 'suma' }], [{ v: w, n: s.z ? 'kolano' : 'bez zgięcia', cicho: !w }], [{ n: 'cena', v: N.f(w) + ' zł', wygrywa: w > 0 }]], wagi: [[[s.a]], [[1]], [[1]]] });
       },
+      obrazy: [['siec', 'Ten sam neuron jako schemat', 'Godziny, suma, kolano i cena', 'caly']],
       rachunek({ s }) {
         const z = s.a * s.x + s.b;
         return `<p class="f">z = ${N.f(s.a)} · ${N.f(s.x)}${N.pm(s.b)} = ${N.f(z)}</p>${s.z ? `<p class="f">wynik = max(0; ${N.f(z)}) = ${N.f(N.mx(z))} zł</p>` : `<p class="f">wynik = ${N.f(z)} zł${z < 0 ? ', czyli parking dopłaca Tobie' : ''}</p>`}<p>Kolano wypada tam, gdzie a · x + b = 0, czyli x = −b : a${s.a ? ` = <b>${N.f(-s.b / s.a)}</b>` : '. Przy a = 0 kolana nie ma.'}</p>`;

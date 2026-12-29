@@ -71,12 +71,13 @@ const Ksiazka = (() => {
   function ramkaPrzykladu(e) {
     return `<section class="ex" id="ex-${e.id}" aria-labelledby="ex-${e.id}-t"><div><div class="g"><h2 id="ex-${e.id}-t"><span>${e.nr}</span> ${e.nazwa}</h2><a href="${uwaga(`Przykład ${e.nr} ${e.nazwa}: `)}">Zgłoś uwagę</a></div><p class="pyt">${e.pytanie}</p><details><summary>Pokaż odpowiedź</summary><p>${e.odpowiedz}</p></details>
 <div class="siatka"><div class="karta rys"><svg id="g-${e.id}" role="img" aria-label="${e.rysunek}"></svg>${e.suwaki.map(q => `<div class="sl"><label for="s-${e.id}-${q[0]}">${q[1]}</label><b id="o-${e.id}-${q[0]}"></b><input type="range" id="s-${e.id}-${q[0]}" min="${q[2]}" max="${q[3]}" step="${q[4]}"></div>`).join('')}<div class="rzad">${(e.przyciski || []).map((b, i) => `<button data-b="${i}"></button>`).join('')}<button data-b="nowo">Od nowa</button></div></div>
-<div class="karta rach"><h3>Rachunek na Twoich liczbach</h3><div id="r-${e.id}"></div></div><div class="karta"><h3>Zadania</h3><div id="z-${e.id}" aria-live="polite"></div></div></div></div></section>`;
+<div class="karta rach po"><h3>Rachunek na Twoich liczbach</h3><div id="r-${e.id}"></div></div><div class="karta zadania po"><h3>Zadania</h3><div id="z-${e.id}" aria-live="polite"></div></div>${(e.obrazy || []).map(o => `<div class="karta obraz ${o[3] || ''}"><h3>${o[1]}</h3><svg id="g-${e.id}-${o[0]}" role="img" aria-label="${o[2]}"></svg></div>`).join('')}</div></div></section>`;
   }
   function ozyw(e) {
     const s = STANY[e.id], box = $('ex-' + e.id), svg = $('g-' + e.id); let zegar = null;
+    const o = {}; (e.obrazy || []).forEach(q => { o[q[0]] = $(`g-${e.id}-${q[0]}`); });
     const c = {
-      s, svg,
+      s, svg, o,
       stop() { if (zegar) { clearInterval(zegar); zegar = null; c.odswiez(); } },
       biegnij(fn, ms) { if (zegar) return c.stop(); zegar = setInterval(() => { if (fn() === false) c.stop(); else c.odswiez(); }, ms); c.odswiez(); },
       get biegnie() { return !!zegar; },
@@ -94,6 +95,7 @@ const Ksiazka = (() => {
     box.querySelector('[data-b=nowo]').onclick = c.nowo;
     zadania(e); c.odswiez(); stopy.push(() => { if (zegar) clearInterval(zegar); zegar = null; });
     obserwator.observe(svg); svg._rysuj = () => e.rysuj(c);
+    if (e.dotyk) [svg, ...Object.values(o)].forEach(m => { m.onclick = ev => { const q = m._odwroc && m._odwroc(ev); if (q) { e.dotyk(c, q[0], q[1], m); c.odswiez(); } }; if (m._odwroc) m.style.cursor = 'crosshair'; });
   }
   function zadania(e) {
     $('z-' + e.id).innerHTML = e.zadania.map((z, i) => { const ok = zrobione[e.id + '/' + i]; return `<div class="zad ${ok ? 'ok' : ''}"><i>${ok ? '✓' : ''}</i><div><p>${z.tresc}</p>${ok ? `<p style="color:var(--soft);font-size:15px">${z.wniosek}</p>` : `<details><summary>Podpowiedź</summary><p>${z.podpowiedz}</p></details>`}</div></div>`; }).join('');

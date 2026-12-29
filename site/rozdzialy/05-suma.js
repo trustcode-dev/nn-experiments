@@ -4,11 +4,14 @@ const odstep = (s, cel) => Math.max(...[...Array(11).keys()].map(x => Math.abs(s
 const limit = x => Math.min(20, N.mx(5 * x - 10)), daszek = x => x < 2 ? 0 : x < 6 ? 5 * (x - 2) : 20 - 5 * (x - 6);
 // Oba przykłady to ta sama sieć, różni je tylko cel.
 const dwa = o => ({
-  stan: { b1: -1, v1: 3, b2: -8, v2: 2 },
-  suwaki: [['b1', 'neuron 1: przesunięcie b₁', -10, 0, .5], ['v1', 'neuron 1: waga do wyniku v₁', -12, 12, .5], ['b2', 'neuron 2: przesunięcie b₂', -10, 0, .5], ['v2', 'neuron 2: waga do wyniku v₂', -12, 12, .5]],
+  stan: { b1: -1, v1: 3, b2: -8, v2: 2, x: 7 },
+  obrazy: [['siec', 'Sieć dla wybranej godziny', 'Godzina, dwa neurony i cena', 'caly']],
+  suwaki: [['b1', 'neuron 1: przesunięcie b₁', -10, 0, .5], ['v1', 'neuron 1: waga do wyniku v₁', -12, 12, .5], ['b2', 'neuron 2: przesunięcie b₂', -10, 0, .5], ['v2', 'neuron 2: waga do wyniku v₂', -12, 12, .5], ['x', 'podgląd: godzina', 0, 10, .5]],
   rysunek: 'Wkłady dwóch neuronów, ich suma i punkty celu',
-  rysuj({ s, svg }) {
-    N.wykres(svg, { x: [0, 10, 2], y: [-20, 40, 10], xl: 'godziny', yl: 'zł', rysuj: q => q.krzywa(x => s.v1 * N.mx(x + s.b1), 'var(--knee)', 2, N.kreski) + q.krzywa(x => s.v2 * N.mx(x + s.b2), 'var(--neg)', 2, N.kreski) + [...Array(11).keys()].map(x => N.kropka(q.X(x), q.Y(o.cel(x)), 5, 'var(--yes)')).join('') + q.krzywa(siec(s), 'var(--hot)', 4) });
+  rysuj({ s, svg, o: ob }) {
+    const n1 = N.mx(s.x + s.b1), n2 = N.mx(s.x + s.b2), y = siec(s)(s.x);
+    N.siec(ob.siec, { podpisy: true, h: 180, max: 12, kolumny: [[{ n: 'godziny', v: s.x, ikona: 'zegar' }], [{ v: n1, n: 'neuron 1', cicho: !n1 }, { v: n2, n: 'neuron 2', cicho: !n2 }], [{ n: 'cena', v: N.f(y) + ' zł', wygrywa: y > 0 }]], wagi: [[[1], [1]], [[s.v1, s.v2]]] });
+    N.wykres(svg, { x: [0, 10, 2], y: [-20, 40, 10], xl: 'godziny', yl: 'zł', rysuj: q => q.krzywa(x => s.v1 * N.mx(x + s.b1), 'var(--knee)', 2, N.kreski) + q.krzywa(x => s.v2 * N.mx(x + s.b2), 'var(--neg)', 2, N.kreski) + [...Array(11).keys()].map(x => N.kropka(q.X(x), q.Y(o.cel(x)), 5, 'var(--yes)')).join('') + q.krzywa(siec(s), 'var(--hot)', 4) + N.kropka(q.X(s.x), q.Y(y), 7, 'var(--ink)', 'stroke="var(--card)" stroke-width="2"') });
   },
   rachunek: ({ s }) => `<p class="f">y = v₁ · max(0; x + b₁) + v₂ · max(0; x + b₂)</p>${[4, 8].map(x => `<p><b>x = ${x}:</b> ${N.f(s.v1)} · ${N.f(N.mx(x + s.b1))} + ${N.p(s.v2)} · ${N.f(N.mx(x + s.b2))} = <b>${N.f(siec(s)(x))}</b> (cel ${N.f(o.cel(x))})</p>`).join('')}<p>Przerywane linie to wkłady neuronów: fioletowa pierwszego, pomarańczowa drugiego. Różowa to ich suma.</p><p>Największa odległość od celu: <b>${N.f(odstep(s, o.cel), 1)} zł</b></p>`,
   ...o,
