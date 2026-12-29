@@ -33,6 +33,28 @@ Ksiazka.rozdzial('suma', {
       odpowiedz: 'Minus 10. Pięć idzie na skasowanie wzrostu, a drugie pięć na pociągnięcie linii w dół.',
       zadania: [{ tresc: 'Odtwórz daszek ze szczytem 20 zł przy 6. godzinie.', podpowiedz: 'Pierwszy neuron jest taki sam jak przy parkingu. Policz, ile trzeba dodać do 5, żeby wyszło −5.', wniosek: 'Zakręt o −10: z nachylenia +5 na −5.', gotowe: ({ s }) => odstep(s, daszek) < .01 }],
     }) },
+    `<h2>Kolano z dwóch neuronów</h2>
+<p>W rozdziale <a href="#rozdzial-kolano">Kolano</a> jedno ramię neuronu zawsze leżało na zerze. Żeby pochylić oba, potrzebna była dodatkowa prosta. Teraz masz dwa neurony, więc prosta nie jest już potrzebna.</p>
+<p>Ustaw oba neurony w tym samym miejscu <b>k</b>, ale plecami do siebie. Jeden działa tylko na lewo, bo ma ujemną wagę przy wejściu: max(0; −x + k). Drugi tylko na prawo: max(0; x − k). Każdy rządzi swoim ramieniem, a przesunięcie wyniku <b>c</b> ustala wysokość samego zgięcia.</p>`,
+    { przyklad: (() => {
+      const CELE = { v: x => Math.abs(x - 5), taryfy: x => Math.max(2 * x + 10, 4 * x + 2) };
+      const y = s => x => s.c + s.v1 * N.mx(s.k - x) + s.v2 * N.mx(x - s.k), odstep = s => Math.max(...[...Array(11).keys()].map(x => Math.abs(y(s)(x) - CELE[s.cel](x))));
+      return {
+        id: 'dowolne-kolano', nazwa: 'Dowolne kolano', rysunek: 'Dwa neurony skierowane w przeciwne strony, ich suma i punkty celu',
+        pytanie: 'Litera V opada, a potem rośnie. Jak złożyć ją z dwóch neuronów, z których każdy umie tylko jedno ramię?',
+        odpowiedz: 'Oba kolana postaw w x = 5 i obu daj wagę 1. Na lewo działa pierwszy, na prawo drugi, a razem dają odległość od piątki, czyli wartość bezwzględną |x − 5|.',
+        stan: { k: 3, v1: -1, v2: 2, c: 4, cel: 'v' },
+        suwaki: [['k', 'k: miejsce zgięcia', 0, 10, .5], ['v1', 'v₁: waga lewego neuronu', -6, 6, .5], ['v2', 'v₂: waga prawego neuronu', -6, 6, .5], ['c', 'c: wysokość zgięcia', 0, 20, 1]],
+        przyciski: [['v', 'Cel: litera V'], ['taryfy', 'Cel: droższa taryfa']].map(([t, napis]) => ({ napis, klik: c => { c.s.cel = t; }, wcisniety: c => c.s.cel === t })),
+        rysuj({ s, svg }) {
+          N.wykres(svg, { x: [0, 10, 2], y: s.cel === 'v' ? [-4, 12, 4] : [-20, 50, 10], xl: 'x', yl: 'y', rysuj: q => q.krzywa(x => s.v1 * N.mx(s.k - x), 'var(--knee)', 2, N.kreski) + q.krzywa(x => s.v2 * N.mx(x - s.k), 'var(--neg)', 2, N.kreski) + [...Array(11).keys()].map(x => N.kropka(q.X(x), q.Y(CELE[s.cel](x)), 5, 'var(--yes)')).join('') + q.krzywa(y(s), 'var(--hot)', 4) + N.kropka(q.X(s.k), q.Y(s.c), 7, 'var(--ink)', 'stroke="var(--card)" stroke-width="2"') });
+        },
+        rachunek: ({ s }) => `<p class="f">y = c + v₁ · max(0; k − x) + v₂ · max(0; x − k)</p><table class="licz"><tr><th>x</th><th>c</th><th>lewy</th><th>prawy</th><th>razem</th><th>cel</th></tr>${[1, 3, 5, 7, 9].map(x => `<tr><td>${x}</td><td>${N.f(s.c)}</td><td>${N.f(s.v1 * N.mx(s.k - x))}</td><td>${N.f(s.v2 * N.mx(x - s.k))}</td><td><b>${N.f(y(s)(x))}</b></td><td>${N.f(CELE[s.cel](x))}</td></tr>`).join('')}</table><p>Nachylenie na lewo od zgięcia: <b>${N.f(-s.v1)}</b>, na prawo: <b>${N.f(s.v2)}</b>. Lewy neuron rośnie w lewo, stąd zmiana znaku.</p><p>Największa odległość od celu: <b>${N.f(odstep(s), 1)}</b></p>`,
+        zadania: [
+          { tresc: 'Złóż literę V z czubkiem w x = 5.', podpowiedz: 'Czubek leży na zerze, więc c = 0. Oba ramiona są tak samo strome.', wniosek: '|x − 5| = max(0; 5 − x) + max(0; x − 5). Tak sieć mierzy odległość od czegoś.', gotowe: ({ s }) => s.cel === 'v' && odstep(s) < .01 },
+          { tresc: 'Tymi samymi klockami odtwórz droższą z dwóch taryf, tę z rozdziału Kolano.', podpowiedz: 'Zgięcie jest w x = 4 na wysokości 18. Na lewo nachylenie ma wynosić 2, a nachylenie lewego ramienia to −v₁.', wniosek: 'Ten sam kształt co „prosta plus neuron”, tym razem z dwóch neuronów i bez prostej.', gotowe: ({ s }) => s.cel === 'taryfy' && odstep(s) < .01 }],
+      };
+    })() },
     `<h2>Ile kształtów da się tak zrobić</h2>
 <p>Każdy, który da się narysować bez odrywania ręki i bez cofania się, jeśli dasz dość neuronów. Gładką krzywą udaje wtedy wiele krótkich prostych odcinków, tak jak okrąg na ekranie udają piksele. To ma nawet swoją nazwę: twierdzenie o uniwersalnej aproksymacji.</p>
 <p>Mówi ono jednak tylko, że dobre wagi istnieją. Nie obiecuje, że nauka je znajdzie.</p>
@@ -44,7 +66,7 @@ Ksiazka.rozdzial('suma', {
 }</pre>
 <div class="pomylka"><p><b>Częsta pomyłka.</b> „Drugi neuron zaczyna liczyć od nowa”. Nie: pierwszy działa dalej. Drugi tylko dokłada swoją poprawkę do tego, co już jest.</p></div>`],
   zabierasz: '<p><b>Sieć</b> to suma neuronów z wagami. Każdy zmienia nachylenie w swoim kolanie.</p><p>Cztery pokrętła ustawiłeś ręcznie. Komputer umie poprawiać wagę, gdy widzi jej wpływ na błąd. Ale jak ocenić wagę schowaną w środku, której skutek widać dopiero na końcu?</p>',
-  pojecia: [['Sieć neuronowa', 'Neurony, których wyniki trafiają do następnych neuronów albo do wspólnej sumy.'], ['Waga do wyniku', 'Siła, z jaką neuron ze środka liczy się w końcowej sumie. W książce oznaczamy ją v.'], ['Warstwa ukryta', 'Neurony między wejściem a wynikiem. Ukryta, bo jej liczb nie widać z zewnątrz.']],
-  wzory: [['Sieć z dwoma neuronami', 'y = v₁ · max(0; w₁ · x + b₁) + v₂ · max(0; w₂ · x + b₂)']],
+  pojecia: [['Wartość bezwzględna', 'Odległość od zera, bez znaku. W sieci to dwa kolana w przeciwne strony, razem litera V.'], ['Sieć neuronowa', 'Neurony, których wyniki trafiają do następnych neuronów albo do wspólnej sumy.'], ['Waga do wyniku', 'Siła, z jaką neuron ze środka liczy się w końcowej sumie. W książce oznaczamy ją v.'], ['Warstwa ukryta', 'Neurony między wejściem a wynikiem. Ukryta, bo jej liczb nie widać z zewnątrz.']],
+  wzory: [['Dowolne kolano', 'y = c + v₁ · max(0; k − x) + v₂ · max(0; x − k)'], ['Sieć z dwoma neuronami', 'y = v₁ · max(0; w₁ · x + b₁) + v₂ · max(0; w₂ · x + b₂)']],
 });
 }

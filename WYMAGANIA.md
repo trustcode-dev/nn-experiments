@@ -43,6 +43,10 @@ Planowane przykłady są w `site/rozdzialy/spis.js`. Większość tych z częśc
 | E-16 | Następne słowo | E-11, E-15 | 🔜 |
 | E-17 | Mini-LLM | E-10, E-16 | 🔜 |
 
-## Uwagi do wprowadzenia
+## Uwagi czytelnika
 
 Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
+
+| Nr | Uwaga | Gdzie | Stan |
+|---|---|---|---|
+| U-01 | Czy kolano robi jeden neuron max(0; x), czy dwie proste a₁x + b₁ i a₂x + b₂? Rozwinąć w interaktywny samouczek | przykłady 4.2, 4.3 i 5.3 | ✅ |
