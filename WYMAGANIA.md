@@ -81,3 +81,4 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 | U-22 | Kółka w środku, kwadraciki dookoła: jeden przykład opisany od A do Z, z budową sieci z rysunku i z nauką | #kolka (Z.1–Z.4), program w Javie | ✅ |
 | U-23 | Rzeczywiste scenariusze dla tego układu i odpowiedź, czy takie sieci mają sens | Z.5 i punkty 8–9 na #kolka | ✅ |
 | U-24 | Przechylić kartkę neuronu z widoku z boku (kolano) na widok z góry (prosta) | Z.1 | ✅ |
+| U-25 | Skoro znamy kształt paraboli, czy nie można od razu iść do dołka? | #krajobraz, K.9 | ✅ |
