@@ -35,18 +35,22 @@ const ROZWIAZANIA = {
   'trzy-gatunki': async (p, i) => { await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(1, { timeout: 40000 }); await klik(p, i, 'Płetwa i masa'); await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(2, { timeout: 40000 }); },
   klienci: async (p, i) => { await set(p, i, { x1: 4, y1: 14, x2: 17, y2: 19, x3: 7, y3: 58 }); },
   'bez-podpisow': async (p, i) => { await klik(p, i, 'Run'); await expect(p.locator('#r-' + i)).toContainText('Koniec', { timeout: 40000 }); await klik(p, i, 'Odsłoń gatunki'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(2); await set(p, i, { k: 5 }); await klik(p, i, 'Run'); await expect(p.locator('#r-' + i)).toContainText('Koniec', { timeout: 60000 }); },
+  'pelny-krok': async (p, i) => { await klik(p, i, 'Dalej', 3); await klik(p, i, 'Od nowa'); await set(p, i, { tempo: .1 }); await klik(p, i, 'Cały obrót'); await klik(p, i, 'Od nowa'); await set(p, i, { tempo: .015 }); await klik(p, i, 'Cały obrót', 5); },
+  'liczba-wag': async (p, i) => { await set(p, i, { we: 2, sz: 4, war: 1, wy: 1 }); await set(p, i, { sz: 1024, war: 2 }); },
+  'uwaga-na-liczbach': async (p, i) => { await klik(p, i, 'zardzewiały zamek'); await klik(p, i, 'królewski zamek'); },
+  'liczby-llm': async (p, i) => { await klik(p, i, 'GPT-3'); await set(p, i, { d: 64, L: 1 }); },
 };
-const lista = p => p.evaluate(() => Ksiazka.lista.map(r => ({ id: r.id, nr: r.nr, nazwa: r.nazwa, gotowy: r.gotowy, wymaga: r.wymaga, plan: r.planowane.length, przyklady: r.gotowe.map(e => ({ id: e.id, nr: e.nr, nazwa: e.nazwa, zadania: e.zadania.length })) })));
+const lista = (p, dodatki) => p.evaluate(d => (d ? Ksiazka.dodatki : Ksiazka.lista).map(r => ({ id: r.id, nr: r.nr, nazwa: r.nazwa, gotowy: r.gotowy, wymaga: r.wymaga, plan: r.planowane.length, przyklady: r.gotowe.map(e => ({ id: e.id, nr: e.nr, nazwa: e.nazwa, zadania: e.zadania.length })) })), dodatki);
 
 for (const [id, rozwiaz] of Object.entries(ROZWIAZANIA)) test(`przykład ${id}: zadania da się rozwiązać`, async ({ page }) => {
   await page.goto(url('index.html') + '#przyklad-' + id);
-  const box = page.locator('#ex-' + id), ile = (await lista(page)).flatMap(r => r.przyklady).find(e => e.id === id).zadania;
+  const box = page.locator('#ex-' + id), ile = [...await lista(page), ...await lista(page, true)].flatMap(r => r.przyklady).find(e => e.id === id).zadania;
   await expect(box.locator('.zad')).toHaveCount(ile); await expect(box.locator('.zad.ok')).toHaveCount(0);
   await rozwiaz(page, id); await expect(box.locator('.zad.ok')).toHaveCount(ile);
   await page.reload(); await expect(box.locator('.zad.ok')).toHaveCount(ile); // postęp zostaje
 });
 test('spójność książki', async ({ page }) => {
-  await page.goto(url('index.html')); const r = await lista(page), ids = r.map(x => x.id), ex = r.flatMap(x => x.przyklady.map(e => e.id));
+  await page.goto(url('index.html')); const r = await lista(page), ids = r.map(x => x.id), ex = [...r, ...await lista(page, true)].flatMap(x => x.przyklady.map(e => e.id));
   expect(r).toHaveLength(19); expect(new Set(ids).size).toBe(ids.length); expect(new Set(ex).size).toBe(ex.length);
   r.forEach((x, i) => x.wymaga.forEach(w => { expect(ids, `${x.id} wymaga ${w}`).toContain(w); expect(ids.indexOf(w), `${w} musi być przed ${x.id}`).toBeLessThan(i); })); // K-01
   r.filter(x => x.gotowy).forEach(x => { expect(x.przyklady.length).toBeGreaterThan(0); x.wymaga.forEach(w => expect(r.find(y => y.id === w).gotowy).toBe(true)); });
@@ -64,8 +68,9 @@ test('każdy rozdział się otwiera i mieści na ekranie', async ({ page }) => {
 });
 test('odnośniki wewnątrz książki prowadzą do istniejących miejsc', async ({ page }) => {
   await page.goto(url('index.html')); const r = await lista(page);
-  const znane = new Set(['#spis', '#slowniczek', '#wzory', ...r.map(x => '#rozdzial-' + x.id), ...r.flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id))]);
-  for (const h of ['#spis', '#slowniczek', '#wzory', ...r.map(x => '#rozdzial-' + x.id)]) {
+  await page.goto(url('index.html') + '#slowniczek'); const pojecia = await page.locator('.haslo').evaluateAll(l => l.map(x => '#pojecie-' + x.id.slice(2)));
+  const znane = new Set(['#spis', '#slowniczek', '#wzory', '#matematyka', ...r.filter(x => x.gotowy).map(x => '#matematyka-' + x.id), ...pojecia, ...r.map(x => '#rozdzial-' + x.id), ...r.flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id))]);
+  for (const h of ['#spis', '#slowniczek', '#wzory', '#matematyka', ...r.map(x => '#rozdzial-' + x.id)]) {
     await page.goto(url('index.html') + h);
     for (const a of await page.locator('a[href^="#"]').evaluateAll(l => l.map(x => x.getAttribute('href')))) expect(znane, `${h} → ${a}`).toContain(a);
   }
@@ -125,3 +130,32 @@ test('każdy przykład mówi, który to etap', async ({ page }) => {
   await page.goto(url('index.html')); const r = await page.evaluate(() => Ksiazka.lista.filter(x => x.gotowy).map(x => x.id));
   for (const id of r) { await page.goto(url('index.html') + '#rozdzial-' + id); for (const t of await page.locator('.etap').allInnerTexts()) expect(t).not.toContain('undefined'); expect(await page.locator('.etap').count()).toBe(await page.locator('.ex').count()); }
 });
+test('K-14: matematyka i słownik obejmują każdy gotowy rozdział', async ({ page }) => {
+  await page.goto(url('index.html')); const r = (await lista(page)).filter(x => x.gotowy);
+  for (const x of r) {
+    await page.goto(url('index.html') + '#matematyka-' + x.id); await expect(page.locator('#mat h3').first()).toBeAttached(); await expect(page.locator('#mat')).toBeInViewport();
+    expect(await page.locator('.nowe dt').count()).toBeGreaterThan(0); expect(await page.locator('.nowe dt:not(:has(span))').count(), `${x.id}: pojęcie bez nazwy angielskiej`).toBe(0);
+  }
+  await page.goto(url('index.html') + '#slowniczek'); const id = await page.locator('.haslo').evaluateAll(l => l.map(x => x.id)); expect(new Set(id).size).toBe(id.length);
+});
+test('numery rozdziałów w odnośnikach się zgadzają', async ({ page }) => {
+  await page.goto(url('index.html')); const r = await lista(page), nr = Object.fromEntries(r.map(x => [x.id, String(x.nr)]));
+  for (const h of ['#matematyka', '#wzory']) { await page.goto(url('index.html') + h); for (const [a, t] of await page.locator('#strona a').evaluateAll(l => l.map(x => [x.getAttribute('href'), x.textContent]))) if (/^\d+$/.test(t)) expect(nr[a.replace(/^#[a-z]+-/, '')], a).toBe(t); }
+});
+// K-01: słowo nie pojawia się przed rozdziałem, który je wprowadza. Wyjątek: akapit z odnośnikiem do tego rozdziału.
+test('pojęcia pojawiają się dopiero po wprowadzeniu', async ({ page }) => {
+  const RDZENIE = { gradient: 'krok', pochodn: 'krok', relu: 'kolano', 'aktywacj': 'kolano', 'warstw': 'suma', propagac: 'lancuch', 'łańcuchow': 'lancuch', klasyfik: 'dwie-cechy', 'skalarn': 'dwie-cechy', wektor: 'dwie-cechy', sigmoid: 'procenty', logarytm: 'procenty', logit: 'procenty', entropi: 'procenty', xor: 'warstwy', macierz: 'warstwy', softmax: 'wiele-odpowiedzi', 'one-hot': 'wiele-odpowiedzi', 'k-średnich': 'grupowanie', nadzor: 'rodzaje', wzmocnieni: 'rodzaje' };
+  await page.goto(url('index.html')); const r = await lista(page), poz = Object.fromEntries(r.map((x, i) => [x.id, i])), zle = [];
+  for (const x of r.filter(x => x.gotowy)) {
+    await page.goto(url('index.html') + '#rozdzial-' + x.id);
+    const akapity = await page.locator('.tekst:not(.czolo) :is(p,li,td,h2,h3), .ex p, .lead').evaluateAll(l => l.filter(e => !e.closest('.kolejne')).map(e => [e.textContent.toLowerCase(), [...e.querySelectorAll('a')].map(a => a.getAttribute('href')).join(' ')]));
+    for (const [t, a] of akapity) for (const k in RDZENIE) if (poz[x.id] < poz[RDZENIE[k]] && new RegExp('(^|[^a-ząćęłńóśźż])' + k).test(t) && !a.includes(RDZENIE[k])) zle.push(`${x.id}: „${k}” w: ${t.slice(0, 90)}`);
+  }
+  expect(zle).toEqual([]);
+});
+test('słownik: szukanie po polsku i po angielsku', async ({ page }) => {
+  await page.goto(url('index.html') + '#slowniczek'); await page.fill('#szukaj-p', 'learning rate'); await expect(page.locator('.haslo:visible')).toHaveCount(1);
+  await page.fill('#szukaj-p', 'xyz'); await expect(page.locator('#brak-p')).toBeVisible();
+  await page.goto(url('index.html') + '#pojecie-softmax'); await expect(page.locator('#p-softmax')).toBeInViewport();
+});
+test('matematyka całości mieści się na ekranie', async ({ page }) => { for (const h of ['#matematyka', '#slowniczek', '#wzory']) { await page.goto(url('index.html') + h); await expect(page.locator('.czolo h1')).toBeVisible(); await fits(page); } });

@@ -19,6 +19,9 @@ Stan: ✅ działa, 🔜 zaplanowane. Numer nie zmienia się nigdy, zmienia się 
 | K-11 | Przy każdym przykładzie jest „Zgłoś uwagę”, które otwiera zgłoszenie na GitHubie z numerem przykładu | ✅ |
 | K-12 | Każdy gotowy rozdział ma ten sam rachunek w Javie i częstą pomyłkę | ✅ |
 | K-13 | Każdy przykład mówi, który to etap (nauka, sprawdzian, praca) i kto ustawia wagi | ✅ |
+| K-14 | Każdy gotowy rozdział ma część „Matematyka tego rozdziału”: skąd biorą się wzory, na liczbach z przykładów, i zapis z podręczników | ✅ |
+| K-15 | Pojęcie nie pojawia się przed rozdziałem, który je wprowadza, chyba że obok jest do niego odnośnik. Pilnuje tego test | ✅ |
+| K-16 | Każde pojęcie jest w słowniku, po polsku i po angielsku | ✅ |
 
 ## Rozdziały
 
@@ -57,3 +60,6 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 | U-03 | Rozwinąć rozdział „Błąd” | przykłady 2.2, 2.3 i 2.4 | ✅ |
 | U-04 | Czy etap uczenia jest wyraźnie oddzielony od dalszych etapów? | przykład 3.2, napis „Etap” przy każdym przykładzie (K-13) | ✅ |
 | U-05 | Czy są różne rodzaje uczenia? | rozdział 13 | ✅ |
+| U-06 | Dodać słownik pojęć | #slowniczek, „Nowe pojęcia” w każdym rozdziale (K-16) | ✅ |
+| U-07 | Matematyka w skali całej sieci i LLM oraz szczegółowo w rozdziałach | #matematyka (M.1–M.4), K-14 | ✅ |
+| U-08 | Sprawdzić, czy treść jest spójna i przyrasta po kolei | K-15, poprawki w rozdziałach 1–4, 6, 8, 11 i zależnościach 8, 12, 13 | ✅ |

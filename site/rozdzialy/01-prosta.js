@@ -1,5 +1,5 @@
 Ksiazka.rozdzial('prosta', {
-  wstep: 'Model to przepis: dajesz mu liczbę, a on oddaje liczbę. Zaczniemy od najprostszego, jaki istnieje, bo z jego kopii zbudujemy później całą sieć.',
+  wstep: 'Model to przepis: dajesz mu liczbę, a on oddaje liczbę. Zaczniemy od najprostszego, jaki istnieje, bo z jego kopii zbudujemy później całą sieć neuronową.',
   tresc: [
     `<p>Wsiadasz do taksówki. Zanim ruszy, licznik już coś pokazuje: to opłata startowa. Potem każdy kilometr dokłada tyle samo. Żeby przewidzieć cenę, wystarczą dwie liczby i jeden wzór:</p>
 <p class="wzor">y = a · x + b</p>

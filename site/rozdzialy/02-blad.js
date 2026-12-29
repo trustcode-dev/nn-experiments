@@ -101,7 +101,7 @@ Ksiazka.rozdzial('blad', {
       },
       rachunek: ({ s }) => `<p>Niebieskie: sprzedane. Szare: zostały (plus). Pomarańczowe: zabrakło (minus).</p><table class="licz"><tr><th>dzień</th><th>chętni</th><th>różnica</th><th>kara</th></tr>${BULKI.map(d => `<tr><td>${d[0]}</td><td>${d[1]}</td><td>${N.f(s.p - d[1])}</td><td>${N.f(MIARY[s.m][1](s.p - d[1]))}</td></tr>`).join('')}</table><p class="f">Średnia: ${N.f(eB(s.m, s.p), 1)}</p><p>Dane są wymyślone.</p>`,
       zadania: [
-        { tresc: 'Miara „Kwadrat”: znajdź najlepszą liczbę bułek.', podpowiedz: 'Kulka na dolnym wykresie ma leżeć na dnie.', wniosek: '53 to zwykła średnia z tygodnia. Tłoczna sobota podciąga ją w górę.', gotowe: ({ s }) => s.m === 'kwadrat' && s.p === NAJ.kwadrat },
+        { tresc: 'Miara „Kwadrat”: znajdź najlepszą liczbę bułek.', podpowiedz: 'Różowy punkt na dolnym wykresie ma leżeć w najniższym miejscu.', wniosek: '53 to zwykła średnia z tygodnia. Tłoczna sobota podciąga ją w górę.', gotowe: ({ s }) => s.m === 'kwadrat' && s.p === NAJ.kwadrat },
         { tresc: 'Miara „Odległość”: znajdź najlepszą liczbę bułek.', podpowiedz: 'Dno ma tu ostry czubek.', wniosek: 'Ustaw dni od najmniejszej sprzedaży do największej: 45 stoi dokładnie w środku. Sobota mogłaby mieć i 900, wynik byłby ten sam.', gotowe: ({ s }) => s.m === 'odl' && s.p === NAJ.odl },
         { tresc: 'Miara „Pieniądze”: znajdź najlepszą liczbę bułek.', podpowiedz: 'Brak kosztuje trzy razy więcej niż nadmiar, więc szukaj wyżej.', wniosek: 'Model celowo piecze za dużo, bo tak mu każe miara. Nie jest „mądrzejszy”, dostał inny cel.', gotowe: ({ s }) => s.m === 'zl' && s.p === NAJ.zl }],
     } },
