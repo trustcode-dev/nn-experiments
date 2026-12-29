@@ -13,10 +13,8 @@ Ksiazka.spis([
       ['Trzy tempa obok siebie', 'Za małe, dobre i za duże tempo na trzech kulkach jednocześnie.'],
       ['Dwa pokrętła naraz', 'Schodzenie po mapie błędu, gdy uczą się i a, i b.']] },
     { id: 'kolano', nazwa: 'Kolano', wymaga: ['prosta'], opis: 'Neuron, czyli prosta, której wolno się raz zgiąć.', planowane: [
-      ['Wyższa z dwóch linii', 'Skąd bierze się zgięcie: max wybiera, która linia jest na górze.'],
       ['Inne zagięcia', 'Próg, S i wygładzone kolano na jednym wykresie.']] },
     { id: 'suma', nazwa: 'Suma neuronów', wymaga: ['kolano'], opis: 'Kilka kolan razem daje kształt, którego jedno nie potrafi.', planowane: [
-      ['Litera V', 'Dwa kolana w przeciwne strony, czyli wartość bezwzględna.'],
       ['Fala z odcinków', 'Suwak liczby kolan i gładka krzywa, do której się zbliżają.']] },
     { id: 'lancuch', nazwa: 'Łańcuch', wymaga: ['krok', 'suma'], opis: 'Jak błąd z końca sieci dociera do wagi na jej początku.', planowane: [
       ['Dwa neurony, dwie drogi', 'Błąd rozdziela się na dwie ścieżki i każda waga dostaje swoją część.'],

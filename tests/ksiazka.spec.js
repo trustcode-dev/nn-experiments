@@ -8,8 +8,11 @@ const ROZWIAZANIA = {
   korki: async (p, i) => { await set(p, i, { a: 0, b: 23 }); await set(p, i, { a: 2.8, b: 9 }); },
   kulka: async (p, i) => { await set(p, i, { tempo: .1 }); await klik(p, i, 'Jeden krok', 4); await klik(p, i, 'Od nowa'); await set(p, i, { tempo: .25 }); await klik(p, i, 'Jeden krok', 9); },
   gratis: async (p, i) => { await klik(p, i, /Zagięcie/); await set(p, i, { a: 4, b: -12 }); await set(p, i, { a: -2, b: 10 }); },
+  'dwie-proste': async (p, i) => { await set(p, i, { a2: -2 }); await klik(p, i, 'Od nowa'); await klik(p, i, 'Weź większą'); await set(p, i, { b2: 0 }); await set(p, i, { a1: 0, b1: 0 }); },
+  doplata: async (p, i) => { await set(p, i, { a: 2, b: 10, w: 2, c: -8 }); await set(p, i, { a: 4, b: 2, w: -2, c: 8 }); },
   limit: async (p, i) => { await set(p, i, { b1: -2, v1: 5, b2: -6, v2: -5 }); },
   daszek: async (p, i) => { await set(p, i, { b1: -2, v1: 5, b2: -6, v2: -10 }); },
+  'dowolne-kolano': async (p, i) => { await set(p, i, { k: 5, v1: 1, v2: 1, c: 0 }); await klik(p, i, 'Cel: droższa taryfa'); await set(p, i, { k: 4, v1: -2, v2: 4, c: 18 }); },
   ogniwa: async (p, i) => { await klik(p, i, 'Jeden krok nauki', 12); await klik(p, i, 'Od nowa'); await set(p, i, { x: 1 }); },
 };
 const lista = p => p.evaluate(() => Ksiazka.lista.map(r => ({ id: r.id, nr: r.nr, nazwa: r.nazwa, gotowy: r.gotowy, wymaga: r.wymaga, plan: r.planowane.length, przyklady: r.gotowe.map(e => ({ id: e.id, nr: e.nr, nazwa: e.nazwa, zadania: e.zadania.length })) })));
