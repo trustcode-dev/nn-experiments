@@ -22,6 +22,8 @@ Stan: ✅ działa, 🔜 zaplanowane. Numer nie zmienia się nigdy, zmienia się 
 | K-14 | Każdy gotowy rozdział ma część „Matematyka tego rozdziału”: skąd biorą się wzory, na liczbach z przykładów, i zapis z podręczników | ✅ |
 | K-15 | Pojęcie nie pojawia się przed rozdziałem, który je wprowadza, chyba że obok jest do niego odnośnik. Pilnuje tego test | ✅ |
 | K-16 | Każde pojęcie jest w słowniku, po polsku i po angielsku | ✅ |
+| K-17 | Każdy gotowy rozdział ma krótkie „Skąd to się wzięło” | ✅ |
+| K-18 | Strona o teraźniejszości podaje datę stanu wiedzy i źródła, a prognozy oddziela od pomiarów. Do przejrzenia co pół roku | ✅ |
 
 ## Rozdziały
 
@@ -63,3 +65,5 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 | U-06 | Dodać słownik pojęć | #slowniczek, „Nowe pojęcia” w każdym rozdziale (K-16) | ✅ |
 | U-07 | Matematyka w skali całej sieci i LLM oraz szczegółowo w rozdziałach | #matematyka (M.1–M.4), K-14 | ✅ |
 | U-08 | Sprawdzić, czy treść jest spójna i przyrasta po kolei | K-15, poprawki w rozdziałach 1–4, 6, 8, 11 i zależnościach 8, 12, 13 | ✅ |
+| U-09 | Tło historyczne, ludzie, oś czasu | #historia (H.1, H.2), K-17 | ✅ |
+| U-10 | Perspektywy na przyszłość, główne problemy i wyzwania | #perspektywy (P.1–P.3), K-18 | ✅ |
