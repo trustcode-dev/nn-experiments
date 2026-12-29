@@ -10,12 +10,10 @@ Ksiazka.spis([
     { id: 'krok', nazwa: 'Nachylenie i krok', wymaga: ['blad'], opis: 'Skąd komputer wie, w którą stronę kręcić pokrętłem, i czym nauka różni się od sprawdzianu i pracy.', planowane: [
       ['Trzy tempa obok siebie', 'Za małe, dobre i za duże tempo na trzech kulkach jednocześnie.'],
       ['Dwa pokrętła naraz', 'Schodzenie po mapie błędu, gdy uczą się i a, i b.']] },
-    { id: 'kolano', nazwa: 'Kolano', wymaga: ['prosta'], opis: 'Neuron, czyli prosta, której wolno się raz zgiąć.', planowane: [
-      ['Inne zagięcia', 'Próg, S i wygładzone kolano na jednym wykresie.']] },
+    { id: 'kolano', nazwa: 'Kolano', wymaga: ['prosta'], opis: 'Neuron, czyli prosta, której wolno się raz zgiąć.', planowane: [] },
     { id: 'suma', nazwa: 'Suma neuronów', wymaga: ['kolano'], opis: 'Kilka kolan razem daje kształt, którego jedno nie potrafi.', planowane: [
       ['Fala z odcinków', 'Suwak liczby kolan i gładka krzywa, do której się zbliżają.']] },
     { id: 'lancuch', nazwa: 'Łańcuch', wymaga: ['krok', 'suma'], opis: 'Jak błąd z końca sieci dociera do wagi na jej początku.', planowane: [
-      ['Dwa neurony, dwie drogi', 'Błąd rozdziela się na dwie ścieżki i każda waga dostaje swoją część.'],
       ['Pechowy start', 'Ta sama sieć, inne losowe wagi: raz się uczy, raz utyka.']] }] },
   { nazwa: 'Część 2. Od kresek do kształtów', rozdzialy: [
     { id: 'dwie-cechy', nazwa: 'Dwie cechy', wymaga: ['prosta', 'kolano'], opis: 'Neuron z dwoma wejściami to zgięta kartka, a na mapie kreska.', planowane: [

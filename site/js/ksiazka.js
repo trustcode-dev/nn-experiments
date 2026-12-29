@@ -23,6 +23,7 @@ const Ksiazka = (() => {
   function matematyka(id, html, pojecia) { MAT[id] = { html, pojecia: (pojecia || []) }; }
   function slownik(s) { SLOWNIK = s; }
   function tlo(t) { Object.assign(TLO, t); }
+  let ETAPY = []; function etapy(l) { ETAPY = l; }
   // strona poza numeracją, ale z przykładami jak w rozdziale; numery od litery w nr: M.1, H.1, P.1
   function dodatek(id, t) { DODATKI.push({ id, dodatek: true, gotowy: true, nr: 'M', wymaga: [], planowane: [], pojecia: [], wzory: [], ...t }); }
   function przygotuj(r, tresc) {
@@ -52,16 +53,16 @@ const Ksiazka = (() => {
     return '<div class="maly"><a href="#spis"><span></span><span>Okładka i pełny spis</span></a>' + CZESCI.map(c => `<h3>${c.nazwa}</h3>` + c.rozdzialy.map(r => {
       const [a, b] = wynik(r), tu = cur === r;
       return `<a href="${adres(r)}" class="${r.gotowy ? '' : 'plan'}" ${tu ? 'aria-current="page"' : ''}><span>${r.nr}</span><span>${r.nazwa}</span><span class="ok">${b && a === b ? '✓' : ''}</span></a>` + (tu ? r.gotowe.map(e => `<a class="w" href="${adresP(e)}"><span>${e.nr} ${e.nazwa}</span><span class="ok">${komplet(e) ? '✓' : ''}</span></a>`).join('') : '');
-    }).join('')).join('') + '<h3>Dodatki</h3>' + dodatki().map(d => `<a href="${d[1]}"><span></span><span>${d[0]}</span></a>`).join('') + '</div>';
+    }).join('')).join('') + '<h3>Dodatki</h3>' + dodatki().map(d => `<a href="${d[1]}" ${location.hash === d[1] ? 'aria-current="page"' : ''}><span></span><span>${d[0]}</span></a>`).join('') + '</div>';
   }
-  const dodatki = () => [['Laboratorium', window.claude ? 'https://claude.ai/artifact/E9fHpyh5ZrhxBdPh1SCBb7' : 'playground.html', 'Mała sieć, w której zmieniasz wszystko naraz i zadajesz jej własne dane. Najlepiej po rozdziale 6.'], ['Matematyka całości', '#matematyka', 'Jak działa cała sieć i model językowy, w czterech wzorach i na liczbach.'], ['Krajobraz błędu', '#krajobraz', 'Skąd kształt krzywej błędu, po co styczna i co zmieniają warstwy. Na prawdziwych pingwinach.'], ['Historia i ludzie', '#historia', 'Oś czasu od 1805 roku, perceptron do uruchomienia i nazwiska stojące za pomysłami.'], ['Problemy i perspektywy', '#perspektywy', 'Zmyślanie, uprzedzenia, koszty, prawo i to, czego jeszcze nikt nie wie.'], ['Słownik pojęć', '#slowniczek', 'Wszystkie pojęcia po polsku i angielsku, z wyszukiwaniem.'], ['Wzory i znaki', '#wzory', 'Jak czytać znaki we wzorach i zbiór wszystkich wzorów.']];
+  const dodatki = () => [['Etapy uczenia się', '#etapy', 'Co już umiesz, gdzie jesteś i co przed Tobą. Dziewięć etapów z orientacyjnym czasem.'], ['Laboratorium', window.claude ? 'https://claude.ai/artifact/E9fHpyh5ZrhxBdPh1SCBb7' : 'playground.html', 'Mała sieć, w której zmieniasz wszystko naraz i zadajesz jej własne dane. Najlepiej po rozdziale 6.'], ['Matematyka całości', '#matematyka', 'Jak działa cała sieć i model językowy, w czterech wzorach i na liczbach.'], ['Krajobraz błędu', '#krajobraz', 'Skąd kształt krzywej błędu, po co styczna i co zmieniają warstwy. Na prawdziwych pingwinach.'], ['Miski błędu', '#miski', 'Dlaczego misek jest jedna, dwie albo las i skąd ich głębokość, szerokość i odległość. Jedenaście terenów, 30 kulek, plastry i przejście dołem.'], ['Figury z prostych', '#figury', 'Trójkąt, koło, ramka i pytanie, czy punkt jest w środku. Ze zgięciem i bez niego.'], ['Propagacja wsteczna na macierzach', '#wstecz', 'Pochodna złożenia i cała sieć z warstwami, etap po etapie: co przez co i co z tego wynika.'], ['Porównanie aktywacji', '#aktywacje', 'Próg, sigmoida, tangens h i ReLU: co zastąpiło co i dlaczego. Z wyścigiem na żywo.'], ['Historia i ludzie', '#historia', 'Oś czasu od 1805 roku, perceptron do uruchomienia i nazwiska stojące za pomysłami.'], ['Problemy i perspektywy', '#perspektywy', 'Zmyślanie, uprzedzenia, koszty, prawo i to, czego jeszcze nikt nie wie.'], ['Literatura i źródła', '#literatura', 'Książki, filmy i narzędzia do każdego etapu, ważne prace i wszystkie źródła.'], ['Słownik pojęć', '#slowniczek', 'Wszystkie pojęcia po polsku i angielsku, z wyszukiwaniem.'], ['Wzory i znaki', '#wzory', 'Jak czytać znaki we wzorach i zbiór wszystkich wzorów.']];
   function wierszSpisu(r) {
     const [a, b] = wynik(r);
     return `<div class="wiersz ${r.gotowy ? '' : 'plan'}" data-szukaj="${[r.nazwa, r.opis, ...r.gotowe.map(e => e.nazwa), ...r.planowane.map(e => e.nazwa + ' ' + e.opis), ...(r.pojecia || []).map(q => q[0] + ' ' + q[2])].join(' ').replace(/<[^>]*>/g, '').replace(/"/g, '').toLowerCase()}"><b>${r.nr}</b><div><h4><a href="${adres(r)}">${r.nazwa}</a></h4><p>${r.opis}</p><ul class="przyklady">${r.gotowe.map(e => `<li><span>${e.nr}</span><a href="${adresP(e)}">${e.nazwa}</a><span class="${komplet(e) ? 'ok' : ''}">${komplet(e) ? '✓ zrobione' : `zadania ${licz(e)}/${e.zadania.length}`}</span></li>`).join('')}${r.planowane.map(e => `<li><span>${e.nr}</span><span>${e.nazwa}</span><span>w planie</span></li>`).join('')}</ul></div></div>`;
   }
   function okladka() {
     const w = ostatni && znajdz(ostatni), g = LISTA.filter(r => r.gotowy), suma = g.reduce((s, r) => { const q = wynik(r); return [s[0] + q[0], s[1] + q[1]]; }, [0, 0]);
-    $('strona').innerHTML = `<section class="okladka"><h1>Sieci przez eksperymenty</h1><p class="o">Książka, w której każdy wzór można przestawić. Od ceny za taksówkę do małego modelu językowego, krok po kroku i bez luk.</p><div class="start"><a class="glowny" href="${adres(w || g[0])}">${w ? `Czytaj dalej: ${w.nr}. ${w.nazwa}` : 'Zacznij od rozdziału 1'}</a><span>${suma[0] ? `Zrobione zadania: ${suma[0]} z ${suma[1]}` : `${g.length} z ${LISTA.length} rozdziałów gotowych`}</span></div><label>Przesuń kolano neuronu<input type="range" id="okl" min="12" max="62" value="34"></label><svg id="okl-svg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg></section>
+    $('strona').innerHTML = `<section class="okladka"><h1>Sieci przez eksperymenty</h1><p class="o">Książka, w której każdy wzór można przestawić. Od ceny za taksówkę do małego modelu językowego, krok po kroku i bez luk.</p><div class="start"><a class="glowny" href="${adres(w || g[0])}">${w ? `Czytaj dalej: ${w.nr}. ${w.nazwa}` : 'Zacznij od rozdziału 1'}</a><span>${suma[0] ? `Zrobione zadania: ${suma[0]} z ${suma[1]}` : `${g.length} z ${LISTA.length} rozdziałów gotowych`}</span><a class="ui" href="#etapy">${ETAPY[tuJestem()] ? `Jesteś na etapie ${tuJestem() + 1} z ${ETAPY.length}: ${ETAPY[tuJestem()].nazwa}` : 'Wszystkie etapy za Tobą'}</a></div><label>Przesuń kolano neuronu<input type="range" id="okl" min="12" max="62" value="34"></label><svg id="okl-svg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg></section>
 <section class="spis"><h2>Spis treści</h2><input id="szukaj" type="search" placeholder="Szukaj: rozdział, przykład, pojęcie" aria-label="Szukaj w spisie treści">${CZESCI.map(c => `<div class="czesc"><h3>${c.nazwa}</h3>${c.rozdzialy.map(wierszSpisu).join('')}</div>`).join('')}<p id="brak" hidden>Nic takiego tu jeszcze nie ma. <a id="brak-a" href="${REPO}/issues/new">Zaproponuj temat</a></p><div class="czesc"><h3>Dodatki</h3><div class="dodatki">${dodatki().map(d => `<a href="${d[1]}"><b>${d[0]}</b><span>${d[2]}</span></a>`).join('')}</div></div></section>`;
     const rys = () => { const k = +$('okl').value * 10, z = Math.min(k + 330, 1000), y = 260 - (z - k) * .62; $('okl-svg').innerHTML = `<path d="M-20 260H${k}L${z} ${y}H1020" fill="none" stroke="var(--hot)" stroke-width="16" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`; };
     $('okl').oninput = rys; rys();
@@ -99,7 +100,7 @@ const Ksiazka = (() => {
       get biegnie() { return !!zegar; },
       nowo() { if (zegar) clearInterval(zegar); zegar = null; Object.assign(s, kopia(e.stan)); c.odswiez(); },
       odswiez() {
-        e.suwaki.forEach(q => { $(`s-${e.id}-${q[0]}`).value = s[q[0]]; $(`o-${e.id}-${q[0]}`).textContent = N.f(s[q[0]], q[4] < .01 ? 3 : 2); if (q[5]) $(`w-${e.id}-${q[0]}`).hidden = !q[5](s); });
+        e.suwaki.forEach(q => { $(`s-${e.id}-${q[0]}`).value = s[q[0]]; $(`o-${e.id}-${q[0]}`).textContent = N.f(s[q[0]], q[4] < .001 ? 4 : q[4] < .01 ? 3 : 2); if (q[5]) $(`w-${e.id}-${q[0]}`).hidden = !q[5](s); });
         (e.przyciski || []).forEach((b, i) => { const el = box.querySelector(`[data-b="${i}"]`); el.textContent = typeof b.napis === 'function' ? b.napis(c) : b.napis; if (b.widac) el.hidden = !b.widac(s); if (b.wcisniety) el.setAttribute('aria-pressed', !!b.wcisniety(c)); });
         e.rysuj(c); $('r-' + e.id).innerHTML = e.rachunek(c);
         let nowe = false; e.zadania.forEach((z, i) => { const k = e.id + '/' + i; if (!zrobione[k] && z.gotowe(c)) { zrobione[k] = 1; nowe = true; } });
@@ -133,6 +134,24 @@ const Ksiazka = (() => {
   }
   const skad = r => `<a href="${adres(r)}">Rozdział ${r.nr}. ${r.nazwa}</a>`;
 
+  // --- etapy uczenia się czytelnika ---
+  // Etap zamykają odhaczone umiejętności. Zadania są podpowiedzią, bo wiele rzeczy można poznać poza książką.
+  const kEt = (e, u) => `umiem/${e.id}/${u[0]}`, umie = e => e.umiem.filter(u => zrobione[kEt(e, u)]).length, zamkniety = e => umie(e) === e.umiem.length;
+  const tuJestem = () => { const i = ETAPY.findIndex(e => !zamkniety(e)); return i < 0 ? ETAPY.length : i; };
+  function strEtapy() {
+    $('strona').innerHTML = '<article class="rozdzial"><div class="tekst czolo"><h1>Etapy uczenia się</h1><p class="lead">Mapa Twojej drogi, a nie drogi sieci. Pokazuje, co już umiesz, gdzie jesteś i co Cię jeszcze czeka.</p><p class="potrzeba">Etap zamykasz sam, odhaczając „umiem”. Odhacz także to, co znasz z rozmów, książek albo pracy. Zadania z książki liczą się same i pomagają sprawdzić, czy to prawda. Wszystko zapisuje się tylko w tej przeglądarce.</p></div><div class="tekst"><div id="etapy-stan"></div><h2>Jak poznać, że naprawdę umiem</h2><ul><li><b>Opowiedz</b> to komuś na głos, bez patrzenia w książkę.</li><li><b>Policz</b> na kartce mały przykład.</li><li><b>Przewidź</b>, co zrobi suwak, zanim go ruszysz.</li><li><b>Zbuduj</b> to w kodzie.</li></ul><p>Jeśli zatniesz się na pierwszym, wróć do rozdziału. Jeśli dopiero na ostatnim, idź dalej, a kod dopisz po drodze.</p><p>Co czytać przy którym etapie, podpowiada <a href="#literatura">Literatura i źródła</a>.</p></div></article>';
+    rysujEtapy();
+    $('etapy-stan').onchange = ev => { const x = ev.target; if (x.checked) zrobione[x.dataset.k] = 1; else delete zrobione[x.dataset.k]; zapisz(); rysujEtapy(); $(x.id)?.focus(); };
+  }
+  function rysujEtapy() {
+    const tu = tuJestem(), suma = (l, i) => l.reduce((a, e) => a + e.czas[i], 0), zostalo = ETAPY.filter(e => !zamkniety(e)), gotowych = ETAPY.length - zostalo.length;
+    const mat = e => [...e.rozdzialy.map(znajdz), ...(e.strony || []).map(i => DODATKI.find(d => d.id === i))];
+    $('etapy-stan').innerHTML = `<div class="gdzie"><p class="d">${ETAPY[tu] ? `Jesteś na etapie ${tu + 1}: ${ETAPY[tu].nazwa}` : 'Cała droga za Tobą'}</p><div class="tor" aria-hidden="true">${ETAPY.map((e, i) => `<i class="${zamkniety(e) ? 'ok' : i === tu ? 'tu' : ''}"></i>`).join('')}</div><p>Zamknięte: <b>${gotowych}</b> z ${ETAPY.length}.${zostalo.length ? ` Zostało orientacyjnie ${suma(zostalo, 0)}–${suma(zostalo, 1)} godzinnych wieczorów. To szacunek, a nie pomiar.` : ''}</p></div><ol class="etapy">${ETAPY.map((e, i) => {
+      const z = mat(e).map(wynik).reduce((a, q) => [a[0] + q[0], a[1] + q[1]], [0, 0]), st = zamkniety(e) ? 'ok' : i === tu ? 'tu' : '';
+      return `<li class="${st}" ${i === tu ? 'aria-current="step"' : ''}><b class="nr">${st === 'ok' ? '✓' : i + 1}</b><div><p class="ui">${st === 'ok' ? 'Zrobione' : i === tu ? 'Tu jesteś' : 'Przed Tobą'} · ${e.czas[0]}–${e.czas[1]} wieczorów</p><h3>${e.nazwa}</h3><p>${e.pytanie}</p>${e.opis ? `<p>${e.opis}</p>` : ''}${mat(e).length ? `<ul class="mt">${mat(e).map(r => { const q = wynik(r); return `<li><a href="${adres(r)}">${r.dodatek ? r.nazwa : `${r.nr}. ${r.nazwa}`}</a><span>${r.gotowy ? `zadania ${q[0]}/${q[1]}` : 'w planie'}</span></li>`; }).join('')}</ul>` : ''}<fieldset><legend>Umiem${z[1] ? `, a zadań zrobiłem ${z[0]} z ${z[1]}` : ''}</legend>${e.umiem.map(u => `<label><input type="checkbox" id="u-${e.id}-${u[0]}" data-k="${kEt(e, u)}" ${zrobione[kEt(e, u)] ? 'checked' : ''}><span>${u[1]}</span></label>`).join('')}</fieldset>${e.kamien ? `<p class="kamien">${e.kamien}</p>` : ''}</div></li>`;
+    }).join('')}</ol>`;
+  }
+
   // --- nawigacja ---
   function boki() { $('bok').innerHTML = $('panel-spis').innerHTML = malySpis(); }
   function pokaz() {
@@ -146,10 +165,11 @@ const Ksiazka = (() => {
     if (!tenSam) {
       stopy.forEach(s => s()); stopy = []; if (obserwator) obserwator.disconnect();
       obserwator = new ResizeObserver(w => w.forEach(x => x.target._rysuj && x.target._rysuj()));
-      cur = r; document.body.classList.toggle('czytanie', !!r || h === 'slowniczek' || h === 'wzory');
+      cur = r; document.body.classList.toggle('czytanie', !!r || ['slowniczek', 'wzory', 'etapy'].includes(h));
       if (r) stronaRozdzialu(r);
       else if (h === 'slowniczek') strSlownik();
       else if (h === 'wzory') strWzory();
+      else if (h === 'etapy') strEtapy();
       else okladka();
     }
     $('gdzie').textContent = r ? (r.dodatek ? r.nazwa : `${r.nr}. ${r.nazwa}`) : 'Sieci przez eksperymenty'; boki();
@@ -164,5 +184,5 @@ const Ksiazka = (() => {
     const hot = window.claude?.hot, ruszaj = d => { if (d && d.stany) for (const k in d.stany) if (STANY[k]) Object.assign(STANY[k], d.stany[k]); pokaz(); };
     hot?.snapshot?.(() => ({ stany: STANY })); if (hot?.ready) hot.ready(ruszaj); else ruszaj(hot?.data);
   }
-  return { spis, rozdzial, matematyka, slownik, tlo, dodatek, start, lista: LISTA, dodatki: DODATKI };
+  return { spis, rozdzial, matematyka, slownik, tlo, dodatek, etapy, start, lista: LISTA, dodatki: DODATKI };
 })();

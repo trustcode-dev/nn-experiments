@@ -57,7 +57,7 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 
 | Nr | Uwaga | Gdzie | Stan |
 |---|---|---|---|
-| U-01 | Czy kolano robi jeden neuron max(0; x), czy dwie proste a₁x + b₁ i a₂x + b₂? Rozwinąć w interaktywny samouczek | przykłady 4.2, 4.3 i 5.3 | ✅ |
+| U-01 | Czy kolano robi jeden neuron max(0; x), czy dwie proste a₁x + b₁ i a₂x + b₂? Rozwinąć w interaktywny samouczek | przykłady 4.3, 4.4 i 5.3 | ✅ |
 | U-02 | Więcej realnych przykładów z różnymi cechami, grafiki, grupowania i klasyfikowania, więcej rysunków neuronu i sieci | rozdziały 7, 8, 9, 11 i 12, schematy w 4.1 i 5.x | ✅ |
 | U-03 | Rozwinąć rozdział „Błąd” | przykłady 2.2, 2.3 i 2.4 | ✅ |
 | U-04 | Czy etap uczenia jest wyraźnie oddzielony od dalszych etapów? | przykład 3.2, napis „Etap” przy każdym przykładzie (K-13) | ✅ |
@@ -69,3 +69,11 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 | U-10 | Perspektywy na przyszłość, główne problemy i wyzwania | #perspektywy (P.1–P.3), K-18 | ✅ |
 | U-11 | Z czego wynika kształt krzywej błędu? Czy zawsze kwadrat i parabola, po co styczna, skąd wiadomo, że dolina jest blisko, wpływ wejść i warstw, na prawdziwych danych | #krajobraz (K.1–K.6), odnośniki w rozdziałach 2, 3, 6 i 9 | ✅ |
 | U-12 | Czy to powierzchnie 3D, dywany? Podział na liczbę wag i sposób rysowania | #krajobraz, K.7 i K.8 | ✅ |
+| U-13 | Jedna miska, dwie, głęboka i płytka, płaskowyż, wiele misek: od czego zależy ich liczba, odległość, głębokość i średnica, dla jednej i dla dwóch wag, na wielu przykładach | #miski (D.1–D.9), odnośniki w rozdziale 2 i w #krajobraz | ✅ |
+| U-14 | Czym jest jedna miska, jak zobaczyć teren przy wielu wagach, co dają skróty między warstwami i co znaczy, że miski są połączone dołem | #miski (D.10, D.11) | ✅ |
+| U-15 | Literatura i źródła | #literatura | ✅ |
+| U-16 | Etapy przyswajania materiału: co już umiem, gdzie jestem i co mnie czeka | #etapy, wiersz na okładce | ✅ |
+| U-17 | Złożenie pochodnych i propagacja wsteczna w sieci z wieloma neuronami i warstwami, obok macierze: co przez co, jaki wynik i co z niego wynika | #wstecz (W.1–W.3), odnośnik w rozdziale 6 | ✅ |
+| U-18 | Zestawić ReLU, sigmoidę i tangens h: co zastąpiło co i dlaczego | #aktywacje (A.1–A.3), odnośnik w rozdziale 4 | ✅ |
+| U-19 | Zamknięte figury z prostych, liczenie „w środku czy na zewnątrz”, porównanie z samymi prostymi bez zgięć | #figury (F.1–F.4), odnośniki w rozdziałach 4 i 9 | ✅ |
+| U-20 | Jak może być ułożone kolano: liczenie progu, strona, stromość, w górę i w dół; neuron jak na tablicy | przykład 4.2 | ✅ |

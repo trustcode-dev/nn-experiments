@@ -42,6 +42,7 @@ Ksiazka.rozdzial('lancuch', {
 <p class="wzor">−8 · 3 · 1 · 4 = −96</p>
 <p>Dla przesunięcia b ostatnie ogniwo wynosi 1 zamiast 4, więc nachylenie to −24. Początek łańcucha jest wspólny i liczymy go tylko raz. Na tym polega cała oszczędność: <b>jeden przebieg wstecz daje nachylenia dla wszystkich wag</b>, czy są trzy, czy miliard.</p>
 <p>Mnożenie wag i kolano zmieniają też kształt doliny. Zobaczysz to w przykładzie <a href="#przyklad-dwie-warstwy">Dwie warstwy i kolano</a>.</p>
+<p>Tu był jeden neuron. Ten sam rachunek dla kilku warstw, przejdziesz w <a href="#wstecz">Propagacji wstecznej na macierzach</a>. Macierz to tabela wag, więcej o niej jest w <a href="#rozdzial-warstwy">Warstwach</a>.</p>
 <h2>To samo w Javie</h2>
 <pre>// w przód
 double z = w * x + b;
