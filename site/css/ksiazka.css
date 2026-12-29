@@ -86,3 +86,4 @@ dt span[lang]{font:15px var(--ui);color:var(--soft)}.nowe dt{font-size:18px;marg
 .litera{font:700 34px/1 var(--tyt);color:var(--hot);margin-top:36px}.haslo[hidden],.litera[hidden]{display:none}.haslo{scroll-margin-top:80px}
 .znaki td:first-child{font:600 19px var(--tyt);white-space:nowrap;padding-right:16px}.znaki i{font-style:normal;color:var(--soft)}.znaki td:last-child,.znaki th:last-child{text-align:right;padding-right:0}
 .haslo .ui{font-size:15px;color:var(--soft)}
+.zrodla{font:15px/1.5 var(--ui)}

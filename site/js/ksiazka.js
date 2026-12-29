@@ -4,7 +4,7 @@ const Ksiazka = (() => {
   const $ = i => document.getElementById(i), REPO = 'https://github.com/trustcode-dev/nn-experiments';
   let CZESCI = [], cur = null, stopy = [], obserwator = null;
   const TRESC = {}, STANY = {}, LISTA = [];            // LISTA: rozdziały po kolei
-  const MAT = {}, DODATKI = []; let SLOWNIK = { ang: {}, dalej: [], znaki: [] };
+  const MAT = {}, TLO = {}, DODATKI = []; let SLOWNIK = { ang: {}, dalej: [], znaki: [] };
   const kopia = o => JSON.parse(JSON.stringify(o));
 
   // --- postęp w przeglądarce czytelnika ---
@@ -22,7 +22,8 @@ const Ksiazka = (() => {
   function rozdzial(id, tresc) { TRESC[id] = tresc; }
   function matematyka(id, html, pojecia) { MAT[id] = { html, pojecia: (pojecia || []) }; }
   function slownik(s) { SLOWNIK = s; }
-  // strona poza numeracją, ale z przykładami jak w rozdziale; numery M.1, M.2…
+  function tlo(t) { Object.assign(TLO, t); }
+  // strona poza numeracją, ale z przykładami jak w rozdziale; numery od litery w nr: M.1, H.1, P.1
   function dodatek(id, t) { DODATKI.push({ id, dodatek: true, gotowy: true, nr: 'M', wymaga: [], planowane: [], pojecia: [], wzory: [], ...t }); }
   function przygotuj(r, tresc) {
     r.gotowe = (tresc || []).filter(x => x.przyklad).map(x => x.przyklad);
@@ -53,7 +54,7 @@ const Ksiazka = (() => {
       return `<a href="${adres(r)}" class="${r.gotowy ? '' : 'plan'}" ${tu ? 'aria-current="page"' : ''}><span>${r.nr}</span><span>${r.nazwa}</span><span class="ok">${b && a === b ? '✓' : ''}</span></a>` + (tu ? r.gotowe.map(e => `<a class="w" href="${adresP(e)}"><span>${e.nr} ${e.nazwa}</span><span class="ok">${komplet(e) ? '✓' : ''}</span></a>`).join('') : '');
     }).join('')).join('') + '<h3>Dodatki</h3>' + dodatki().map(d => `<a href="${d[1]}"><span></span><span>${d[0]}</span></a>`).join('') + '</div>';
   }
-  const dodatki = () => [['Laboratorium', window.claude ? 'https://claude.ai/artifact/E9fHpyh5ZrhxBdPh1SCBb7' : 'playground.html', 'Mała sieć, w której zmieniasz wszystko naraz i zadajesz jej własne dane. Najlepiej po rozdziale 6.'], ['Matematyka całości', '#matematyka', 'Jak działa cała sieć i model językowy, w czterech wzorach i na liczbach.'], ['Słownik pojęć', '#slowniczek', 'Wszystkie pojęcia po polsku i angielsku, z wyszukiwaniem.'], ['Wzory i znaki', '#wzory', 'Jak czytać znaki we wzorach i zbiór wszystkich wzorów.']];
+  const dodatki = () => [['Laboratorium', window.claude ? 'https://claude.ai/artifact/E9fHpyh5ZrhxBdPh1SCBb7' : 'playground.html', 'Mała sieć, w której zmieniasz wszystko naraz i zadajesz jej własne dane. Najlepiej po rozdziale 6.'], ['Matematyka całości', '#matematyka', 'Jak działa cała sieć i model językowy, w czterech wzorach i na liczbach.'], ['Historia i ludzie', '#historia', 'Oś czasu od 1805 roku, perceptron do uruchomienia i nazwiska stojące za pomysłami.'], ['Problemy i perspektywy', '#perspektywy', 'Zmyślanie, uprzedzenia, koszty, prawo i to, czego jeszcze nikt nie wie.'], ['Słownik pojęć', '#slowniczek', 'Wszystkie pojęcia po polsku i angielsku, z wyszukiwaniem.'], ['Wzory i znaki', '#wzory', 'Jak czytać znaki we wzorach i zbiór wszystkich wzorów.']];
   function wierszSpisu(r) {
     const [a, b] = wynik(r);
     return `<div class="wiersz ${r.gotowy ? '' : 'plan'}" data-szukaj="${[r.nazwa, r.opis, ...r.gotowe.map(e => e.nazwa), ...r.planowane.map(e => e.nazwa + ' ' + e.opis), ...(r.pojecia || []).map(q => q[0] + ' ' + q[2])].join(' ').replace(/<[^>]*>/g, '').replace(/"/g, '').toLowerCase()}"><b>${r.nr}</b><div><h4><a href="${adres(r)}">${r.nazwa}</a></h4><p>${r.opis}</p><ul class="przyklady">${r.gotowe.map(e => `<li><span>${e.nr}</span><a href="${adresP(e)}">${e.nazwa}</a><span class="${komplet(e) ? 'ok' : ''}">${komplet(e) ? '✓ zrobione' : `zadania ${licz(e)}/${e.zadania.length}`}</span></li>`).join('')}${r.planowane.map(e => `<li><span>${e.nr}</span><span>${e.nazwa}</span><span>w planie</span></li>`).join('')}</ul></div></div>`;
@@ -72,21 +73,21 @@ const Ksiazka = (() => {
   }
 
   // co się w przykładzie dzieje z wagami; objaśnienie w 3.2
-  const ETAP = { reka: 'nauka, wagi ustawiasz Ty', uczy: 'nauka, wagi ustawia komputer', praca: 'praca, wagi są gotowe', miara: 'nauka, mierzymy pomyłkę', wszystkie: 'nauka, sprawdzian i praca po kolei', quiz: 'sprawdzasz siebie', rozmiar: 'przed nauką, wybieramy wielkość sieci' };
+  const ETAP = { reka: 'nauka, wagi ustawiasz Ty', uczy: 'nauka, wagi ustawia komputer', praca: 'praca, wagi są gotowe', miara: 'nauka, mierzymy pomyłkę', wszystkie: 'nauka, sprawdzian i praca po kolei', quiz: 'sprawdzasz siebie', opowiesc: 'bez wag, sama opowieść', rozmiar: 'przed nauką, wybieramy wielkość sieci' };
 
   // --- rozdział ---
   function stronaRozdzialu(r) {
     const i = LISTA.indexOf(r), wst = i > 0 ? LISTA[i - 1] : null, nast = r.dodatek ? null : LISTA[i + 1], mat = MAT[r.id];
     const potrzeba = r.dodatek ? 'Dodatek. Odnośniki prowadzą do rozdziałów, w których dana rzecz jest wyjaśniona od podstaw.' : r.wymaga.length ? 'Opiera się na: ' + r.wymaga.map(znajdz).map(q => `<a href="${adres(q)}">${q.nr}. ${q.nazwa}</a>`).join(', ') + '.' : 'Wystarczy mnożenie i dodawanie.';
     const plan = r.planowane.length ? `<div class="tekst"><h2>${r.gotowy ? 'Następne przykłady w tym rozdziale' : 'Co tu powstanie'}</h2><ul class="kolejne">${r.planowane.map(e => `<li><b>${e.nr} ${e.nazwa}</b><span>${e.opis}</span></li>`).join('')}</ul><p class="ui" style="font-size:15px"><a href="${uwaga(`Rozdział ${r.nr}: brakuje przykładu`)}">Zaproponuj inny przykład</a></p></div>` : '';
-    $('strona').innerHTML = `<article class="rozdzial"><div class="tekst czolo">${r.dodatek ? '' : `<span class="nr">${r.nr}</span>`}<h1>${r.nazwa}</h1><p class="lead">${r.wstep || r.opis}</p><p class="potrzeba">${potrzeba}${r.gotowy ? '' : ' Rozdział jest w planie, treść jeszcze nie powstała.'}${mat ? ` Na końcu: <a href="#matematyka-${r.id}">matematyka tego rozdziału</a>.` : ''}</p></div>${(r.tresc || []).map(x => x.przyklad ? ramkaPrzykladu(x.przyklad) : `<div class="tekst">${x}</div>`).join('')}${mat ? `<div class="tekst mat" id="mat"><h2>Matematyka tego rozdziału</h2><p class="potrzeba">Dla chętnych. Następne rozdziały zrozumiesz także bez tej części.</p>${mat.html}</div>` : ''}${r.gotowy && !r.dodatek ? `<div class="tekst"><h2>Nowe pojęcia</h2><dl class="nowe">${r.pojecia.map(q => `<dt><a href="#pojecie-${slug(q[0])}">${q[0]}</a>${q[2] ? ` <span lang="en">${q[2]}</span>` : ''}</dt><dd>${q[1]}</dd>`).join('')}</dl></div>` : ''}${r.zabierasz ? `<div class="tekst"><div class="koniec"><h2>Co zabierasz dalej</h2>${r.zabierasz}</div></div>` : ''}${plan}<div class="tekst"><div class="obok">${wst ? `<a href="${adres(wst)}"><small>Poprzedni</small>${wst.nr}. ${wst.nazwa}</a>` : '<a href="#spis"><small>Wróć</small>Spis treści</a>'}${nast ? `<a href="${adres(nast)}"><small>Następny</small>${nast.nr}. ${nast.nazwa}</a>` : '<a href="#spis"><small>Koniec</small>Spis treści</a>'}</div></div></article>`;
+    $('strona').innerHTML = `<article class="rozdzial"><div class="tekst czolo">${r.dodatek ? '' : `<span class="nr">${r.nr}</span>`}<h1>${r.nazwa}</h1><p class="lead">${r.wstep || r.opis}</p><p class="potrzeba">${potrzeba}${r.gotowy ? '' : ' Rozdział jest w planie, treść jeszcze nie powstała.'}${mat ? ` Na końcu: <a href="#matematyka-${r.id}">matematyka tego rozdziału</a>.` : ''}</p></div>${(r.tresc || []).map(x => x.przyklad ? ramkaPrzykladu(x.przyklad) : `<div class="tekst">${x}</div>`).join('')}${mat ? `<div class="tekst mat" id="mat"><h2>Matematyka tego rozdziału</h2><p class="potrzeba">Dla chętnych. Następne rozdziały zrozumiesz także bez tej części.</p>${mat.html}</div>` : ''}${TLO[r.id] && r.gotowy ? `<div class="tekst tlo"><h2>Skąd to się wzięło</h2><p>${TLO[r.id]} <a href="#historia">Historia i ludzie</a></p></div>` : ''}${r.gotowy && !r.dodatek ? `<div class="tekst"><h2>Nowe pojęcia</h2><dl class="nowe">${r.pojecia.map(q => `<dt><a href="#pojecie-${slug(q[0])}">${q[0]}</a>${q[2] ? ` <span lang="en">${q[2]}</span>` : ''}</dt><dd>${q[1]}</dd>`).join('')}</dl></div>` : ''}${r.zabierasz ? `<div class="tekst"><div class="koniec"><h2>Co zabierasz dalej</h2>${r.zabierasz}</div></div>` : ''}${plan}<div class="tekst"><div class="obok">${wst ? `<a href="${adres(wst)}"><small>Poprzedni</small>${wst.nr}. ${wst.nazwa}</a>` : '<a href="#spis"><small>Wróć</small>Spis treści</a>'}${nast ? `<a href="${adres(nast)}"><small>Następny</small>${nast.nr}. ${nast.nazwa}</a>` : '<a href="#spis"><small>Koniec</small>Spis treści</a>'}</div></div></article>`;
     r.gotowe.forEach(ozyw);
     if (r.gotowy && !r.dodatek) { ostatni = r.id; zapisz(); }
   }
   function ramkaPrzykladu(e) {
     return `<section class="ex" id="ex-${e.id}" aria-labelledby="ex-${e.id}-t"><div><div class="g"><h2 id="ex-${e.id}-t"><span>${e.nr}</span> ${e.nazwa}</h2><a href="${uwaga(`Przykład ${e.nr} ${e.nazwa}: `)}">Zgłoś uwagę</a></div><p class="etap"><a href="#przyklad-trzy-etapy">Etap</a>: ${ETAP[e.etap]}</p><p class="pyt">${e.pytanie}</p><details><summary>Pokaż odpowiedź</summary><p>${e.odpowiedz}</p></details>
 <div class="siatka"><div class="karta rys"><svg id="g-${e.id}" role="img" aria-label="${e.rysunek}"></svg>${e.suwaki.map(q => `<div class="sl" id="w-${e.id}-${q[0]}"><label for="s-${e.id}-${q[0]}">${q[1]}</label><b id="o-${e.id}-${q[0]}"></b><input type="range" id="s-${e.id}-${q[0]}" min="${q[2]}" max="${q[3]}" step="${q[4]}"></div>`).join('')}<div class="rzad">${(e.przyciski || []).map((b, i) => `<button data-b="${i}"></button>`).join('')}<button data-b="nowo">Od nowa</button></div></div>
-<div class="karta rach po"><h3>Rachunek na Twoich liczbach</h3><div id="r-${e.id}"></div></div><div class="karta zadania po"><h3>Zadania</h3><div id="z-${e.id}" aria-live="polite"></div></div>${(e.obrazy || []).map(o => `<div class="karta obraz ${o[3] || ''}"><h3>${o[1]}</h3><svg id="g-${e.id}-${o[0]}" role="img" aria-label="${o[2]}"></svg></div>`).join('')}</div></div></section>`;
+<div class="karta rach po"><h3>${e.naglowek || 'Rachunek na Twoich liczbach'}</h3><div id="r-${e.id}"></div></div><div class="karta zadania po"><h3>Zadania</h3><div id="z-${e.id}" aria-live="polite"></div></div>${(e.obrazy || []).map(o => `<div class="karta obraz ${o[3] || ''}"><h3>${o[1]}</h3><svg id="g-${e.id}-${o[0]}" role="img" aria-label="${o[2]}"></svg></div>`).join('')}</div></div></section>`;
   }
   function ozyw(e) {
     const s = STANY[e.id], box = $('ex-' + e.id), svg = $('g-' + e.id); let zegar = null;
@@ -163,5 +164,5 @@ const Ksiazka = (() => {
     const hot = window.claude?.hot, ruszaj = d => { if (d && d.stany) for (const k in d.stany) if (STANY[k]) Object.assign(STANY[k], d.stany[k]); pokaz(); };
     hot?.snapshot?.(() => ({ stany: STANY })); if (hot?.ready) hot.ready(ruszaj); else ruszaj(hot?.data);
   }
-  return { spis, rozdzial, matematyka, slownik, dodatek, start, lista: LISTA, dodatki: DODATKI };
+  return { spis, rozdzial, matematyka, slownik, tlo, dodatek, start, lista: LISTA, dodatki: DODATKI };
 })();
