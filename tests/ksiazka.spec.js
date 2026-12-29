@@ -49,6 +49,8 @@ const ROZWIAZANIA = {
   'we-mgle': async (p, i) => { await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(1, { timeout: 40000 }); await klik(p, i, 'Od nowa'); await set(p, i, { tempo: .25 }); await klik(p, i, 'Jeden krok', 2); await klik(p, i, 'Od nowa'); await set(p, i, { tempo: .6 }); await klik(p, i, 'Jeden krok', 3); },
   misa: async (p, i) => { await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(1, { timeout: 40000 }); await klik(p, i, 'w calach'); await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(2, { timeout: 40000 }); },
   'dwie-warstwy': async (p, i) => { await set(p, i, { w: -.7, v: -.7 }); await klik(p, i, 'Z kolanem'); await set(p, i, { w: 1, v: 1 }); await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(3, { timeout: 40000 }); },
+  'ile-wag': async (p, i) => { for (const t of ['2 wagi', '109 wag', 'miliardy', '3 wagi']) await klik(p, i, t); await set(p, i, { w1: .85, w2: .05, w3: 0 }); },
+  'dwa-dywany': async (p, i) => { await set(p, i, { u: 0, v: 0 }); await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(2, { timeout: 40000 }); },
   przekroj: async (p, i) => { await set(p, i, { L: 0 }); await set(p, i, { L: 4 }); for (let k = 0; k < 12 && await p.locator('#z-' + i + ' .zad.ok').count() < 2; k++) await klik(p, i, 'Inny start'); },
 };
 const lista = (p, dodatki) => p.evaluate(d => (d ? Ksiazka.dodatki : Ksiazka.lista).map(r => ({ id: r.id, nr: r.nr, nazwa: r.nazwa, gotowy: r.gotowy, wymaga: r.wymaga, plan: r.planowane.length, przyklady: r.gotowe.map(e => ({ id: e.id, nr: e.nr, nazwa: e.nazwa, zadania: e.zadania.length })) })), dodatki);
