@@ -65,7 +65,7 @@ const ROZWIAZANIA = {
   morze: async (p, i) => { await set(p, i, { w1: 0, w2: 8 }); await set(p, i, { w1: 1, w2: 0 }); await klik(p, i, 'Run'); await ile(p, i, 2); },
   skroty: async (p, i) => { await set(p, i, { L: 12 }); for (let k = 0; k < 12 && await p.locator('#z-' + i + ' .zad.ok').count() < 1; k++) await klik(p, i, 'Inny start'); await klik(p, i, 'Ze skrótami'); },
   dolem: async (p, i) => { await set(p, i, { t: .5 }); await klik(p, i, 'Łukiem'); },
-  'jeden-neuron': async (p, i) => { await set(p, i, { w1: 1, w2: .5, b: -6 }); await set(p, i, { w1: -1, w2: 0, b: 2.4 }); },
+  'jeden-neuron': async (p, i) => { await set(p, i, { w1: 1, w2: .5, b: -6 }); await set(p, i, { w1: -1, w2: 0, b: 2.4 }); await klik(p, i, 'Z boku'); await klik(p, i, 'Z góry'); },
   'rysunek-w-siec': async (p, i) => { await set(p, i, { k: 1 }); await set(p, i, { rx: 2, ry: 2.2 }); await set(p, i, { k: 2 }); await set(p, i, { rx: 5.2, ry: 2.2 }); await set(p, i, { k: 3 }); await set(p, i, { rx: 3.5, ry: 5.2 }); await klik(p, i, 'Czworokąt'); },
   'punkt-przez-siec': async (p, i) => { await klik(p, i, 'Następny punkt', 12); },
   'niech-sama': async (p, i) => { await klik(p, i, 'Run'); await ile(p, i, 2); await klik(p, i, 'Pauza'); await set(p, i, { H: 1 }); await klik(p, i, '20 prób'); await set(p, i, { H: 4 }); await klik(p, i, '20 prób'); },
