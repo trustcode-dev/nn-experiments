@@ -2,21 +2,28 @@
 
 Stan: ✅ działa, 🔜 zaplanowane. Numer nie zmienia się nigdy, zmienia się treść i stan.
 
-## Zasady kursu
+## Zasady książki
 
 | Nr | Wymaganie | Stan |
 |---|---|---|
-| K-01 | Etap używa tylko wiedzy i matematyki z wcześniejszych etapów i mówi, z których | ✅ |
-| K-02 | Wszystko, co istotne, da się przestawić, a wzór liczy się na bieżąco na liczbach użytkownika | ✅ |
-| K-03 | Każdy etap ma zadania sprawdzane automatycznie, a test potwierdza, że są do rozwiązania | ✅ |
-| K-04 | Etap zaczyna się pytaniem do zgadnięcia i kończy powodem następnego etapu | ✅ |
+| K-01 | Rozdział używa tylko wiedzy i matematyki z wcześniejszych rozdziałów i mówi, z których. Kolejność sprawdza test | ✅ |
+| K-02 | Wszystko, co istotne, da się przestawić, a wzór liczy się na bieżąco na liczbach czytelnika | ✅ |
+| K-03 | Każdy przykład ma zadania sprawdzane automatycznie, a test potwierdza, że są do rozwiązania | ✅ |
+| K-04 | Przykład zaczyna się pytaniem do zgadnięcia, a rozdział kończy powodem następnego | ✅ |
 | K-05 | Przykłady z życia, na prostych liczbach | ✅ |
 | K-06 | Uproszczenia i wymyślone dane są nazwane wprost | ✅ |
 | K-07 | Działa na telefonie i komputerze, bez przewijania w bok | ✅ |
+| K-08 | Forma książki: okładka, spis treści, rozdziały z tekstem i przykładami, słowniczek, zbiór wzorów | ✅ |
+| K-09 | Rozdział mieści dowolnie wiele przykładów, a brakujące widać w spisie jako „w planie” | ✅ |
+| K-10 | Odpowiedzi i podpowiedzi są schowane, dopóki czytelnik ich nie odsłoni | ✅ |
+| K-11 | Przy każdym przykładzie jest „Zgłoś uwagę”, które otwiera zgłoszenie na GitHubie z numerem przykładu | ✅ |
+| K-12 | Każdy gotowy rozdział ma ten sam rachunek w Javie i częstą pomyłkę | ✅ |
 
-## Etapy
+## Rozdziały
 
-| Nr | Etap | Opiera się na | Stan |
+Planowane przykłady są w `site/rozdzialy/spis.js`. Większość tych z części 2–4 powstała już jako szkic w rozmowie i czeka na przeniesienie.
+
+| Nr | Rozdział | Opiera się na | Stan |
 |---|---|---|---|
 | E-01 | Prosta | | ✅ |
 | E-02 | Błąd | E-01 | ✅ |
@@ -26,16 +33,16 @@ Stan: ✅ działa, 🔜 zaplanowane. Numer nie zmienia się nigdy, zmienia się 
 | E-06 | Łańcuch | E-03, E-05 | ✅ |
 | E-07 | Dwie cechy | E-01, E-04 | 🔜 |
 | E-08 | Tak czy nie, w procentach | E-02, E-07 | 🔜 |
-| E-09 | Warstwy | E-05, E-06, E-07 | 🔜 |
+| E-09 | Warstwy | E-05, E-06, E-07, E-08 | 🔜 |
 | E-10 | Nowe dane | E-09 | 🔜 |
-| E-11 | Wiele odpowiedzi | E-08 | 🔜 |
-| E-12 | Tokeny i wektory | E-07 | 🔜 |
+| E-11 | Wiele odpowiedzi | E-08, E-09 | 🔜 |
+| E-12 | Tokeny i wektory | E-03, E-07 | 🔜 |
 | E-13 | Podobieństwo | E-07, E-12 | 🔜 |
 | E-14 | Uwaga | E-11, E-13 | 🔜 |
 | E-15 | Blok | E-09, E-14 | 🔜 |
 | E-16 | Następne słowo | E-11, E-15 | 🔜 |
-| E-17 | Mini-LLM | wszystkie | 🔜 |
+| E-17 | Mini-LLM | E-10, E-16 | 🔜 |
 
 ## Uwagi do wprowadzenia
 
-Tu trafiają uwagi z przechodzenia etapów, każda z numerem etapu.
+Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
