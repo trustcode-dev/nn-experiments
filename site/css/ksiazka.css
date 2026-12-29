@@ -87,3 +87,10 @@ dt span[lang]{font:15px var(--ui);color:var(--soft)}.nowe dt{font-size:18px;marg
 .znaki td:first-child{font:600 19px var(--tyt);white-space:nowrap;padding-right:16px}.znaki i{font-style:normal;color:var(--soft)}.znaki td:last-child,.znaki th:last-child{text-align:right;padding-right:0}
 .haslo .ui{font-size:15px;color:var(--soft)}
 .zrodla{font:15px/1.5 var(--ui)}
+
+/* etapy uczenia się, literatura */
+.gdzie{background:var(--pole);border-radius:16px;padding:20px clamp(16px,3vw,26px);font:16px/1.5 var(--ui)}.gdzie .d{font:700 clamp(22px,3.6vw,28px)/1.2 var(--tyt)}.tor{display:flex;gap:5px;margin:14px 0 10px}.tor i{flex:1;height:12px;border-radius:6px;background:var(--line)}.tor .ok{background:var(--ink)}.tor .tu{background:var(--hot)}
+.tekst .etapy{list-style:none;padding:0;margin:8px 0 0}.etapy>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:26px 0;margin:0!important;border-bottom:1px solid var(--line)}.etapy .nr{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);font:700 19px/38px var(--tyt);text-align:center;color:var(--soft)}.etapy .ok>.nr{background:var(--ink);border-color:var(--ink);color:var(--inv)}.etapy .tu>.nr{background:var(--hot);border-color:var(--hot);color:var(--inv)}
+.etapy .ui{font-size:15px;color:var(--soft)}.etapy .tu>div>.ui{color:var(--hot);font-weight:600}.etapy h3{font-size:23px;margin:2px 0 6px}.etapy .mt{list-style:none;padding:0;margin:12px 0 0;font:15px/1.4 var(--ui)}.mt li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;margin:0!important;border-top:1px solid var(--line)}.mt span{color:var(--soft);flex:none}
+.etapy fieldset{border:0;padding:0;margin:14px 0 0;font:16px/1.45 var(--ui)}.etapy legend{padding:0;font-weight:600}.etapy label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;cursor:pointer}.etapy input{width:22px;height:22px;margin:0;accent-color:var(--hot)}.kamien{margin-top:12px;background:var(--pole);border-radius:10px;padding:12px 14px;font:600 16px/1.45 var(--ui)}
+.lit .ui{font-size:15px;color:var(--soft)}.lit dd a{font:inherit}

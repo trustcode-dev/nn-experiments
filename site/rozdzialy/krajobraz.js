@@ -41,9 +41,7 @@ const DNA = [1, 2, 3].map(n => { const w = Array(n).fill(0); for (let t = 0; t <
 const ILEW = [['1', '1 waga'], ['2', '2 wagi'], ['3', '3 wagi'], ['109', '109 wag'], ['mld', 'miliardy']];
 let S109 = null; const siec109 = () => { if (S109) return S109; const S = [[6, 2], [6, 6], [6, 6], [1, 6]], n = ileW(S), r = N.los(2 * 97 + 3), g = () => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.283 * r()), hist = [], w = ucz6(S, Array.from({ length: n }, () => g() * .9), (t, q) => { if (t % 8 === 0) hist.push([t, strata6(S, q)]); });
   const prof = Array.from({ length: n }, (_, i) => Array.from({ length: 15 }, (_, k) => { const q = [...w]; q[i] += (k - 7) * .4; return strata6(S, q); })); return S109 = { hist, prof }; };
-// rzut przestrzenny: x, y, h w zakresie 0..1
-const rzut = (W, obr, sk, y0, wys) => { const t = obr * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), f = (x, y, h) => { const a = x - .5, b = y - .5; return [W / 2 + sk * (a * c - b * s), y0 + sk * .5 * (a * s + b * c) - wys * h]; }; f.gl = (x, y) => (x - .5) * s + (y - .5) * c; return f; };
-const plat = (P, fh, kol, n = 16) => { const p = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const r = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(q => [q[0] / n, q[1] / n]), h = r.map(q => fh(...q)); if (Math.min(...h) >= 1) continue; p.push([P.gl((i + .5) / n, (j + .5) / n), `<polygon points="${r.map((q, k) => P(q[0], q[1], Math.min(1, h[k])).map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${kol(h)}" fill-opacity=".8" stroke="var(--card)" stroke-width=".7"/>`]); } return p; };
+const { rzut, plat } = N;
 const OPIS7 = [
   ['jedna oś', 'wysokość nad osią', 'linia', 'nic nie tracimy'],
   ['kwadrat', 'wysokość nad kwadratem', 'dywan w przestrzeni albo mapa z kolorami', 'nic nie tracimy'],
@@ -275,6 +273,7 @@ Ksiazka.dodatek('krajobraz', {
     `<h2>Dlaczego w takich górach w ogóle da się uczyć</h2>
 <ul><li><b>Dobrych dolin jest bardzo wiele.</b> Zamień miejscami dwa neurony w warstwie, a dostaniesz inne wagi i dokładnie tę samą sieć. Przy 6 neuronach takich kopii jest 720 na każdą warstwę.</li><li><b>Przy wielu wagach trudno utknąć.</b> Zwykle zostaje jakiś kierunek, w którym można zejść niżej.</li><li><b>Nie trzeba najniższego punktu.</b> Wystarczy dolina, w której sieć dobrze radzi sobie z nowymi danymi.</li></ul>
 <p>To obserwacje z praktyki i badań, a nie gwarancja. Nikt nie udowodnił, że nauka dużej sieci zawsze dojdzie do dobrego miejsca.</p>
+<p>Skąd biorą się miski różnej głębokości i szerokości, sprawdzisz na jedenastu przykładach w <a href="#miski">Miskach błędu</a>.</p>
 <h2>Od czego zależy kształt: ściąga</h2>
 <table><tr><th>co zmieniasz</th><th>co się dzieje z krajobrazem</th></tr><tr><td><b>miara błędu</b></td><td>parabola, litera V albo dolina o nierównych bokach</td></tr><tr><td><b>dane</b></td><td>przesuwają dno, zmieniają stromość i wysokość dna</td></tr><tr><td><b>skala cech</b></td><td>miska robi się okrągła albo wąska</td></tr><tr><td><b>liczba wejść</b></td><td>więcej wymiarów, ale nadal jedna miska</td></tr><tr><td><b>podobne cechy</b></td><td>miska wydłuża się w rynnę</td></tr><tr><td><b>warstwy</b></td><td>wagi mnożą się przez siebie: wiele dolin i siodła</td></tr><tr><td><b>kolana</b></td><td>płaskie obszary i ostre krawędzie</td></tr><tr><td><b>tempo</b></td><td>nie zmienia krajobrazu, tylko drogę po nim</td></tr></table>
 <div class="pomylka"><p><b>Częsta pomyłka.</b> „Wykres błędu w czasie nauki to ta dolina”. To dwa różne rysunki. Dolina pokazuje błąd dla każdej możliwej wagi, a wykres w czasie tylko wysokości miejsc, które kulka odwiedziła, jedno po drugim.</p></div>

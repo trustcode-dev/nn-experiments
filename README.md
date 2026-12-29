@@ -12,8 +12,11 @@ site/
     matematyka.js     część matematyczna każdego rozdziału
     matematyka-calosc.js  strona o całej sieci i modelu językowym
     krajobraz.js      skąd kształt krzywej błędu, na prawdziwych danych
+    miski.js          ile jest misek błędu, jak głębokich, szerokich i odległych
     historia.js       oś czasu, ludzie i tło historyczne rozdziałów
     perspektywy.js    problemy i perspektywy, stan na grudzień 2026
+    etapy.js          etapy uczenia się czytelnika i to, co ma umieć po każdym
+    literatura.js     co czytać i oglądać, ważne prace, źródła zbierane z innych stron
     slownik.js        nazwy angielskie, pojęcia z planowanych części, znaki we wzorach
     _szablon.js       wzór nowego rozdziału i przykładu
   js/ksiazka.js       silnik: nawigacja, przykłady, zadania, postęp
