@@ -6,7 +6,7 @@ Ksiazka.etapy([
   { id: 'schodzenie', nazwa: 'Schodzenie w dół', pytanie: 'Skąd komputer wie, w którą stronę zmienić wagę?', czas: [3, 5], rozdzialy: ['krok'], strony: ['krajobraz', 'miski'], umiem: [
     ['styczna', 'Wyznaczam styczną do paraboli i mówię, w którą stronę zrobić krok.'], ['tempo', 'Wyjaśniam, co się dzieje przy za dużym tempie.'], ['miski', 'Mówię, czym jest miska i dlaczego bywa ich wiele.']] },
   { id: 'neuron', nazwa: 'Neuron i kolano', pytanie: 'Po co zginać prostą?', czas: [1, 2], rozdzialy: ['kolano', 'suma'], umiem: [
-    ['zgiecie', 'Wyjaśniam, dlaczego suma prostych to nadal prosta.'], ['ksztalt', 'Rysuję daszek z dwóch albo trzech kolan.']] },
+    ['zgiecie', 'Wyjaśniam, dlaczego suma prostych to nadal prosta.'], ['prog', 'Wyliczam próg neuronu i mówię, po której stronie działa.'], ['ksztalt', 'Rysuję daszek z dwóch albo trzech kolan.']] },
   { id: 'lancuch', nazwa: 'Łańcuch, czyli propagacja wsteczna', pytanie: 'Jak policzyć nachylenie dla wagi schowanej głęboko w sieci?', czas: [3, 6], rozdzialy: ['lancuch'], strony: ['wstecz', 'aktywacje'], umiem: [
     ['iloczyn', 'Liczę na kartce nachylenia w sieci z dwoma neuronami w łańcuchu.'], ['tracenie', 'Sprawdzam wynik, zmieniając wagę o odrobinę.'], ['macierze', 'Mówię, co przez co mnoży się w drodze powrotnej i co znaczy wynik.'], ['aktywacje', 'Wyjaśniam, dlaczego ReLU zastąpiło sigmoidę.']] },
   { id: 'siec', nazwa: 'Cała sieć', pytanie: 'Jak z kresek powstają dowolne kształty i decyzje?', czas: [4, 7], rozdzialy: ['dwie-cechy', 'procenty', 'warstwy', 'wiele-odpowiedzi'], strony: ['figury'], umiem: [

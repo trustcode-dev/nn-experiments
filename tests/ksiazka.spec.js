@@ -16,6 +16,7 @@ const ROZWIAZANIA = {
   'jaki-rodzaj': async (p, i) => { for (const t of ['Z podpisami', 'Bez podpisów', 'Dane podpisują się same', 'Z nagrodami', 'Z podpisami', 'Z nagrodami', 'Dane podpisują się same', 'Bez podpisów']) { await klik(p, i, t); await klik(p, i, 'Następna karta'); } },
   kulka: async (p, i) => { await set(p, i, { tempo: .1 }); await klik(p, i, 'Jeden krok', 4); await klik(p, i, 'Od nowa'); await set(p, i, { tempo: .25 }); await klik(p, i, 'Jeden krok', 9); },
   gratis: async (p, i) => { await klik(p, i, /Zagięcie/); await set(p, i, { a: 4, b: -12 }); await set(p, i, { a: -2, b: 10 }); },
+  ulozenia: async (p, i) => { await set(p, i, { a: 2, b: -4 }); await klik(p, i, 'W lewo, w górę'); await set(p, i, { a: 1, b: 3, v: -1 }); await set(p, i, { a: 0, b: 3, v: 1 }); },
   'dwie-proste': async (p, i) => { await set(p, i, { a2: -2 }); await klik(p, i, 'Od nowa'); await klik(p, i, 'Weź większą'); await set(p, i, { b2: 0 }); await set(p, i, { a1: 0, b1: 0 }); },
   doplata: async (p, i) => { await set(p, i, { a: 2, b: 10, w: 2, c: -8 }); await set(p, i, { a: 4, b: 2, w: -2, c: 8 }); },
   limit: async (p, i) => { await set(p, i, { b1: -2, v1: 5, b2: -6, v2: -5 }); },
