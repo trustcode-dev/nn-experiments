@@ -41,6 +41,7 @@ Ksiazka.rozdzial('lancuch', {
 <table><tr><th>ogniwo</th><th>pytanie</th><th>nachylenie</th></tr><tr><td>błąd → ŷ</td><td>Jak błąd reaguje na wynik? 2 · (6 − 10)</td><td>−8</td></tr><tr><td>ŷ → a</td><td>Jak wynik reaguje na neuron? To waga v</td><td>3</td></tr><tr><td>a → z</td><td>Czy kolano przepuszcza? z = 2 jest dodatnie</td><td>1</td></tr><tr><td>z → w</td><td>Jak suma reaguje na wagę? To wejście x</td><td>4</td></tr></table>
 <p class="wzor">−8 · 3 · 1 · 4 = −96</p>
 <p>Dla przesunięcia b ostatnie ogniwo wynosi 1 zamiast 4, więc nachylenie to −24. Początek łańcucha jest wspólny i liczymy go tylko raz. Na tym polega cała oszczędność: <b>jeden przebieg wstecz daje nachylenia dla wszystkich wag</b>, czy są trzy, czy miliard.</p>
+<p>Mnożenie wag i kolano zmieniają też kształt doliny. Zobaczysz to w przykładzie <a href="#przyklad-dwie-warstwy">Dwie warstwy i kolano</a>.</p>
 <h2>To samo w Javie</h2>
 <pre>// w przód
 double z = w * x + b;

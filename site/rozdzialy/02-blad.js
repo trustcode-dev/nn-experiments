@@ -60,7 +60,8 @@ Ksiazka.rozdzial('blad', {
         { tresc: 'Znajdź dno: błąd poniżej 1.', podpowiedz: 'Dotykaj mapy coraz bliżej środka najmniejszej pętli, a na końcu popraw suwakami.', wniosek: 'Jedno miejsce na mapie to najlepszy model. W rozdziale 3 komputer sam do niego zejdzie.', gotowe: ({ s }) => blad(s) < 1 },
         { tresc: 'Zabierz opłatę startową (b = 0) i mimo to zejdź z błędem poniżej 15.', podpowiedz: 'Ustaw b na 0, a potem kręć samym a, aż błąd przestanie maleć.', wniosek: 'Jedno pokrętło nadrabia za drugie, ale nie w całości. Dlatego wagi uczy się razem, a nie po kolei.', gotowe: ({ s }) => s.b === 0 && blad(s) < 15 }],
     } },
-    `<h2>Ciemna strona kwadratu</h2>
+    `<p>Skąd bierze się kształt tej doliny i czy zawsze jest jedna, pokazuje strona <a href="#krajobraz">Krajobraz błędu</a>.</p>
+<h2>Ciemna strona kwadratu</h2>
 <p>Duże pomyłki bolą bardziej. To zaleta, dopóki dane są w porządku. A jeśli kierowca źle wbił kwotę i na jednym paragonie zamiast 29 zł jest 90? Kwadrat uzna ten jeden punkt za najważniejszy ze wszystkich.</p>
 <p>Można mierzyć inaczej: wziąć <b>zwykłą odległość</b>, czyli różnicę bez znaku. Pomyłka o 10 zł kosztuje wtedy 10 razy tyle co pomyłka o 1 zł, a nie 100 razy. Porównaj, jaką prostą każda z tych miar uzna za najlepszą.</p>`,
     { przyklad: {

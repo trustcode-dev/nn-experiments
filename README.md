@@ -11,6 +11,7 @@ site/
     01-prosta.js …    treść rozdziałów, każdy w osobnym pliku
     matematyka.js     część matematyczna każdego rozdziału
     matematyka-calosc.js  strona o całej sieci i modelu językowym
+    krajobraz.js      skąd kształt krzywej błędu, na prawdziwych danych
     historia.js       oś czasu, ludzie i tło historyczne rozdziałów
     perspektywy.js    problemy i perspektywy, stan na grudzień 2026
     slownik.js        nazwy angielskie, pojęcia z planowanych części, znaki we wzorach
