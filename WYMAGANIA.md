@@ -84,3 +84,4 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 | U-25 | Skoro znamy kształt paraboli, czy nie można od razu iść do dołka? | #krajobraz, K.9 | ✅ |
 | U-26 | Kompletny scenariusz od problemu do decyzji w jednym rozdziale: po co, dane, projekt sieci, nauka, walidacja, koniec nauki, przypadki niedouczenia i przeuczenia z przyczynami, sprawdzian, praca | rozdział 10 (10.1–10.6), odnośnik w rozdziale 3 | ✅ |
 | U-27 | Narzędzie, w którym suwakami buduje się dowolną sieć (liczba wejść, warstw i neuronów), z danymi do nauki, walidacji, sprawdzianu i pracy, z nauką i oceną, czy działa | warsztat.html, odnośnik w dodatkach | ✅ |
+| U-28 | Jak problem przekłada się na strukturę sieci: zbiór realnych problemów od jednego wejścia i neuronu, stopniowo więcej wejść, neuronów i warstw, żeby zobaczyć, jak złożoność budowy zależy od problemu | #drabina (S.1–S.4) | ✅ |
