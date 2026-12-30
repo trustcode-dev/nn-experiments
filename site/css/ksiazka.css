@@ -94,3 +94,9 @@ dt span[lang]{font:15px var(--ui);color:var(--soft)}.nowe dt{font-size:18px;marg
 .etapy .ui{font-size:15px;color:var(--soft)}.etapy .tu>div>.ui{color:var(--hot);font-weight:600}.etapy h3{font-size:23px;margin:2px 0 6px}.etapy .mt{list-style:none;padding:0;margin:12px 0 0;font:15px/1.4 var(--ui)}.mt li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;margin:0!important;border-top:1px solid var(--line)}.mt span{color:var(--soft);flex:none}
 .etapy fieldset{border:0;padding:0;margin:14px 0 0;font:16px/1.45 var(--ui)}.etapy legend{padding:0;font-weight:600}.etapy label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;cursor:pointer}.etapy input{width:22px;height:22px;margin:0;accent-color:var(--hot)}.kamien{margin-top:12px;background:var(--pole);border-radius:10px;padding:12px 14px;font:600 16px/1.45 var(--ui)}
 .lit .ui{font-size:15px;color:var(--soft)}.lit dd a{font:inherit}
+
+/* galeria: problem obok budowy sieci */
+.galeria{max-width:1112px;margin:20px auto;padding:0 16px;display:grid;gap:14px;font-family:var(--ui)}@media(min-width:700px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1340px){.galeria{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.galeria figure{margin:0;background:var(--pole);border-radius:14px;padding:14px 16px}.galeria figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:15px}.galeria figcaption b{font-family:var(--tyt);font-size:18px}.galeria figcaption span{color:var(--soft)}
+.galeria figure>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}.galeria figure>p{font:700 18px var(--tyt);margin-top:6px;text-align:right}
+.obraz svg{overflow:visible}

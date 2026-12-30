@@ -18,6 +18,7 @@ site/
     aktywacje.js      próg, sigmoida, tangens h, ReLU i następcy
     figury.js         zamknięte figury z prostych, ze zgięciem i bez
     kolka.js          jeden problem od A do Z: od rysunku do programu w Javie
+    drabina.js        od problemu do budowy sieci: ile wejść, neuronów, warstw i wyjść
     historia.js       oś czasu, ludzie i tło historyczne rozdziałów
     perspektywy.js    problemy i perspektywy, stan na grudzień 2026
     etapy.js          etapy uczenia się czytelnika i to, co ma umieć po każdym

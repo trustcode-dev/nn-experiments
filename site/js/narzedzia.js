@@ -89,7 +89,7 @@ const N = (() => {
     o.wagi.forEach((M, k) => M.forEach((w, j) => w.forEach((v, i) => {
       if (!v) return; const cicho = o.kolumny[k][i].cicho, x1 = X(k), y1 = Y(k, i), x2 = X(k + 1), y2 = Y(k + 1, j);
       s += linia(x1, y1, x2, y2, v < 0 ? 'var(--neg)' : 'var(--knee)', (.8 + 6 * Math.min(1, Math.abs(v) / mxw)).toFixed(1), `stroke-opacity="${cicho ? .14 : .8}"`);
-      if (o.podpisy) { const xa = x1 + (k ? 21 : bw / 2), xb = x2 - (k + 2 === n ? (o.szerWynik || bw * .8) / 2 : 21), a = (xa + (xb - xa) * (M.length > 1 && w.length > 1 ? (i % 2 ? .32 : .7) : .5) - x1) / (x2 - x1); t += napis(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a + 4, f(v), 'middle', `font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:5px;fill:${v < 0 ? 'var(--neg)' : 'var(--knee)'}`); }
+      if (o.podpisy === true || k < o.podpisy) { const xa = x1 + (k ? 21 : bw / 2), xb = x2 - (k + 2 === n ? (o.szerWynik || bw * .8) / 2 : 21), a = (xa + (xb - xa) * (M.length > 1 && w.length > 1 ? (i % 2 ? .32 : .7) : .5) - x1) / (x2 - x1); t += napis(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a + 4, f(v), 'middle', `font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:5px;fill:${v < 0 ? 'var(--neg)' : 'var(--knee)'}`); }
     })));
     o.kolumny.forEach((kol, k) => kol.forEach((e, i) => {
       const x = X(k), y = Y(k, i), v = e.v === undefined ? null : typeof e.v === 'number' ? f(e.v) : e.v;

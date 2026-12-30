@@ -83,6 +83,10 @@ const ROZWIAZANIA = {
   zgiecia: async (p, i) => { await set(p, i, { z: 0 }); await set(p, i, { z: 4 }); await set(p, i, { z: -2 }); },
   gasnie: async (p, i) => { await set(p, i, { L: 12 }); await set(p, i, { L: 15 }); await klik(p, i, 'ReLU'); },
   wyscig: async (p, i) => { await klik(p, i, 'Run'); await ile(p, i, 1); await set(p, i, { L: 5 }); await klik(p, i, 'Run'); await ile(p, i, 2); },
+  drabina: async (p, i) => { await klik(p, i, 'Szczebel wyżej', 9); await ile(p, i, 1); await set(p, i, { sz: 7 }); await klik(p, i, 'Zabierz neuron'); await set(p, i, { x1: 5, x2: 15 }); await ile(p, i, 2); await set(p, i, { sz: 9 }); await set(p, i, { x1: 35, x2: 90 }); },
+  zalamania: async (p, i) => { await klik(p, i, 'Parking'); await set(p, i, { n: 2 }); await klik(p, i, 'Klienci w sklepie'); await set(p, i, { n: 5 }); await klik(p, i, 'Temperatura w dobie'); await set(p, i, { n: 8 }); },
+  'ile-naprawde': async (p, i) => { for (const n of ['Parasol', 'Leki', 'Pokój', 'Maszyna']) { await klik(p, i, n); await klik(p, i, 'Run'); await expect(p.locator('#r-' + i)).toContainText(/więcej prawie nic|Zyskuje do końca/, { timeout: 60000 }); } },
+  'dobierz-siec': async (p, i) => { for (const [we, h1, h2, wy] of [[1, 0, 0, 1], [1, 2, 0, 1], [3, 0, 0, 1], [1, 2, 0, 1], [2, 4, 0, 1], [2, 2, 0, 1], [2, 0, 0, 3], [2, 8, 2, 1]]) { await set(p, i, { we, h1, h2, wy }); await klik(p, i, 'Sprawdź'); await expect(p.locator('#r-' + i)).toContainText('Dobrze.'); await klik(p, i, 'Następny problem'); } },
   odcinek: async (p, i) => { await set(p, i, { l: 2, p: 5, x: 3 }); await klik(p, i, 'Bez zgięć'); await set(p, i, { x: -4 }); await klik(p, i, 'Z kolanami'); await set(p, i, { p: 1 }); },
   trojkat: async (p, i) => { await set(p, i, { x: 0, y: -2 }); await klik(p, i, 'Bez zgięć'); await set(p, i, { v1: 3, v2: 0, v3: 0 }); },
   boki: async (p, i) => { await set(p, i, { n: 3 }); await set(p, i, { n: 16 }); await klik(p, i, 'Bez zgięć'); },
@@ -118,8 +122,8 @@ test('każdy rozdział się otwiera i mieści na ekranie', async ({ page }) => {
 test('odnośniki wewnątrz książki prowadzą do istniejących miejsc', async ({ page }) => {
   await page.goto(url('index.html')); const r = await lista(page);
   await page.goto(url('index.html') + '#slowniczek'); const pojecia = await page.locator('.haslo').evaluateAll(l => l.map(x => '#pojecie-' + x.id.slice(2)));
-  const znane = new Set([...(await lista(page, true)).flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id)), '#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#kolka', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.filter(x => x.gotowy).map(x => '#matematyka-' + x.id), ...pojecia, ...r.map(x => '#rozdzial-' + x.id), ...r.flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id))]);
-  for (const h of ['#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#kolka', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.map(x => '#rozdzial-' + x.id)]) {
+  const znane = new Set([...(await lista(page, true)).flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id)), '#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#kolka', '#drabina', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.filter(x => x.gotowy).map(x => '#matematyka-' + x.id), ...pojecia, ...r.map(x => '#rozdzial-' + x.id), ...r.flatMap(x => x.przyklady.map(e => '#przyklad-' + e.id))]);
+  for (const h of ['#spis', '#slowniczek', '#wzory', '#matematyka', '#krajobraz', '#miski', '#kolka', '#drabina', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', ...r.map(x => '#rozdzial-' + x.id)]) {
     await page.goto(url('index.html') + h);
     for (const a of await page.locator('a[href^="#"]').evaluateAll(l => l.map(x => x.getAttribute('href')))) expect(znane, `${h} → ${a}`).toContain(a);
   }
@@ -207,7 +211,7 @@ test('słownik: szukanie po polsku i po angielsku', async ({ page }) => {
   await page.fill('#szukaj-p', 'xyz'); await expect(page.locator('#brak-p')).toBeVisible();
   await page.goto(url('index.html') + '#pojecie-softmax'); await expect(page.locator('#p-softmax')).toBeInViewport();
 });
-test('dodatki mieszczą się na ekranie', async ({ page }) => { for (const h of ['#matematyka', '#krajobraz', '#miski', '#kolka', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', '#slowniczek', '#wzory']) { await page.goto(url('index.html') + h); await expect(page.locator('.czolo h1')).toBeVisible(); await fits(page); } });
+test('dodatki mieszczą się na ekranie', async ({ page }) => { for (const h of ['#matematyka', '#krajobraz', '#miski', '#kolka', '#drabina', '#figury', '#wstecz', '#aktywacje', '#historia', '#perspektywy', '#etapy', '#literatura', '#slowniczek', '#wzory']) { await page.goto(url('index.html') + h); await expect(page.locator('.czolo h1')).toBeVisible(); await fits(page); } });
 test('oś czasu jest po kolei, a każdy gotowy rozdział ma tło historyczne', async ({ page }) => {
   await page.goto(url('index.html') + '#historia'); const lata = await page.locator('.tekst table').last().locator('tr td:first-child').allInnerTexts();
   expect(lata.length).toBeGreaterThan(30); expect(lata).toEqual([...lata].sort((a, b) => a - b));
@@ -238,6 +242,12 @@ test('propagacja wsteczna: macierze, drogi i trącenie dają to samo', async ({ 
 test('bez zgięć figura znika, a z kolanami zgadza się z prawdą', async ({ page }) => {
   await page.goto(url('index.html') + '#przyklad-trojkat'); const zle = async () => +(await page.locator('#r-trojkat').innerText()).match(/część mapy: (\d+)%/)[1];
   expect(await zle()).toBeLessThan(4); await klik(page, 'trojkat', 'Bez zgięć'); expect(await zle()).toBeGreaterThan(50);
+});
+test('drabina: ręczne wagi rozwiązują każdy problem, a bez nowego elementu sieć się myli', async ({ page }) => {
+  await page.goto(url('index.html') + '#drabina');
+  const r = await page.evaluate(() => Drabina.DR.map(d => { const W = structuredClone(d.W); d.bez[1](W); return [Drabina.pomylka(d, d.W), Drabina.pomylka(d, W)]; }));
+  expect(r).toHaveLength(10); r.forEach(([z, bez], i) => { expect(z, `szczebel ${i + 1}`).toBeLessThan(1.5); expect(bez, `szczebel ${i + 1} bez elementu`).toBeGreaterThan(.8); });
+  const l = await page.evaluate(() => Object.entries(Drabina.KRZ).filter(q => q[1].min).map(([k, q]) => [Drabina.lamana(k, q.min).blad, q.min > 1 ? Drabina.lamana(k, q.min - 1).blad : 1])); l.forEach(([a, b]) => { expect(a).toBeLessThan(.001); expect(b).toBeGreaterThan(.1); });
 });
 test('koniec nauki: na nauce błąd spada dalej, na walidacji rośnie', async ({ page }) => {
   await page.goto(url('index.html') + '#przyklad-kiedy-przestac'); const bledy = async () => { const t = (await page.locator('#r-kiedy-przestac').innerText()).replace(/,/g, '.'); return [+t.match(/Nauka \(80 paczek\): ([\d.]+)/)[1], +t.match(/Walidacja \(60 paczek\): ([\d.]+)/)[1]]; };
