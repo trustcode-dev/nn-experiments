@@ -14,7 +14,8 @@ Ksiazka.etapy([
   { id: 'wlasna', nazwa: 'Własna sieć w Javie', pytanie: 'Czy umiem to zbudować bez gotowej biblioteki?', czas: [5, 10], rozdzialy: [], kamien: 'Po tym etapie możesz uczciwie powiedzieć: wiem, jak działa sieć neuronowa.',
     opis: 'Zadanie poza książką, najważniejsze ze wszystkich. Mała sieć napisana od zera: dwa wejścia, jedna warstwa ukryta, jedno wyjście. Kawałki kodu masz w rozdziałach 3, 6 i 9 oraz na stronie o propagacji wstecznej. Cały działający program jest na końcu Kółek i kwadracików, ale zajrzyj do niego dopiero po własnej próbie.', umiem: [
       ['xor', 'Moja sieć uczy się światła na schodach (XOR).'], ['sprawdzone', 'Nachylenia z kodu zgadzają się z tymi z trącania wag.'], ['pingwiny', 'Ta sama sieć rozróżnia dwa gatunki pingwinów.']] },
-  { id: 'uczciwie', nazwa: 'Nowe dane i rodzaje uczenia', pytanie: 'Skąd wiadomo, że sieć zrozumiała, a nie wykuła na pamięć?', czas: [2, 4], rozdzialy: ['nowe-dane', 'grupowanie', 'rodzaje'], umiem: [
+  { id: 'uczciwie', nazwa: 'Cały cykl i rodzaje uczenia', pytanie: 'Skąd wiadomo, że sieć zrozumiała, a nie wykuła na pamięć?', czas: [2, 4], rozdzialy: ['nowe-dane', 'grupowanie', 'rodzaje'], umiem: [
+    ['stop', 'Pokazuję na wykresie dwóch błędów, kiedy przestać uczyć.'],
     ['podzial', 'Wyjaśniam, po co odkłada się część danych na sprawdzian.'], ['cztery', 'Odróżniam cztery rodzaje uczenia na własnych przykładach.']] },
   { id: 'slowa', nazwa: 'Słowa i uwaga', pytanie: 'Jak sieć, która zna tylko liczby, radzi sobie z tekstem?', czas: [4, 7], rozdzialy: ['wektory', 'podobienstwo', 'uwaga'], umiem: [
     ['wektor', 'Mówię, dlaczego słowo zapisuje się jako listę liczb.'], ['uwaga', 'Liczę uwagę dla zdania z trzech słów.']] },

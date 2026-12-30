@@ -33,6 +33,12 @@ const ROZWIAZANIA = {
   pokoj: async (p, i) => { await set(p, i, { t: 23, w: 55 }); await set(p, i, { w: 60 }); },
   kawiarnia: async (p, i) => { await set(p, i, { h: 11, d: 6 }); await set(p, i, { h: 13.5, d: 3 }); },
   'uczy-sie': async (p, i) => { await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(1, { timeout: 40000 }); await klik(p, i, 'Pauza'); await klik(p, i, 'Kwiat'); await set(p, i, { H: 2 }); await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(2, { timeout: 40000 }); },
+  'plan-na-kartce': async (p, i) => { await set(p, i, { tel: 12, rek: 15 }); await set(p, i, { q: 40, tel: 6, rek: 30 }); },
+  'zbierz-i-podziel': async (p, i) => { await klik(p, i, 'Tylko spokojne godziny'); await klik(p, i, 'Cały miesiąc'); await set(p, i, { nau: 40, wal: 30 }); },
+  'kiedy-przestac': async (p, i) => { await set(p, i, { k: 600 }); await klik(p, i, 'Wróć do najlepszego kroku'); await klik(p, i, 'Inne paczki'); await set(p, i, { k: 600 }); },
+  przypadki: async (p, i) => { for (const t of ['Za krótka nauka', 'Brak ważnej cechy', 'Za długa nauka', 'Za mało paczek', 'Błędne podpisy']) await klik(p, i, t); },
+  'sprawdzian-i-decyzja': async (p, i) => { await set(p, i, { prog: 20 }); await klik(p, i, 'Otwórz sprawdzian'); },
+  'model-w-pracy': async (p, i) => { await set(p, i, { m: 8 }); await klik(p, i, 'Zbierz nowe dane'); await set(p, i, { m: 12 }); },
   ubranie: async (p, i) => { await set(p, i, { t: 30, c: 0 }); await set(p, i, { t: 22, c: 6 }); },
   'trzy-gatunki': async (p, i) => { await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(1, { timeout: 40000 }); await klik(p, i, 'Płetwa i masa'); await klik(p, i, 'Run'); await expect(p.locator('#z-' + i + ' .zad.ok')).toHaveCount(2, { timeout: 40000 }); },
   klienci: async (p, i) => { await set(p, i, { x1: 4, y1: 14, x2: 17, y2: 19, x3: 7, y3: 58 }); },
@@ -231,4 +237,13 @@ test('propagacja wsteczna: macierze, drogi i trącenie dają to samo', async ({ 
 test('bez zgięć figura znika, a z kolanami zgadza się z prawdą', async ({ page }) => {
   await page.goto(url('index.html') + '#przyklad-trojkat'); const zle = async () => +(await page.locator('#r-trojkat').innerText()).match(/część mapy: (\d+)%/)[1];
   expect(await zle()).toBeLessThan(4); await klik(page, 'trojkat', 'Bez zgięć'); expect(await zle()).toBeGreaterThan(50);
+});
+test('koniec nauki: na nauce błąd spada dalej, na walidacji rośnie', async ({ page }) => {
+  await page.goto(url('index.html') + '#przyklad-kiedy-przestac'); const bledy = async () => { const t = (await page.locator('#r-kiedy-przestac').innerText()).replace(/,/g, '.'); return [+t.match(/Nauka \(80 paczek\): ([\d.]+)/)[1], +t.match(/Walidacja \(60 paczek\): ([\d.]+)/)[1]]; };
+  await set(page, 'kiedy-przestac', { k: 600 }); const koniec = await bledy(); await klik(page, 'kiedy-przestac', 'Wróć do najlepszego kroku'); const najlepszy = await bledy();
+  expect(koniec[0]).toBeLessThan(najlepszy[0]); expect(koniec[1]).toBeGreaterThan(2 * najlepszy[1]);
+});
+test('sprawdzian otwiera się raz i zamyka próg', async ({ page }) => {
+  await page.goto(url('index.html') + '#przyklad-sprawdzian-i-decyzja'); await set(page, 'sprawdzian-i-decyzja', { prog: 20 }); await klik(page, 'sprawdzian-i-decyzja', 'Otwórz sprawdzian');
+  await expect(page.locator('#s-sprawdzian-i-decyzja-prog')).not.toBeVisible(); await expect(page.locator('#ex-sprawdzian-i-decyzja').getByRole('button', { name: 'Otwórz sprawdzian' })).not.toBeVisible();
 });

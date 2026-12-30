@@ -40,7 +40,7 @@ Planowane przykłady są w `site/rozdzialy/spis.js`. Większość tych z częśc
 | E-07 | Dwie cechy | E-01, E-04 | ✅ |
 | E-08 | Tak czy nie, w procentach | E-02, E-07 | ✅ |
 | E-09 | Warstwy | E-05, E-06, E-07, E-08 | ✅ |
-| E-10 | Nowe dane | E-09 | 🔜 |
+| E-10 | Od problemu do decyzji (dawniej „Nowe dane”) | E-03, E-08, E-09 | ✅ |
 | E-11 | Wiele odpowiedzi | E-08, E-09 | ✅ |
 | E-12 | Tokeny i wektory | E-03, E-07 | 🔜 |
 | E-13 | Podobieństwo | E-07, E-12 | 🔜 |
@@ -81,3 +81,4 @@ Tu trafiają uwagi z czytania, każda z numerem rozdziału albo przykładu.
 | U-22 | Kółka w środku, kwadraciki dookoła: jeden przykład opisany od A do Z, z budową sieci z rysunku i z nauką | #kolka (Z.1–Z.4), program w Javie | ✅ |
 | U-23 | Rzeczywiste scenariusze dla tego układu i odpowiedź, czy takie sieci mają sens | Z.5 i punkty 8–9 na #kolka | ✅ |
 | U-24 | Przechylić kartkę neuronu z widoku z boku (kolano) na widok z góry (prosta) | Z.1 | ✅ |
+| U-25 | Kompletny scenariusz od problemu do decyzji w jednym rozdziale: po co, dane, projekt sieci, nauka, walidacja, koniec nauki, przypadki niedouczenia i przeuczenia z przyczynami, sprawdzian, praca | rozdział 10 (10.1–10.6), odnośnik w rozdziale 3 | ✅ |
