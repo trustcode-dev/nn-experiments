@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<title>Warsztat sieci</title>
+<meta name="claude:search" content="Kreator sieci neuronowej po polsku. Suwakami ustawiasz liczbę wejść, warstw i neuronów, narzędzie przygotowuje dane do nauki, walidacji, sprawdzianu i pracy, uczy sieć na oczach czytelnika i mówi, czy działa. Ma schemat sieci z rachunkiem każdego neuronu, mapę odpowiedzi, wykres błędu, tabelę pomyłek i partię nowych przypadków. Podobny do neural network playground.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Literata:opsz,wght@7..72,400;7..72,600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/ksiazka.css">
+<style>
+body{font:16px/1.5 var(--ui)}
+.czolo-w{max-width:1112px;margin:auto;padding:28px 16px 24px}.czolo-w h1{font-size:clamp(36px,6vw,60px)}.czolo-w p{margin-top:10px;max-width:60ch;color:var(--soft)}
+.uklady{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin:14px -4px 0}.uklady button{flex:none}
+.etapw{padding:clamp(24px,3vw,40px) 16px;border-top:3px solid var(--ink)}.etapw:nth-of-type(odd){background:var(--pole)}
+.etapw>div{max-width:1080px;margin:auto}.etapw h2{font-size:clamp(26px,4vw,34px)}.etapw h2+p{margin-top:6px;max-width:64ch;color:var(--soft)}
+.dwa{display:grid;gap:14px;margin-top:16px;grid-template-columns:minmax(0,1fr);align-items:start}@media(min-width:820px){.dwa{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.karta{border:1px solid var(--line)}.karta h3+*{margin-top:8px}.lab{font-size:14px;color:var(--soft);margin-top:12px}
+.licznik{font:600 17px/1.45 var(--tyt);margin-top:14px;overflow-wrap:anywhere}
+.podzial{display:grid;grid-template-columns:minmax(0,3fr) minmax(88px,1fr) minmax(88px,1fr);gap:3px;margin-top:12px}.podzial div{padding:10px 8px;color:var(--inv);font-size:13.5px;line-height:1.25;background:var(--yes)}.podzial div:nth-child(2){background:var(--knee)}.podzial div:nth-child(3){background:var(--hot)}.podzial b{display:block;font:700 21px var(--tyt)}
+.scroll{overflow-x:auto}.dane td,.dane th{padding:6px 8px 6px 0;font-size:14px;white-space:nowrap}
+.stan{font-weight:600;margin-top:10px;min-height:48px}.klucz{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft);margin-top:8px}.klucz i{display:inline-block;width:16px;height:4px;vertical-align:4px;margin-right:5px}
+.osie{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;font-size:14px}.osie[hidden]{display:none}select{width:100%;min-height:44px;font:600 16px var(--ui);background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:0 8px}select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.zgoda{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;min-height:44px;margin-top:10px;font-size:15px}.zgoda input{width:22px;height:22px;accent-color:var(--hot);margin:0}
+.werdykt{font:700 clamp(26px,5vw,38px)/1.1 var(--tyt)}.werdykt.nie{color:var(--neg)}.werdykt.tak{color:var(--yes)}
+.pasy{display:grid;gap:10px;margin-top:14px}.pas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:15px}.pas span:last-of-type{font-weight:600}.pas u{grid-column:1/-1;height:12px;background:var(--pole);border:1px solid var(--line);border-radius:4px;position:relative;text-decoration:none}.pas u i{position:absolute;inset:0 auto 0 0;background:var(--yes);border-radius:3px}.pas u s{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--hot)}
+.odp{font:700 clamp(28px,6vw,42px)/1.1 var(--tyt);color:var(--hot)}.rada{margin-top:10px}.bledny{color:var(--neg);font-weight:600}
+#blad{overflow:visible}#test{justify-content:center}
+#siec [data-n]{cursor:pointer}#siec [data-n]:focus-visible{outline:3px solid var(--hot)}
+</style>
+</head><body>
+<header id="pasek"><a id="gdzie" href="index.html">← Sieci przez eksperymenty</a></header>
+<main>
+<div class="czolo-w"><h1>Warsztat sieci</h1><p>Zbuduj sieć suwakami, daj jej dane, naucz ją i sprawdź, czy naprawdę działa. Dane powstają z wymyślonych reguł, więc zawsze znamy prawdziwą odpowiedź.</p>
+<p class="lab">Gotowe układy na początek</p><div class="uklady" id="uklady"></div><p id="opis-ukladu" style="color:var(--ink);font-weight:600" aria-live="polite"></p></div>
+
+<section class="etapw" aria-labelledby="h1s"><div><h2 id="h1s">1. Sieć</h2><p>Ile liczb wchodzi, ile neuronów liczy po drodze. Dotknij neuronu, żeby zobaczyć jego rachunek.</p>
+<div class="dwa"><div class="karta"><h3>Budowa</h3><div id="suwaki-sieci"></div><p class="lab">Zgięcie w neuronach środkowych</p><div class="rzad" id="zgiecia" style="margin-top:6px"></div><p class="licznik" id="licznik"></p><p class="lab" id="licznik-opis"></p></div>
+<div class="karta"><h3>Schemat</h3><svg id="siec" role="group" aria-label="Schemat sieci"></svg><div class="klucz"><span><i style="background:var(--knee)"></i>waga dodatnia</span><span><i style="background:var(--neg)"></i>waga ujemna</span><span>grubsza kreska = silniejsza waga</span></div>
+<div id="neuron" class="rach" style="margin-top:14px"></div></div></div></div></section>
+
+<section class="etapw" aria-labelledby="h2s"><div><h2 id="h2s">2. Dane</h2><p>Wybierz zadanie. Przykłady dzielą się od razu na trzy zestawy, które się nie mieszają.</p>
+<div class="dwa"><div class="karta"><h3>Zadanie</h3><div class="rzad" id="zadania"></div><p id="regula" style="margin-top:12px"></p><div id="suwaki-danych"></div><div class="rzad"><button id="nowe-dane">Wylosuj inne dane</button></div></div>
+<div class="karta"><h3>Trzy zestawy</h3><div class="podzial" id="podzial"></div><div class="rzad" id="zestawy"></div><p class="lab" id="zestaw-opis"></p><div class="scroll"><table class="dane" id="tabela"></table></div><p class="lab" id="rozklad"></p></div></div></div></section>
+
+<section class="etapw" aria-labelledby="h3s"><div><h2 id="h3s">3. Nauka</h2><p>Wagi zmieniają się tylko na zestawie do nauki. Walidacja podpowiada, kiedy przestać.</p>
+<div class="dwa"><div class="karta"><h3>Błąd w czasie</h3><svg id="blad" role="img" aria-label="Błąd na danych do nauki i na walidacji"></svg><div class="klucz"><span><i style="background:var(--yes)"></i>nauka</span><span><i style="background:var(--knee)"></i>walidacja</span><span><i style="background:var(--hot)"></i>najlepszy moment</span></div>
+<p class="stan" id="stan" aria-live="polite"></p><div class="rzad"><button id="ucz" style="background:var(--hot);border-color:var(--hot);color:var(--inv);flex:2 1 120px">Ucz sieć</button><button id="jedna">Jedna epoka</button><button id="od-nowa">Od nowa</button><button id="inny-los">Inne wagi startowe</button></div>
+<div id="suwaki-nauki"></div><label class="zgoda"><input type="checkbox" id="stop"><span>Zatrzymaj, gdy walidacja przestaje się poprawiać, i wróć do najlepszych wag</span></label></div>
+<div class="karta"><h3>Co sieć odpowiada</h3><svg id="mapa" role="img" aria-label="Mapa odpowiedzi sieci"></svg><div class="klucz" id="mapa-klucz"></div><div class="osie" id="osie"><label>oś pozioma<select id="os-x"></select></label><label>oś pionowa<select id="os-y"></select></label></div><p class="lab" id="mapa-opis"></p></div></div></div></section>
+
+<section class="etapw" aria-labelledby="h4s"><div><h2 id="h4s">4. Weryfikacja</h2><p>Najpierw ustal, jaki wynik uznasz za dobry. Potem jeden raz otwórz zestaw, którego sieć nie widziała.</p>
+<div class="dwa"><div class="karta"><h3>Wymaganie</h3><div id="suwaki-testu"></div><div class="rzad"><button id="test" class="glowny">Zrób sprawdzian</button></div><p class="stan" id="test-stan" aria-live="polite"></p></div>
+<div class="karta" id="wynik-testu"></div></div></div></section>
+
+<section class="etapw" aria-labelledby="h5s"><div><h2 id="h5s">5. Praca</h2><p>Wagi są zamrożone. Sieć dostaje nowe przypadki bez podpisów i odpowiada sama.</p>
+<div class="dwa"><div class="karta"><h3>Twój przypadek</h3><div id="suwaki-pracy"></div></div>
+<div class="karta"><h3>Odpowiedź</h3><div id="odpowiedz"></div></div></div>
+<div class="karta" style="margin-top:14px"><h3>Partia dziesięciu nowych przypadków</h3><div class="scroll"><table class="dane" id="partia"></table></div><div class="rzad"><button id="nowa-partia">Nowa partia</button><button id="prawda">Pokaż prawdziwe odpowiedzi</button></div><p class="stan" id="partia-stan" aria-live="polite"></p></div></div></section>
+</main>
+<script src="js/narzedzia.js"></script>
+<script src="js/warsztat.js"></script>
+</body></html>

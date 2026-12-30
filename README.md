@@ -6,6 +6,7 @@ Interaktywna książka o sieciach neuronowych: od wzoru prostej do małego model
 site/
   index.html          okładka, spis treści i czytnik
   playground.html     Laboratorium: mała sieć, nauka i sprawdzanie
+  warsztat.html       Warsztat: dowolna sieć z suwaków, dane, nauka, sprawdzian i praca
   rozdzialy/
     spis.js           spis treści: części, rozdziały, zależności, planowane przykłady
     01-prosta.js …    treść rozdziałów, każdy w osobnym pliku
@@ -25,6 +26,7 @@ site/
     _szablon.js       wzór nowego rozdziału i przykładu
   js/ksiazka.js       silnik: nawigacja, przykłady, zadania, postęp
   js/narzedzia.js     liczby po polsku, wykresy, mapy, schematy sieci, ikony
+  js/warsztat.js      silnik warsztatu: sieć o dowolnych rozmiarach, zadania i dane
   css/ksiazka.css
 WYMAGANIA.md          zasady, rozdziały, uwagi
 tests/                testy w przeglądarce
