@@ -55,7 +55,7 @@ Ksiazka.rozdzial('wiele-odpowiedzi', {
         { tresc: 'Dziób: naucz sieć trafiać co najmniej 325 z 342 ptaków.', podpowiedz: 'Naciśnij Run i poczekaj około stu kroków.', wniosek: 'Dziewięć liczb wystarczy na ponad 95% prawdziwych ptaków.', gotowe: ({ s }) => s.k === 'dziob' && trafG(s) >= 325 },
         { tresc: 'Płetwa i masa: ucz co najmniej 200 kroków i sprawdź w tabeli, które gatunki sieć myli.', podpowiedz: 'Zmień pomiary, naciśnij Run i patrz na wiersz „maskowy”.', wniosek: 'Sieć prawie nie rozpoznaje maskowych, bo z ciała wyglądają jak Adeli. Brakuje cechy, a nie nauki.', gotowe: ({ s }) => s.k === 'cialo' && s.n >= 200 }],
     } },
-    `<p class="zrodlo">Dane: palmerpenguins (Horst, Hill, Gorman 2020), pomiary: Gorman, Williams, Fraser (2014), licencja CC0. Sieć jest tu sprawdzana na tych samych ptakach, na których się uczyła. Dlaczego to za mało, wyjaśni rozdział <a href="#rozdzial-nowe-dane">Nowe dane</a>.</p>
+    `<p class="zrodlo">Dane: palmerpenguins (Horst, Hill, Gorman 2020), pomiary: Gorman, Williams, Fraser (2014), licencja CC0. Sieć jest tu sprawdzana na tych samych ptakach, na których się uczyła. Dlaczego to za mało, wyjaśni rozdział <a href="#rozdzial-nowe-dane">Od problemu do decyzji</a>.</p>
 <h2>Most do modeli językowych</h2>
 <p>Model językowy kończy się dokładnie tak samo. Różnica polega na liczbie neuronów wyniku: zamiast trzech gatunków ma po jednym na każdy token, czyli słowo albo jego kawałek. Zwykle to dziesiątki albo setki tysięcy. Pytanie brzmi: <b>w którym obszarze leży teraz to zdanie</b>, a softmax rozdziela procenty między następne słowa.</p>
 <h2>To samo w Javie</h2>

@@ -22,10 +22,9 @@ Ksiazka.spis([
       ['Fałszywy alarm czy przeoczenie?', 'Przesuwasz próg i wybierasz, która pomyłka jest gorsza.']] },
     { id: 'warstwy', nazwa: 'Warstwy', wymaga: ['suma', 'lancuch', 'dwie-cechy', 'procenty'], opis: 'Z kresek powstają wyspy, a z wysp dowolne kształty.', planowane: [
       ['Kula w sześcianie', 'Trzy cechy i bryła z płaskich ścianek.']] },
-    { id: 'nowe-dane', nazwa: 'Nowe dane', wymaga: ['warstwy'], opis: 'Skąd wiadomo, że sieć zrozumiała, a nie wykuła na pamięć.', planowane: [
+    { id: 'nowe-dane', nazwa: 'Od problemu do decyzji', wymaga: ['krok', 'procenty', 'warstwy'], opis: 'Cały cykl życia modelu na jednym przykładzie: po co, z jakich danych, kiedy przestać uczyć i czy wolno go użyć.', planowane: [
       ['Splątane czy wymieszane', 'Dwa rodzaje bałaganu: jeden da się rozdzielić, drugi nie.'],
-      ['Czysty los', 'Etykiety z rzutu monetą: 100% na znanych danych i 50% na nowych.'],
-      ['Brakująca cecha', 'Ciśnienie, które nagle rozdziela wymieszane dni.']] },
+      ['Czysty los', 'Etykiety z rzutu monetą: 100% na znanych danych i 50% na nowych.']] },
     { id: 'wiele-odpowiedzi', nazwa: 'Wiele odpowiedzi', wymaga: ['procenty', 'warstwy'], opis: 'Kilka neuronów na końcu i procenty, które sumują się do stu.', planowane: [
       ['Cyfry z kratek', 'Rysujesz cyfrę na siatce, a sieć zgaduje którą.']] },
     { id: 'grupowanie', nazwa: 'Grupowanie bez podpowiedzi', wymaga: ['blad', 'dwie-cechy', 'procenty'], opis: 'Komputer sam znajduje skupiska, gdy nikt nie podpisał danych.', planowane: [

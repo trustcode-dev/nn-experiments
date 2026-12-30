@@ -74,7 +74,7 @@ const Ksiazka = (() => {
   }
 
   // co się w przykładzie dzieje z wagami; objaśnienie w 3.2
-  const ETAP = { reka: 'nauka, wagi ustawiasz Ty', uczy: 'nauka, wagi ustawia komputer', praca: 'praca, wagi są gotowe', miara: 'nauka, mierzymy pomyłkę', wszystkie: 'nauka, sprawdzian i praca po kolei', quiz: 'sprawdzasz siebie', opowiesc: 'bez wag, sama opowieść', rozmiar: 'przed nauką, wybieramy wielkość sieci' };
+  const ETAP = { reka: 'nauka, wagi ustawiasz Ty', uczy: 'nauka, wagi ustawia komputer', praca: 'praca, wagi są gotowe', miara: 'nauka, mierzymy pomyłkę', wszystkie: 'nauka, sprawdzian i praca po kolei', quiz: 'sprawdzasz siebie', opowiesc: 'bez wag, sama opowieść', rozmiar: 'przed nauką, wybieramy wielkość sieci', plan: 'przed nauką, wag jeszcze nie ma', sprawdzian: 'sprawdzian, wagi stoją' };
 
   // --- rozdział ---
   function stronaRozdzialu(r) {

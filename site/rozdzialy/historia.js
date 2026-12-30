@@ -148,6 +148,7 @@ Ksiazka.tlo({
   'dwie-cechy': 'Taki neuron, i to uczący się sam, pokazał w 1958 roku Frank Rosenblatt. Nazwał go perceptronem. Możesz go uruchomić na stronie z historią.',
   procenty: 'Krzywą S wymyślił w XIX wieku Pierre-François Verhulst, żeby opisać wzrost ludności. Mierzenie niespodzianki logarytmem to pomysł Claude’a Shannona z 1948 roku.',
   warstwy: 'Zadanie ze schodami, czyli XOR, stało się sławne dzięki książce Minsky’ego i Paperta z 1969 roku. Uznano je za dowód słabości sieci, choć druga warstwa je rozwiązuje.',
+  'nowe-dane': 'Sprawdzanie modelu na odłożonych danych uporządkował w 1974 roku statystyk Mervyn Stone. O tym, kiedy dokładnie przerwać naukę sieci, Lutz Prechelt napisał w 1998 roku pracę „Early Stopping, But When?”.',
   'wiele-odpowiedzi': 'Nazwę softmax wprowadził około 1990 roku John Bridle. W tym samym czasie zespół Yanna LeCuna uczył sieć czytać odręczne cyfry.',
   grupowanie: 'Ideę opisał w 1956 roku Hugo Steinhaus. Rok później niezależnie zrobił to Stuart Lloyd w firmie telefonicznej, ale opublikował pracę dopiero w 1982 roku.',
   rodzaje: 'Uczenie z nagrodami rozwinęli od lat 80. Richard Sutton i Andrew Barto. Zgadywanie następnej litery to z kolei stara zabawa Claude’a Shannona, który mierzył nią przewidywalność języka.',

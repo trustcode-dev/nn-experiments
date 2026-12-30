@@ -45,7 +45,8 @@ Ksiazka.rozdzial('krok', {
 <p>Do tej pory model tylko się uczył. W prawdziwym zastosowaniu to dopiero początek, a dalsze etapy rządzą się innymi prawami:</p>
 <table><tr><th></th><th>nauka</th><th>sprawdzian</th><th>praca</th></tr><tr><td>co dostaje</td><td>paragony z ceną</td><td>inne paragony z ceną</td><td>same kilometry</td></tr><tr><td>czy liczymy błąd</td><td>tak</td><td>tak</td><td>nie, prawdy nie znamy</td></tr><tr><td>czy wagi się zmieniają</td><td><b>tak</b></td><td>nie</td><td>nie</td></tr><tr><td>jak często</td><td>tysiące kroków</td><td>co jakiś czas</td><td>przy każdym pytaniu</td></tr></table>
 <p>Najważniejszy jest trzeci wiersz. Poza nauką wagi są <b>zamknięte na kłódkę</b>. Model, który pracuje, tylko podstawia liczby do gotowego wzoru.</p>
-<p>Na sprawdzian trzeba odłożyć osobne paragony. Gdyby pytać o te same, na których model się uczył, nie wiedzielibyśmy, czy zrozumiał cennik, czy po prostu zapamiętał kwoty.</p>`,
+<p>Na sprawdzian trzeba odłożyć osobne paragony. Gdyby pytać o te same, na których model się uczył, nie wiedzielibyśmy, czy zrozumiał cennik, czy po prostu zapamiętał kwoty.</p>
+<p>Skąd wiadomo, kiedy skończyć naukę, i co dzieje się przed nią i po niej, pokazuje na jednym przykładzie rozdział <a href="#rozdzial-nowe-dane">Od problemu do decyzji</a>.</p>`,
     { przyklad: {
       id: 'trzy-etapy', etap: 'wszystkie', nazwa: 'Nauka, sprawdzian, praca', rysunek: 'Prosta modelu z paragonami widocznymi na danym etapie',
       pytanie: 'Model pracuje już od miesiąca i wycenił tysiąc kursów. O ile zmieniła się przez ten czas jego waga?',

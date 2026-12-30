@@ -72,7 +72,7 @@ Ksiazka.dodatek('matematyka', {
 <tr><td><a href="#rozdzial-dwie-cechy">7</a></td><td>wiele wejść</td><td>w₁x₁ + w₂x₂ + … + b</td></tr>
 <tr><td><a href="#rozdzial-procenty">8</a></td><td>pewność zamiast liczby</td><td>1 : (1 + e⁻ᶻ) i −ln p</td></tr>
 <tr><td><a href="#rozdzial-warstwy">9</a></td><td>warstwa na warstwie</td><td>φ(W₂ · φ(W₁ · x))</td></tr>
-<tr><td><a href="#rozdzial-nowe-dane">10</a></td><td>sprawdzian na nowych danych</td><td>błąd w nauce i błąd na teście (w planie)</td></tr>
+<tr><td><a href="#rozdzial-nowe-dane">10</a></td><td>sprawdzian na nowych danych</td><td>błąd na nauce i błąd na walidacji</td></tr>
 <tr><td><a href="#rozdzial-wiele-odpowiedzi">11</a></td><td>wiele odpowiedzi</td><td>softmax</td></tr>
 <tr><td><a href="#rozdzial-grupowanie">12</a></td><td>dane bez odpowiedzi</td><td>odległość od środka</td></tr>
 <tr><td><a href="#rozdzial-rodzaje">13</a></td><td>inne źródła poprawki</td><td>następne słowo, nagroda</td></tr></table>
