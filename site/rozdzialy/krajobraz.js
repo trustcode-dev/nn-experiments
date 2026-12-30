@@ -50,13 +50,26 @@ const OPIS7 = [
   ['miliardy wymiarów', 'nie ma jak jej narysować', 'sam błąd krok po kroku', 'widać tylko drogę, a krajobrazu wcale']];
 // K.8
 const PR8 = (() => { const r = N.los(9); return Zc.pl.map((v, i) => [v, Zc.dl[i], Zc.ma[i]]).filter(() => r() < .16); })();
+// K.9: trzy sposoby z tego samego miejsca. Krzywizna [ww, wv, vv] to nachylenia nachyleń
+const TER9 = {
+  misa: { n: 'Miska', z: [-1, 2, 1], st: [-.6, 1.6], tempo: .1, E: (u, v) => E2('plet', u, v), G: (u, v) => G2('plet', u, v), H: () => [2, 2 * PARY.plet.r, 2], dno: DNO2('plet') },
+  rynna: { n: 'Rynna', z: [-1, 2, 1], st: [1.7, 1], tempo: .1, E: (u, v) => E2('cale', u, v), G: (u, v) => G2('cale', u, v), H: () => [2, 2, 2], dno: DNO2('cale') },
+  gory: { n: 'Dwie warstwy', z: [-2, 2, 1], st: [-1, 1.5], tempo: .01, E: (w, v) => E5({ kol: 0 }, w, v), G: (w, v) => G5({ kol: 0, w, v }), H: (w, v) => { const d = 2 * (v * w * xx - xy); return [2 * xx * v * v, 2 * xx * v * w + d, 2 * xx * w * w]; }, dno: DNO5 } };
+const SPOS = [['zwykłe kroki', N.KOL[0]], ['skok do dołka', N.KOL[3]], ['Adam', N.KOL[2]]], start9 = (t, p) => ({ t, drogi: [[[...p]], [[...p]], [[...p]]], m: [0, 0], q: [0, 0], stop: [0, 0, 0] });
+const krok9 = s => { const T = TER9[s.t]; s.drogi.forEach((d, i) => {
+  if (s.stop[i]) return; const [w, v] = d[d.length - 1], g = T.G(w, v), n = d.length; if (Math.hypot(...g) < .01) { s.stop[i] = 1; return; }
+  if (i === 0) d.push([w - T.tempo * g[0], v - T.tempo * g[1]]);
+  else if (i === 1) { const h = T.H(w, v), D = h[0] * h[2] - h[1] * h[1]; if (Math.abs(D) < 1e-9) { s.stop[i] = 2; return; } d.push([w - (h[2] * g[0] - h[1] * g[1]) / D, v - (h[0] * g[1] - h[1] * g[0]) / D]); }
+  else { s.m = s.m.map((x, k) => .9 * x + .1 * g[k]); s.q = s.q.map((x, k) => .999 * x + .001 * g[k] ** 2); d.push([w, v].map((x, k) => x - .05 * (s.m[k] / (1 - .9 ** n)) / (Math.sqrt(s.q[k] / (1 - .999 ** n)) + 1e-8))); }
+}); };
+const gdzie9 = (s, i) => { const T = TER9[s.t], p = s.drogi[i][s.drogi[i].length - 1]; return T.E(...p) < T.dno + .005 ? 'dołek' : s.stop[i] === 2 ? 'nie rusza' : s.drogi[i].length > 1 && Math.hypot(...T.G(...p)) < .02 ? 'siodło' : s.drogi[i].length > 1 ? 'w drodze' : 'start'; };
 Ksiazka.dodatek('krajobraz', {
   nr: 'K', nazwa: 'Krajobraz błędu',
   wstep: 'Skąd bierze się kształt krzywej błędu, kiedy jest parabolą, a kiedy górami, i skąd komputer wie, że schodzi. Wszystko na 342 prawdziwych pingwinach.',
   tresc: [
-    `<p>Ta strona rozwija rozdziały <a href="#rozdzial-blad">Błąd</a>, <a href="#rozdzial-krok">Nachylenie i krok</a>, <a href="#rozdzial-lancuch">Łańcuch</a> i <a href="#rozdzial-warstwy">Warstwy</a>. Przykłady K.1–K.4 zrozumiesz po rozdziale 3, a K.5–K.8 po rozdziale 9.</p>
+    `<p>Ta strona rozwija rozdziały <a href="#rozdzial-blad">Błąd</a>, <a href="#rozdzial-krok">Nachylenie i krok</a>, <a href="#rozdzial-lancuch">Łańcuch</a> i <a href="#rozdzial-warstwy">Warstwy</a>. Przykłady K.1–K.4 zrozumiesz po rozdziale 3, a K.5–K.9 po rozdziale 9.</p>
 <h2>Krótkie odpowiedzi</h2>
-<ul><li><b>Czy zawsze kwadrat?</b> Nie. Miarę błędu wybiera człowiek.</li><li><b>Czy zawsze parabola?</b> Tylko gdy miarą jest kwadrat, a model jest prostą w swoich wagach.</li><li><b>Po co styczna?</b> To jedyne, co komputer wie o krzywej w miejscu, w którym stoi.</li><li><b>Skąd wiadomo, że dolina jest blisko?</b> Nachylenie zbliża się do zera, a błąd prawie przestaje maleć. Czy to najniższa dolina, nie wiadomo.</li><li><b>Czy liczy się liczba wejść i warstw?</b> Tak, ale inaczej. Wejścia dokładają wymiary, a warstwy i kolana psują kształt miski.</li><li><b>Czy to powierzchnia 3D, jak dywan?</b> Dokładnie tylko przy dwóch wagach. Dalej są przekroje i cienie czegoś, czego nie da się narysować (K.7).</li></ul>
+<ul><li><b>Czy zawsze kwadrat?</b> Nie. Miarę błędu wybiera człowiek.</li><li><b>Czy zawsze parabola?</b> Tylko gdy miarą jest kwadrat, a model jest prostą w swoich wagach.</li><li><b>Po co styczna?</b> To jedyne, co komputer wie o krzywej w miejscu, w którym stoi.</li><li><b>Skąd wiadomo, że dolina jest blisko?</b> Nachylenie zbliża się do zera, a błąd prawie przestaje maleć. Czy to najniższa dolina, nie wiadomo.</li><li><b>Czy liczy się liczba wejść i warstw?</b> Tak, ale inaczej. Wejścia dokładają wymiary, a warstwy i kolana psują kształt miski.</li><li><b>Czy można od razu skoczyć do dołka?</b> Przy jednej misce tak, jednym rachunkiem. W sieci skok bywa zdradliwy i za drogi (K.9).</li><li><b>Czy to powierzchnia 3D, jak dywan?</b> Dokładnie tylko przy dwóch wagach. Dalej są przekroje i cienie czegoś, czego nie da się narysować (K.7).</li></ul>
 <h2>Czy to zawsze kwadrat i zawsze parabola?</h2>
 <p>Zadanie: przewidzieć masę pingwina z długości płetwy. Model ma jedno pokrętło, <b>a</b>: ile kilogramów przybywa na każdy centymetr płetwy. Liczymy od średniego ptaka (płetwa 20,1 cm, masa 4,2 kg), dzięki czemu przesunięcie nie jest potrzebne.</p>
 <p>Każdy pingwin ma własną krzywą błędu. Krzywa, po której schodzi nauka, to ich średnia. Zacznij od jednego ptaka i dokładaj następne.</p>`,
@@ -270,7 +283,37 @@ Ksiazka.dodatek('krajobraz', {
         { tresc: 'Połóż płaszczyznę modelu zupełnie poziomo.', podpowiedz: 'Płaszczyzna jest pozioma, gdy żadna cecha niczego nie zmienia.', wniosek: 'Obie wagi 0: każdy pingwin dostaje średnią masę. Na mapie błędu to zwykły punkt na zboczu.', gotowe: ({ s }) => s.u === 0 && s.v === 0 },
         { tresc: 'Zejdź kulką na dno krokami nauki i patrz na dolny rysunek.', podpowiedz: 'Naciśnij Run.', wniosek: 'Kulka stanęła, a płaszczyzna przeszła przez środek chmury. To jedno zdarzenie na dwóch rysunkach.', gotowe: ({ s }) => s.t.length > 0 && E2('plet', s.u, s.v) < DNO2('plet') + .002 }],
     } },
-    `<h2>Dlaczego w takich górach w ogóle da się uczyć</h2>
+    `<h2>Czy można od razu skoczyć do dołka?</h2>
+<p>Skoro znamy wzór na parabolę, po co schodzić po kawałku? Na dnie nachylenie jest zerem, więc wystarczy rozwiązać równanie. Dla jednej wagi i 342 pingwinów:</p>
+<p class="r">2 · ${N.f(A)} · a − ${N.f(2 * B)} = 0, czyli a = ${N.f(B / A)}</p>
+<p>Ani jednego kroku nauki, a wynik dokładny. Tak naprawdę liczy się zwykłą regresję. Przy dwóch wagach są dwa równania z dwiema niewiadomymi i też wystarcza jeden skok.</p>
+<p>W sieci krajobraz nie jest jedną miską, ale można <b>udawać</b>, że w pobliżu jest: dopasować miskę do nachylenia i krzywizny w miejscu, w którym stoisz, skoczyć do jej dołka i powtórzyć. To <b>metoda Newtona</b>. Krzywizna mówi, jak szybko zmienia się samo nachylenie.</p>
+<p>Trzeci zawodnik, <b>Adam</b>, krzywizny nie zna. Pamięta ostatnie nachylenia, wygładza je i dobiera długość kroku osobno dla każdej wagi. Tak lub bardzo podobnie uczy się większość dużych modeli.</p>`,
+    { przyklad: {
+      id: 'skok', etap: 'uczy', nazwa: 'Trzy sposoby z jednego miejsca', rysunek: 'Mapa błędu z drogami trzech metod: zwykłe kroki, skok do dołka i Adam',
+      pytanie: 'Metoda szuka miejsca, w którym nachylenie jest zerem. Czy to zawsze musi być dołek?',
+      odpowiedz: 'Nie. Na siodle nachylenie też jest zerem. Skok nie odróżnia jednego od drugiego, więc z niektórych miejsc ląduje dokładnie na siodle, i to z dużym błędem.',
+      stan: { ...start9('misa', TER9.misa.st), n: 0 },
+      suwaki: [], przyciski: [...Object.keys(TER9).map(t => ({ napis: TER9[t].n, klik: c => { c.stop(); Object.assign(c.s, start9(t, TER9[t].st), { n: 0 }); }, wcisniety: c => c.s.t === t })), { napis: 'Jeden ruch', klik: ({ s }) => { krok9(s); s.n++; } }, { napis: c => c.biegnie ? 'Pauza' : 'Run', klik: c => c.biegnij(() => { krok9(c.s); c.s.n++; return c.s.n < 150 && c.s.stop.some(x => !x); }, 70) }],
+      obrazy: [['czas', 'Błąd po każdym ruchu', 'Błąd trzech metod w kolejnych ruchach', 'caly']],
+      dotyk(c, x, y) { c.stop(); Object.assign(c.s, start9(c.s.t, [Math.round(x * 20) / 20, Math.round(y * 20) / 20]), { n: 0 }); },
+      rysuj({ s, svg, o }) {
+        const T = TER9[s.t], g = s.t === 'gory';
+        N.mapa(svg, { h: 360, x: T.z, y: T.z, xl: g ? 'w' : 'w₁', yl: g ? 'v' : 'w₂', tlo: (x, y) => { if (g) return barwa(T.E(x, y), DNO5, 150); const e = T.E(x, y) - T.dno; return e < .6 ? [0, .75 - e * 1.1] : [1, Math.min(.7, Math.log(e / .6) / 4)]; }, rysuj: q => (g ? [.25, 1, 5, 30] : [.02, .15, .6, 1.8, 4].map(v => v + T.dno)).map(v => q.kontur((x, y) => T.E(x, y) - v, 'var(--soft)', 1.1)).join('') + (g ? N.napis(q.X(0), q.Y(0) + 24, 'siodło', 'middle', 'font-weight:600') : '') + s.drogi.map((d, i) => `<polyline points="${d.map(p => q.X(p[0]).toFixed(1) + ',' + q.Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${SPOS[i][1]}" stroke-width="3" stroke-linejoin="round"/>` + (i === 1 ? d.map(p => N.kropka(q.X(p[0]), q.Y(p[1]), 4, SPOS[i][1])).join('') : '')).join('') + N.kropka(q.X(s.drogi[0][0][0]), q.Y(s.drogi[0][0][1]), 6, 'var(--card)', 'stroke="var(--ink)" stroke-width="2.5"') + s.drogi.map((d, i) => { const p = d[d.length - 1]; return N.znak(i, q.X(p[0]), q.Y(p[1]), 8, SPOS[i][1]); }).join('') });
+        const e0 = Math.max(1, T.E(...s.drogi[0][0])), k = ladna(e0 / 2), M = Math.max(20, Math.ceil(s.n / 20) * 20);
+        N.wykres(o.czas, { h: 220, x: [0, M, M / 4], y: [0, 2 * k, k], xl: 'ruchy', yl: 'błąd', rysuj: q => s.drogi.map((d, i) => `<path d="${d.map((p, j) => (j ? 'L' : 'M') + q.X(j).toFixed(1) + ' ' + q.Y(T.E(...p)).toFixed(1)).join('')}" fill="none" stroke="${SPOS[i][1]}" stroke-width="3.5" stroke-linejoin="round"/>` + N.znak(i, q.X(d.length - 1), q.Y(T.E(...d[d.length - 1])), 6, SPOS[i][1])).join('') });
+      },
+      rachunek({ s }) { const T = TER9[s.t]; return `<table class="licz"><tr><th>sposób</th><th>ruchy</th><th>błąd</th><th>gdzie</th></tr>${s.drogi.map((d, i) => `<tr><td><b style="color:${SPOS[i][1]}">${SPOS[i][0]}</b></td><td>${d.length - 1}</td><td>${N.f(T.E(...d[d.length - 1]), 2)}</td><td>${gdzie9(s, i)}</td></tr>`).join('')}</table><p>Kółko: zwykłe kroki. Kwadrat: skok. Trójkąt: Adam. Dno ma błąd ${N.f(T.dno, 2)}.</p>${{ misa: '<p>To prawdziwa miska, więc udawanie niczego nie psuje i jeden skok wystarcza.</p>', rynna: '<p>Ta sama płetwa podana dwa razy. Dołków jest nieskończenie wiele, więc układ równań nie ma jednego rozwiązania i skok nie wie, dokąd lecieć. Zwykłym krokom to nie przeszkadza.</p>', gory: '<p>Dwie warstwy z K.5: dwie doliny, a między nimi siodło w punkcie (0; 0) z błędem ' + N.f(yy, 2) + '.</p>' }[s.t]}<p>Dotknij mapy, żeby wybrać inny start.</p>`; },
+      zadania: [
+        { tresc: 'Miska: zrób jeden ruch i porównaj trzy sposoby.', podpowiedz: 'Przycisk „Jeden ruch”.', wniosek: 'Skok jest na dnie po jednym ruchu, reszta dopiero rusza. Gdy kształt jest znany, nie ma lepszego sposobu.', gotowe: ({ s }) => s.t === 'misa' && s.drogi[1].length === 2 && gdzie9(s, 1) === 'dołek' && gdzie9(s, 0) !== 'dołek' },
+        { tresc: 'Dwie warstwy: doprowadź do tego, że skok wyląduje na siodle, a zwykłe kroki w dołku.', podpowiedz: 'Start domyślny już się nadaje. Naciśnij Run.', wniosek: 'Skok szuka płaskiego miejsca i je znalazł, tylko nie takie. Zwykły krok zsuwa się z siodła dalej w dół, chyba że stanie na nim idealnie.', gotowe: ({ s }) => s.t === 'gory' && gdzie9(s, 1) === 'siodło' && gdzie9(s, 0) === 'dołek' },
+        { tresc: 'Dwie warstwy: znajdź start, z którego wszystkie trzy sposoby trafiają do dołka.', podpowiedz: 'Zacznij tam, gdzie obie wagi mają ten sam znak.', wniosek: 'W pobliżu doliny skok znowu jest najszybszy. Bywa świetny na końcu drogi, a ryzykowny na początku.', gotowe: ({ s }) => s.t === 'gory' && [0, 1, 2].every(i => s.drogi[i].length > 1 && gdzie9(s, i) === 'dołek') }],
+    } },
+    `<h3>Druga przeszkoda: rozmiar</h3>
+<p>Zwykły krok potrzebuje jednego nachylenia na wagę. Skok potrzebuje krzywizny dla <b>każdej pary wag</b>, a potem rozwiązania całego układu równań.</p>
+<table class="licz"><tr><th>wag</th><th>krok: liczb</th><th>skok: liczb</th></tr><tr><td>2</td><td>2</td><td>4</td></tr><tr><td>109</td><td>109</td><td>11 881</td></tr><tr><td>1000</td><td>1000</td><td>milion</td></tr><tr><td>124 mln (GPT-2)</td><td>124 mln</td><td>15 biliardów</td></tr></table>
+<p>Przy czterech bajtach na liczbę ostatnia tabela zajęłaby ponad 60 tysięcy terabajtów. Dlatego duże modele idą krok po kroku, tylko mądrzej dobranym krokiem, a skoki zostają dla małych modeli o znanym kształcie.</p>
+<h2>Dlaczego w takich górach w ogóle da się uczyć</h2>
 <ul><li><b>Dobrych dolin jest bardzo wiele.</b> Zamień miejscami dwa neurony w warstwie, a dostaniesz inne wagi i dokładnie tę samą sieć. Przy 6 neuronach takich kopii jest 720 na każdą warstwę.</li><li><b>Przy wielu wagach trudno utknąć.</b> Zwykle zostaje jakiś kierunek, w którym można zejść niżej.</li><li><b>Nie trzeba najniższego punktu.</b> Wystarczy dolina, w której sieć dobrze radzi sobie z nowymi danymi.</li></ul>
 <p>To obserwacje z praktyki i badań, a nie gwarancja. Nikt nie udowodnił, że nauka dużej sieci zawsze dojdzie do dobrego miejsca.</p>
 <p>Skąd biorą się miski różnej głębokości i szerokości, sprawdzisz na jedenastu przykładach w <a href="#miski">Miskach błędu</a>.</p>
